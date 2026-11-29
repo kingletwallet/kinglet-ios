@@ -19,7 +19,7 @@ CATALOG = REPO / "App/Resources/Localizable.xcstrings"
 SOURCES = REPO / "App/Sources"
 DEBUG_ONLY = {"PreviewSupport.swift", "BroadcastFault.swift"}
 # Not text: AppStorage keys and the like.
-IGNORED = {"showDetails"}
+IGNORED = {"showDetails", "CFBundleShortVersionString", "CFBundleVersion", "KingletCommit"}
 
 
 def literals(line):

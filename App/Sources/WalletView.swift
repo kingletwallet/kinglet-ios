@@ -838,7 +838,7 @@ struct CoinView: View {
 }
 
 /// The build this is, as testflight.sh stamped it into Info.plist: the version, the build
-/// number (commits up to the tag) and the commit, so a report points at exact code.
+/// number (175 plus the commits up to the tag) and the commit, so a report points at exact code.
 enum BuildInfo {
     static var version: String { value("CFBundleShortVersionString") }
     static var build: String { value("CFBundleVersion") }
