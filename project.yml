@@ -1,0 +1,71 @@
+# Kinglet's Xcode project. This file is the source of truth: run `xcodegen generate`
+# after changing it. Kinglet.xcodeproj is generated and not committed, so project
+# settings changed in Xcode's UI are lost unless they are also made here.
+name: Kinglet
+
+options:
+  bundleIdPrefix: local.blake
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+# Debug: your own team, from Local.xcconfig (see Signing.xcconfig). Release: Neralo AB,
+# built, signed and uploaded only from the Neralo user (scripts/testflight.sh).
+configFiles:
+  Debug: Signing.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # The commit the build was made from, shown before an upload (testflight.sh sets it).
+    KINGLET_COMMIT: unknown
+    # libbdkffi.a has no x86_64 simulator slice; simulators on Apple Silicon are arm64.
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+packages:
+  KingletKit:
+    path: Packages/KingletKit
+
+targets:
+  Kinglet:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: KingletKit
+    info:
+      path: App/Info.plist
+      # The English texts here; every language's, English too, in App/Resources/InfoPlist.xcstrings.
+      properties:
+        CFBundleDisplayName: Kinglet
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: Kinglet connects to your own Electrum server on your local network.
+        NSCameraUsageDescription: Kinglet scans wallet exports and signed transactions shown as QR codes by your signer.
+        # The large gradient titles (Poppins Black, OFL).
+        UIAppFonts: [PoppinsBlack.ttf]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        KingletCommit: $(KINGLET_COMMIT)
+        # Standard TLS (rustls + ring via bdk), not the OS's. App Store Connect's encryption
+        # questions (28 Nov 2026, d25, t18) say no documents are needed for that outside France and
+        # to declare false here. Available in France later: true plus France's declaration.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.kinglet
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: com.kingletwallet
+          DEVELOPMENT_TEAM: ZPZTA4YNAF

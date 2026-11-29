@@ -1,0 +1,8 @@
+# systemd user unit for the "rust" CI job. Install: see README.md in this directory.
+[Unit]
+Description=Kinglet CI: fork test suites
+
+[Service]
+Type=oneshot
+ExecStart=%h/kinglet-ci/kinglet/scripts/ci/run.sh rust
+Nice=10

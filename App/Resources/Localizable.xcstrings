@@ -1,0 +1,1611 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@" : {
+
+    },
+    "%@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ It estimates %@ sat/vB for about 6 blocks." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ It estimates %2$@ sat/vB for about 6 blocks."
+          }
+        }
+      }
+    },
+    "%@ addresses checked" : {
+
+    },
+    "%@ locked mining rewards" : {
+
+    },
+    "%@ sat/vB" : {
+
+    },
+    "%@ unconfirmed" : {
+
+    },
+    "%@%@" : {
+      "comment" : "An amount: the number with a space, then its unit (XBT or sats)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
+    "%@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "%@. %@ Nothing was sent." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@ Nothing was sent."
+          }
+        }
+      }
+    },
+    "%lld coins" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coins"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld coins back" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coin back"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coins back"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld coins spent" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coin spent"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld coins spent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld notes added" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld note added"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notes added"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of 64 characters" : {
+
+    },
+    "%lld packages" : {
+
+    },
+    "%lld wallets not synced" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld wallet not synced"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld wallets not synced"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**Send %@.** Fee %@, %@ back." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "**Send %1$@.** Fee %2$@, %3$@ back."
+          }
+        }
+      }
+    },
+    "**Send %@.** Fee %@, no change." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "**Send %1$@.** Fee %2$@, no change."
+          }
+        }
+      }
+    },
+    "2 coins spent and Change under the amounts." : {
+
+    },
+    "A Coins row on the home screen, to see and choose the coins in your wallet." : {
+
+    },
+    "A coin in it is already spent. Nothing was sent." : {
+
+    },
+    "A payment may have been sent" : {
+
+    },
+    "A payment may have been sent with one of these coins. Only one of the two transactions can confirm." : {
+
+    },
+    "A payment may have been sent. In Coins, choose the coin marked May be spent too, so only one of the two transactions can confirm." : {
+
+    },
+    "A payment may have been sent. Kinglet forgets it. After you import again, the first update shows whether it was sent." : {
+
+    },
+    "A payment may have been sent. Tap Close, pull to refresh, then try again." : {
+
+    },
+    "A payment may have been sent. This one uses one of its coins, so only one of the two transactions can confirm." : {
+
+    },
+    "A signer that signs with unified sighash (0x21). Kinglet shows it the transaction as a QR code and scans the signed one back." : {
+
+    },
+    "Add a server first." : {
+
+    },
+    "Add a server to send" : {
+
+    },
+    "Add wallet" : {
+
+    },
+    "Address" : {
+
+    },
+    "Address to send to" : {
+
+    },
+    "Addresses starting with 1" : {
+
+    },
+    "Addresses starting with 3" : {
+
+    },
+    "Addresses starting with bc1p" : {
+
+    },
+    "Addresses starting with bc1q" : {
+
+    },
+    "Advanced" : {
+
+    },
+    "Advanced mode" : {
+
+    },
+    "All wallets are hidden. Show them in Organize." : {
+
+    },
+    "Allow Kinglet in Settings › Privacy & Security › Local Network, then try again." : {
+
+    },
+    "Amount" : {
+
+    },
+    "Amount (XBT)" : {
+
+    },
+    "Amount (sats)" : {
+
+    },
+    "Amount in XBT" : {
+
+    },
+    "Amount in sats" : {
+
+    },
+    "An address in this transaction could not be read." : {
+
+    },
+    "An amount is too small for your server. Nothing was sent." : {
+
+    },
+    "Animated QR code with the unsigned transaction" : {
+
+    },
+    "Asking your server…" : {
+
+    },
+    "At %@ sat/vB." : {
+
+    },
+    "At least %@ sat/vB to replace it." : {
+
+    },
+    "At least %@ sat/vB to replace your transaction." : {
+
+    },
+    "At least one signature is standard (0x01) instead of unified (0x21). It is valid on BLAKE2b, but the same transaction could be replayed on BTC, so Kinglet does not send it. Sign again and check that your signer supports unified sighash (0x21)." : {
+
+    },
+    "BBQr" : {
+
+    },
+    "Balance" : {
+
+    },
+    "Balance after" : {
+
+    },
+    "Balance unknown. %@." : {
+
+    },
+    "Below the dust limit. At least %@ to this kind of address." : {
+
+    },
+    "Beside the version in Settings, the code this build was made from." : {
+
+    },
+    "Bitcoin XBT · block %@" : {
+
+    },
+    "Block" : {
+
+    },
+    "Built with" : {
+
+    },
+    "Camera viewfinder" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel payment" : {
+
+    },
+    "Cancel payment sends the XBT back to your wallet in a new transaction with a higher fee. Only one of the two can confirm. When one of your transactions is confirmed in a block, the other can never confirm." : {
+
+    },
+    "Category actions" : {
+
+    },
+    "Category name" : {
+
+    },
+    "Certificate" : {
+
+    },
+    "Certificate is for another address" : {
+
+    },
+    "Change" : {
+
+    },
+    "Change from %@" : {
+
+    },
+    "Change server" : {
+
+    },
+    "Check again" : {
+
+    },
+    "Check that the server is running and that this device can reach it." : {
+
+    },
+    "Check the address and amount again on your signer. It should say unified sighash (0x21)." : {
+
+    },
+    "Check wallet" : {
+
+    },
+    "Check your connection and tap Send again. Sending again cannot pay twice." : {
+
+    },
+    "Checked %@" : {
+
+    },
+    "Checking…" : {
+
+    },
+    "Choose the coin marked May be spent too. Then only one of the two can confirm." : {
+
+    },
+    "Choose the one you want to use. You can add another later with +." : {
+
+    },
+    "Choose the unit your signer shows." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Close" : {
+
+    },
+    "Code" : {
+
+    },
+    "Coin" : {
+
+    },
+    "Coins" : {
+
+    },
+    "Coins in Review" : {
+
+    },
+    "Commit" : {
+
+    },
+    "Compare \"Now\" with what your server shows (on StartOS, System › Root CA). On another network, the same address can lead to another machine." : {
+
+    },
+    "Compare fingerprint" : {
+
+    },
+    "Compare the fingerprint and first address with what your signer shows for this wallet before you import it." : {
+
+    },
+    "Compare with your server" : {
+
+    },
+    "Confirmations" : {
+
+    },
+    "Confirmed" : {
+
+    },
+    "Connect" : {
+
+    },
+    "Connecting…" : {
+
+    },
+    "Connection failed" : {
+
+    },
+    "Consolidate" : {
+
+    },
+    "Consolidated" : {
+
+    },
+    "Consolidated, %@" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Copied" : {
+
+    },
+    "Copy" : {
+
+    },
+    "Copy command" : {
+
+    },
+    "Copy is off in the demo" : {
+
+    },
+    "Could not be derived" : {
+
+    },
+    "Could not check the wallet" : {
+
+    },
+    "Could not make the code (%@)." : {
+
+    },
+    "Date" : {
+
+    },
+    "Delete category" : {
+
+    },
+    "Demo address. Never send funds to it." : {
+
+    },
+    "Demo wallet." : {
+
+    },
+    "Density" : {
+
+    },
+    "Deselect All" : {
+
+    },
+    "Deselect the locked mining rewards and the unconfirmed coins." : {
+
+    },
+    "Deselect the locked mining rewards." : {
+
+    },
+    "Deselect the unconfirmed coins." : {
+
+    },
+    "Display" : {
+
+    },
+    "Done" : {
+
+    },
+    "Drag a wallet here." : {
+
+    },
+    "Dropped by your server" : {
+
+    },
+    "Empty removes the note." : {
+
+    },
+    "Enter an amount above zero." : {
+
+    },
+    "Enter an amount, or turn on Send all." : {
+
+    },
+    "Enter the address to send to." : {
+
+    },
+    "Enter the amount as a whole number of sats." : {
+
+    },
+    "Enter the amount in XBT with at most 8 decimals." : {
+
+    },
+    "Enter the fee rate in sat/vB, with at most one decimal." : {
+
+    },
+    "Enter the server's address first." : {
+
+    },
+    "Example" : {
+
+    },
+    "Export notes" : {
+
+    },
+    "Export transactions" : {
+
+    },
+    "Exported files are plain text. Anyone who gets them can read your history and notes." : {
+
+    },
+    "Extra coin" : {
+
+    },
+    "Fee" : {
+
+    },
+    "Fee paid" : {
+
+    },
+    "Fee rate" : {
+
+    },
+    "Fee rate (sat/vB)" : {
+
+    },
+    "Fee rate as a number" : {
+
+    },
+    "Find the fingerprint on your server" : {
+
+    },
+    "Finding your wallet" : {
+
+    },
+    "Fingerprint" : {
+
+    },
+    "Fingerprint Kinglet sees" : {
+
+    },
+    "First address" : {
+
+    },
+    "For you, in Transactions." : {
+
+    },
+    "For you, in Transactions. It is not sent with the payment." : {
+
+    },
+    "From" : {
+
+    },
+    "Give one descriptor ending in /<0;1>/*, or the receive (/0/*) and change (/1/*) descriptors of the same key." : {
+
+    },
+    "Have the fingerprint on this device?" : {
+
+    },
+    "Help" : {
+
+    },
+    "Hidden wallets are not shown or counted in the total." : {
+
+    },
+    "Hide %@" : {
+
+    },
+    "High" : {
+
+    },
+    "I confirm" : {
+
+    },
+    "If the fingerprints differ, check that you are on the right network. Do not save this server until the fingerprints match." : {
+
+    },
+    "If your server shows no fingerprint" : {
+
+    },
+    "If your signer does not pick up the code, try a lower density." : {
+
+    },
+    "Import CA certificate file" : {
+
+    },
+    "Import notes" : {
+
+    },
+    "Import the server's CA certificate (a .pem or .crt file starting with BEGIN CERTIFICATE)." : {
+
+    },
+    "Import wallet" : {
+
+    },
+    "Imported CA certificate" : {
+
+    },
+    "In the demo the flow ends here. With a real wallet, your signer scans this code, you approve on the signer, and Kinglet scans the signed transaction back, checks every signature and sends it." : {
+
+    },
+    "Issued by a public authority such as Let's Encrypt, so there is nothing to compare." : {
+
+    },
+    "It cancels your payment. When it is confirmed in a block, the old transaction can never confirm." : {
+
+    },
+    "It may have been sent" : {
+
+    },
+    "It replaces your waiting transaction. It shows as unconfirmed until it is confirmed in a block." : {
+
+    },
+    "It shows as unconfirmed until it is confirmed in a block." : {
+
+    },
+    "Keep the camera on the animated code." : {
+
+    },
+    "Kind" : {
+
+    },
+    "Kinglet" : {
+
+    },
+    "Kinglet is a wallet coordinator for Bitcoin XBT on the BLAKE2b chain. Import your watch-only wallets to see their balances and build transactions. Your signer signs and Kinglet sends. Kinglet never holds a private key." : {
+
+    },
+    "Kinglet may not use the camera. Allow it in Settings → Privacy & Security → Camera." : {
+
+    },
+    "Kinglet remembers this certificate and stops if the server ever shows another one." : {
+
+    },
+    "Kinglet supports single-key wallets only (P2PKH, P2SH-P2WPKH, P2WPKH and P2TR)." : {
+
+    },
+    "Leave demo" : {
+
+    },
+    "Legacy (P2PKH)" : {
+
+    },
+    "License" : {
+
+    },
+    "Licenses" : {
+
+    },
+    "Licenses could not be read" : {
+
+    },
+    "Local network access is off" : {
+
+    },
+    "Lock to your server's root CA file (.pem or .crt) instead, e.g. when the server does not send its root certificate. The server's own certificate does not work here. For a self-signed server, tap Connect." : {
+
+    },
+    "Locked" : {
+
+    },
+    "Locked to" : {
+
+    },
+    "Locked to certificate" : {
+
+    },
+    "Locked to imported CA" : {
+
+    },
+    "Low" : {
+
+    },
+    "Matches the fingerprint you copied" : {
+
+    },
+    "May be spent" : {
+
+    },
+    "Medium" : {
+
+    },
+    "Mining reward" : {
+
+    },
+    "Mining reward, locked" : {
+
+    },
+    "Mining reward, locked until block %@" : {
+
+    },
+    "Mining rewards from block %@ and later are locked for %@ blocks, about 180 days. Earlier rewards are locked for %@ blocks, about 45 days." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mining rewards from block %1$@ and later are locked for %2$@ blocks, about 180 days. Earlier rewards are locked for %3$@ blocks, about 45 days."
+          }
+        }
+      }
+    },
+    "Money sent to this address would not reach you." : {
+
+    },
+    "More options" : {
+
+    },
+    "More than you can spend. At most %@, and the fee comes on top." : {
+
+    },
+    "Move down" : {
+
+    },
+    "Move up" : {
+
+    },
+    "Moving" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name your wallet" : {
+
+    },
+    "Native SegWit (P2WPKH)" : {
+
+    },
+    "Nested SegWit (P2SH-P2WPKH)" : {
+
+    },
+    "New category" : {
+
+    },
+    "New to Kinglet? Tap ? to see what you need, or to try the demo wallet." : {
+
+    },
+    "Next" : {
+
+    },
+    "Next you compare the first address with your signer, then import." : {
+
+    },
+    "No notes added. The file has no new notes for this wallet." : {
+
+    },
+    "No server. Add one to update the balance and to send." : {
+
+    },
+    "No server. Add one to update the balances and to send." : {
+
+    },
+    "No transactions on your server yet, so this is a new wallet." : {
+
+    },
+    "No transactions on your server yet, so this is a new wallet. Kinglet chose addresses starting with bc1q, the usual kind." : {
+
+    },
+    "No transactions yet" : {
+
+    },
+    "Not a Bitcoin XBT address (bc1…, 1…, 3…)." : {
+
+    },
+    "Not a certificate" : {
+
+    },
+    "Not a transaction" : {
+
+    },
+    "Not a valid address. Bitcoin XBT uses mainnet addresses (bc1…, 1…, 3…)." : {
+
+    },
+    "Not a valid mainnet descriptor." : {
+
+    },
+    "Not confirmed" : {
+
+    },
+    "Not enough funds for this amount and fee." : {
+
+    },
+    "Not enough in the chosen coins for this amount and fee." : {
+
+    },
+    "Not enough to speed up at this fee rate. Try a lower one." : {
+
+    },
+    "Not imported" : {
+
+    },
+    "Not replay protected" : {
+
+    },
+    "Not sent" : {
+
+    },
+    "Not set" : {
+
+    },
+    "Not synced" : {
+
+    },
+    "Not synced yet" : {
+
+    },
+    "Not the fingerprint you copied" : {
+
+    },
+    "Not the transaction you reviewed" : {
+
+    },
+    "Not updated" : {
+
+    },
+    "Not updated since %@" : {
+
+    },
+    "Note" : {
+
+    },
+    "Note for %lld coins" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Note for %lld coin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Note for %lld coins"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Now" : {
+
+    },
+    "OK" : {
+
+    },
+    "On **Coldcard**, Export Wallet → Sparrow → Enter → QR" : {
+
+    },
+    "On **SeedSigner**, Seeds → your seed → Export Xpub" : {
+
+    },
+    "On **Shrike or Sparrow**, Settings → Show Output Descriptor" : {
+
+    },
+    "On SeedSigner, Export Xpub. On Coldcard, Advanced/Tools → Export Wallet → Generic JSON, then the QR key. On Shrike, Settings → Show Output Descriptor, UR or BBQr." : {
+
+    },
+    "On StartOS, System › Root CA." : {
+
+    },
+    "On the BLAKE2b chain" : {
+
+    },
+    "On your signer, after approving, show the signed transaction's QR code." : {
+
+    },
+    "Onion address" : {
+
+    },
+    "Onion addresses need Tor. Start your Tor app and wait until it is connected. If it still fails, update or restart the app." : {
+
+    },
+    "Only if you know your server changed, e.g. after reinstalling or restoring it. A false server cannot move your XBT, but it can show a wrong balance and see your addresses. Check every transaction on your signer before you sign it." : {
+
+    },
+    "Only the coins you chose are spent." : {
+
+    },
+    "Only the server that holds this address can answer, so there is no certificate to compare. Check the address against your server." : {
+
+    },
+    "Only you see it, in Kinglet on this phone." : {
+
+    },
+    "Organize" : {
+
+    },
+    "Over Tor this can take a minute." : {
+
+    },
+    "Paste" : {
+
+    },
+    "Paste a descriptor." : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Public certificate" : {
+
+    },
+    "Public certificate for %@" : {
+
+    },
+    "Public descriptor" : {
+
+    },
+    "Public, for %@" : {
+
+    },
+    "Pull to refresh on the wallet screen, then tap Export transactions." : {
+
+    },
+    "Pull to refresh on the wallet screen, then tap Import notes." : {
+
+    },
+    "QR code of the receive address" : {
+
+    },
+    "Receive" : {
+
+    },
+    "Received" : {
+
+    },
+    "Receiving" : {
+
+    },
+    "Remove it and import it again." : {
+
+    },
+    "Remove server" : {
+
+    },
+    "Remove this server?" : {
+
+    },
+    "Remove this wallet from Kinglet?" : {
+
+    },
+    "Remove wallet" : {
+
+    },
+    "Replay protected (unified sighash 0x21)." : {
+
+    },
+    "Review" : {
+
+    },
+    "Run this command on your server to print the fingerprint." : {
+
+    },
+    "Same fingerprint on both screens?" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save anyway" : {
+
+    },
+    "Saved" : {
+
+    },
+    "Scan" : {
+
+    },
+    "Scan QR code" : {
+
+    },
+    "Scan address" : {
+
+    },
+    "Scan again" : {
+
+    },
+    "Scan wallet" : {
+
+    },
+    "SeedSigner reads UR, Coldcard reads BBQr." : {
+
+    },
+    "Select" : {
+
+    },
+    "Select All" : {
+
+    },
+    "Select coins" : {
+
+    },
+    "Send" : {
+
+    },
+    "Send again" : {
+
+    },
+    "Send all" : {
+
+    },
+    "Sending" : {
+
+    },
+    "Sending %@" : {
+
+    },
+    "Sending %@ to yourself" : {
+
+    },
+    "Sending again cannot pay twice." : {
+
+    },
+    "Sending…" : {
+
+    },
+    "Sent" : {
+
+    },
+    "Sent to yourself" : {
+
+    },
+    "Server" : {
+
+    },
+    "Server address not valid" : {
+
+    },
+    "Server answers too slowly" : {
+
+    },
+    "Server certificate changed" : {
+
+    },
+    "Server fingerprint" : {
+
+    },
+    "Server not connected." : {
+
+    },
+    "Server not connected. Last updated %@." : {
+
+    },
+    "Server not on the BLAKE2b chain" : {
+
+    },
+    "Server not reachable" : {
+
+    },
+    "Server not trusted" : {
+
+    },
+    "Server sent impossible data" : {
+
+    },
+    "Server suggests" : {
+
+    },
+    "Server too old" : {
+
+    },
+    "Set your server first." : {
+
+    },
+    "Set your server to see the balance" : {
+
+    },
+    "Set your server to see this wallet's balance before importing." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share is off in the demo" : {
+
+    },
+    "Show %@" : {
+
+    },
+    "Show QR" : {
+
+    },
+    "Show your wallet's QR code." : {
+
+    },
+    "Shows" : {
+
+    },
+    "Sign" : {
+
+    },
+    "Sign with seed %@" : {
+
+    },
+    "Signature check failed" : {
+
+    },
+    "Signed and checked" : {
+
+    },
+    "Signed transaction" : {
+
+    },
+    "Signed? Scan it" : {
+
+    },
+    "Some of the chosen coins cannot be spent now. Choose again in Coins." : {
+
+    },
+    "Source code" : {
+
+    },
+    "Sped up" : {
+
+    },
+    "Speed up" : {
+
+    },
+    "Status" : {
+
+    },
+    "Still asking your server for the fee rate. Try again in a moment." : {
+
+    },
+    "Still not this server's fingerprint (%lld tries). Check that you copied it from the server at %@, on the right network." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Still not this server's fingerprint (%1$lld tries). Check that you copied it from the server at %2$@, on the right network."
+          }
+        }
+      }
+    },
+    "Syncing" : {
+
+    },
+    "Tap Close and choose a higher fee." : {
+
+    },
+    "Tap Close and pull to refresh." : {
+
+    },
+    "Tap Close and send a larger amount." : {
+
+    },
+    "Tap Speed up to send it again with a higher fee." : {
+
+    },
+    "Tap Speed up to send it again with a higher fee. Tap Cancel payment to send the XBT back to your wallet instead." : {
+
+    },
+    "Taproot (P2TR)" : {
+
+    },
+    "Technical error text" : {
+
+    },
+    "That QR code could not be read. Keep scanning. If it keeps failing, use a lower density on the other device." : {
+
+    },
+    "That QR code could not be read. Keep scanning. If it keeps failing, use a lower density on the signer." : {
+
+    },
+    "That QR code is not a signed transaction. Show the signed transaction on your signer." : {
+
+    },
+    "That QR code is not a wallet export. It may be a transaction or an address. Show the wallet's export instead." : {
+
+    },
+    "That export holds more than one wallet in a form Kinglet cannot tell apart. On Coldcard use Export Wallet → Sparrow." : {
+
+    },
+    "That is not this server's fingerprint." : {
+
+    },
+    "The %@ left over is too little to come back as change, so it goes to the fee." : {
+
+    },
+    "The address is yours, so your signer shows it all as change." : {
+
+    },
+    "The certificate is valid, but not for this address. Use the address the certificate was issued for." : {
+
+    },
+    "The chain is at block %@." : {
+
+    },
+    "The change from your transaction cannot cover the higher fee, so the rest of the fee comes from your balance." : {
+
+    },
+    "The code also asked for an amount. Enter it yourself below." : {
+
+    },
+    "The code could not be read as a transaction." : {
+
+    },
+    "The coins do not cover the fee at this rate." : {
+
+    },
+    "The coins hold too little to cancel at this fee rate. Try a lower one." : {
+
+    },
+    "The connection broke before your server answered. Check your connection and tap Send again." : {
+
+    },
+    "The connection works, but an answer took too long. Over Tor this is common right after it connects. Try again." : {
+
+    },
+    "The copied text holds no fingerprint of this server. Copy it again from your server, and check that you are on the right network." : {
+
+    },
+    "The demo is an example wallet with made-up XBT. It uses no server and cannot send anything." : {
+
+    },
+    "The demo wallet has nothing to speed up or cancel." : {
+
+    },
+    "The derivation path does not say which address type this xpub is for. Export the descriptor instead." : {
+
+    },
+    "The error behind a connection problem, such as Connection refused." : {
+
+    },
+    "The fee is too low for your server. Nothing was sent." : {
+
+    },
+    "The fee is too low to replace your waiting transaction. Nothing was sent." : {
+
+    },
+    "The first address could not be derived." : {
+
+    },
+    "The key origin [fingerprint/path] is missing or zero. Without it your signer cannot recognise its key." : {
+
+    },
+    "The key's prefix and its derivation path name different address types." : {
+
+    },
+    "The least your server relays. It has no estimate now." : {
+
+    },
+    "The server no longer shows the certificate you saved. First check that you are on the network you use for it. If you reinstalled, restored or reset your server, trust the new certificate under Settings › Server. If you did none of that, someone may be in between. Do not trust it." : {
+
+    },
+    "The server sent something no real chain can hold. Nothing from it was kept. Use another server." : {
+
+    },
+    "The server speaks Electrum protocol %@. Kinglet needs 1.4 or later. Update the server." : {
+
+    },
+    "The server's certificate is not one Kinglet trusts for this address. Either the server was set up with another certificate, or something between you and the server is impersonating it. Do not continue until this is resolved." : {
+
+    },
+    "The server's certificate is signed by the CA file you chose." : {
+
+    },
+    "The signed transaction differs from the one Kinglet built. Nothing was sent. Tap Close and make the payment again." : {
+
+    },
+    "The transaction failed Kinglet's own check and is not shown to the signer. (%@)" : {
+
+    },
+    "The transaction is not completely and correctly signed, so it was not sent. Did you sign with the right seed? (%@)" : {
+
+    },
+    "The wallet could not be opened. %@" : {
+
+    },
+    "The wallet stays. It cannot update until you add a server again." : {
+
+    },
+    "The whole descriptor from Shrike, including the #checksum, or SeedSigner's [fingerprint/84h/0h/0h]zpub… Two lines for receive (/0/*) and change (/1/*) work too. Never paste a private key." : {
+
+    },
+    "There is no fingerprint to paste." : {
+
+    },
+    "They become one coin in your wallet. You pay only the fee." : {
+
+    },
+    "This address is shown until it receives XBT. Then a new one appears." : {
+
+    },
+    "This amount comes from the code. Check it." : {
+
+    },
+    "This cancels your payment. Only one of the two can confirm. When one of your transactions is confirmed in a block, the other can never confirm." : {
+
+    },
+    "This coin has been spent." : {
+
+    },
+    "This coin is unconfirmed." : {
+
+    },
+    "This contains a private key. Kinglet is watch-only and never holds one, so the text was cleared. Export the public descriptor from your signer instead." : {
+
+    },
+    "This device has no camera." : {
+
+    },
+    "This device has no camera. Paste the address instead." : {
+
+    },
+    "This device has no camera. Paste the descriptor instead." : {
+
+    },
+    "This export holds several wallets. Set your server first, so Kinglet can see which one you use." : {
+
+    },
+    "This file has no notes Kinglet can read." : {
+
+    },
+    "This is a testnet key. Kinglet is for mainnet only." : {
+
+    },
+    "This mining reward is locked until block %@." : {
+
+    },
+    "This mining reward is locked." : {
+
+    },
+    "This replaces your waiting transaction. Only one of the two can confirm." : {
+
+    },
+    "This server follows a different chain, possibly bitcoin. Balances from it would be wrong." : {
+
+    },
+    "This signer has more than one wallet with funds" : {
+
+    },
+    "This transaction goes to your own wallet. There is no payment to cancel." : {
+
+    },
+    "This transaction is no longer in your wallet." : {
+
+    },
+    "This transaction is no longer waiting. Tap Close, pull to refresh." : {
+
+    },
+    "This wallet has no notes yet." : {
+
+    },
+    "This wallet has no transactions yet." : {
+
+    },
+    "This wallet is in Kinglet already, as %@." : {
+
+    },
+    "This wallet's keys are not on this phone." : {
+
+    },
+    "This wallet's keys could not be read." : {
+
+    },
+    "To" : {
+
+    },
+    "To your own wallet" : {
+
+    },
+    "To yourself" : {
+
+    },
+    "Too small" : {
+
+    },
+    "Tor not connected" : {
+
+    },
+    "Total balance" : {
+
+    },
+    "Transaction" : {
+
+    },
+    "Transaction ID" : {
+
+    },
+    "Transaction IDs and block heights" : {
+
+    },
+    "Transactions" : {
+
+    },
+    "Trust new certificate" : {
+
+    },
+    "Trust the new certificate" : {
+
+    },
+    "Trust the new certificate?" : {
+
+    },
+    "Try again" : {
+
+    },
+    "Try again. If it keeps failing, turn on Advanced mode in Settings to see the error." : {
+
+    },
+    "Try the demo wallet" : {
+
+    },
+    "Type" : {
+
+    },
+    "Type any rate, such as 1.5 sat/vB, instead of choosing one of three." : {
+
+    },
+    "UR" : {
+
+    },
+    "Unconfirmed" : {
+
+    },
+    "Under each transaction, and the block the wallet is updated to." : {
+
+    },
+    "Unit" : {
+
+    },
+    "Updated %@" : {
+
+    },
+    "Updated %@, block %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Updated %1$@, block %2$@"
+          }
+        }
+      }
+    },
+    "Use ssl://host:port, for example ssl://192.168.1.10:50002. Unencrypted tcp:// works only with an .onion address." : {
+
+    },
+    "Version" : {
+
+    },
+    "Waiting to confirm" : {
+
+    },
+    "Wallet" : {
+
+    },
+    "Wallet found" : {
+
+    },
+    "Wallet name" : {
+
+    },
+    "We can't see your wallets, balances or transactions. Kinglet talks only to your own server and sends nothing to us." : {
+
+    },
+    "What you need" : {
+
+    },
+    "Within about %lld blocks, by your server's estimate." : {
+
+    },
+    "XBT" : {
+
+    },
+    "You are using the demo wallet. Tap Leave demo in the orange bar to leave it." : {
+
+    },
+    "You can also wait. If it is not confirmed in a block after about two weeks, nodes usually drop it. It is not cancelled and can still confirm later." : {
+
+    },
+    "You can send up to %@." : {
+
+    },
+    "You compared the fingerprint" : {
+
+    },
+    "You paid %@ sat/vB. Cancel payment needs at least %@ sat/vB. A higher fee makes it more likely that the cancel is confirmed before the old payment." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You paid %1$@ sat/vB. Cancel payment needs at least %2$@ sat/vB. A higher fee makes it more likely that the cancel is confirmed before the old payment."
+          }
+        }
+      }
+    },
+    "You pay" : {
+
+    },
+    "You sent everything, so the higher fee comes out of the amount." : {
+
+    },
+    "Your XBT is not affected. You can import the wallet again." : {
+
+    },
+    "Your change cannot cover the higher fee, so Kinglet adds one more coin. Tap Extra coin to choose a different one." : {
+
+    },
+    "Your earlier payment was not sent. You can send again." : {
+
+    },
+    "Your earlier payment was sent." : {
+
+    },
+    "Your fee is at least what your server suggests now, so it will likely confirm without speeding up." : {
+
+    },
+    "Your own Electrum server on the BLAKE2b chain, e.g. on StartOS or Umbrel. Use ssl://, or tcp:// for an .onion address." : {
+
+    },
+    "Your own Electrum server on the BLAKE2b chain, for example on StartOS or Umbrel." : {
+
+    },
+    "Your server did not accept the transaction. It said \"%@\". Nothing was sent." : {
+
+    },
+    "Your server did not accept the transaction. Nothing was sent." : {
+
+    },
+    "Your server does not relay below %@ sat/vB." : {
+
+    },
+    "Your server no longer has this transaction. It is not cancelled. Other nodes may still have it. It can still confirm." : {
+
+    },
+    "Your server relays from %@ sat/vB." : {
+
+    },
+    "Your server reported another transaction ID (%@). Check your wallet before trying again." : {
+
+    },
+    "Your server suggests %@ sat/vB now. With a higher fee it usually confirms sooner." : {
+
+    },
+    "Your signer scans the code to sign the transaction." : {
+
+    },
+    "sat/vB" : {
+
+    },
+    "sats" : {
+
+    },
+    "ssl://192.168.1.10:50002" : {
+
+    },
+    "was %@" : {
+
+    }
+  },
+  "version" : "1.0"
+}

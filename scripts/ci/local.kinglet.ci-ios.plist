@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- LaunchAgent for the "ios" CI job: runs in the logged in user's session, which the
+     simulator needs. HOME is filled in by README.md's install step. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.kinglet.ci-ios</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>HOME/kinglet-ci/kinglet/scripts/ci/run.sh</string>
+        <string>ios</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>3</integer>
+        <key>Minute</key>
+        <integer>15</integer>
+    </dict>
+    <key>LowPriorityIO</key>
+    <true/>
+    <key>Nice</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>HOME/kinglet-ci/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>HOME/kinglet-ci/launchd.log</string>
+</dict>
+</plist>

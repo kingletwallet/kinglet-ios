@@ -1,0 +1,1702 @@
+{
+ "generator": "blake-bdk/import-qr/make_vectors.py",
+ "fingerprint": "73c5da0a",
+ "cases": [
+  {
+   "name": "seedsigner-static-pkh",
+   "source": "SeedSigner StaticXpubQrEncoder",
+   "frames": [
+    "[73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-specter-pkh-L",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of4 [73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrS",
+    "p2of4 zQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWG",
+    "p3of4 FNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb",
+    "p4of4 6qx39T9nMdj"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-ur-pkh-L",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-11/LPADBDCSJKCYKPBWWMSSGROEADCYJKSKTNBKAOLYTAADIYHLJNGD",
+    "UR:CRYPTO-ACCOUNT/2-11/LPAOBDCSJKCYKPBWWMSSGRMUTAADDLOXAXHDCLAXKTGSOLLYKGNN",
+    "UR:CRYPTO-ACCOUNT/3-11/LPAXBDCSJKCYKPBWWMSSGRMEBSTKATZSMTLOJTOSMWWTJYMKMSWD",
+    "UR:CRYPTO-ACCOUNT/4-11/LPAABDCSJKCYKPBWWMSSGRTLSGWENYZEDYQZGRLSYLVORLVTTOFY",
+    "UR:CRYPTO-ACCOUNT/5-11/LPAHBDCSJKCYKPBWWMSSGRBWRKMOMUBAKIWKRYAAHDCXUOEHJTLN",
+    "UR:CRYPTO-ACCOUNT/6-11/LPAMBDCSJKCYKPBWWMSSGRFSOXRFCFBKDSLABYCAEHZSKPMYCARF",
+    "UR:CRYPTO-ACCOUNT/7-11/LPATBDCSJKCYKPBWWMSSGRURUOMHHEDRLBJZVDKEJLBEKEFWCPHD",
+    "UR:CRYPTO-ACCOUNT/8-11/LPAYBDCSJKCYKPBWWMSSGRNLCFBYJLDAFSFXFYGMCFAMJKDRDTEC",
+    "UR:CRYPTO-ACCOUNT/9-11/LPASBDCSJKCYKPBWWMSSGRTAADDYOTADLNCSDWYKAEYKDLJLDEMW",
+    "UR:CRYPTO-ACCOUNT/10-11/LPBKBDCSJKCYKPBWWMSSGRAEYKAOCYJKSKTNBKAXAXAYGTIHGOWM",
+    "UR:CRYPTO-ACCOUNT/11-11/LPBDBDCSJKCYKPBWWMSSGRCYBZHPSGHKAEAEAEAEAEAETIFDSNND"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-specter-pkh-M",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of3 [73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJV",
+    "p2of3 VhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMd",
+    "p3of3 j"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-ur-pkh-M",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-4/LPADAACSJKCYKPBWWMSSHDCAOEADCYJKSKTNBKAOLYTAADMUTAADDLOXAXHDCLAXKTGSMEBSTKATZSMTLOPRDPIYIS",
+    "UR:CRYPTO-ACCOUNT/2-4/LPAOAACSJKCYKPBWWMSSHDCAJTOSMWWTTLSGWENYZEDYQZGRLSYLVOBWRKMOMUBAKIWKRYAAHDCXFSOXRFWLFNTDRK",
+    "UR:CRYPTO-ACCOUNT/3-4/LPAXAACSJKCYKPBWWMSSHDCACFBKDSLABYCAEHZSURUOMHHEDRLBJZVDKEJLBENLCFBYJLDAFSFXFYGMCFFLRNSBJL",
+    "UR:CRYPTO-ACCOUNT/4-4/LPAAAACSJKCYKPBWWMSSHDCAAMTAADDYOTADLNCSDWYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYBZHPSGHKAETNQDDLVW"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-specter-pkh-H",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of2 [73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZR",
+    "p2of2 c1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-ur-pkh-H",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/OEADCYJKSKTNBKAOLYTAADMUTAADDLOXAXHDCLAXKTGSMEBSTKATZSMTLOJTOSMWWTTLSGWENYZEDYQZGRLSYLVOBWRKMOMUBAKIWKRYAAHDCXFSOXRFCFBKDSLABYCAEHZSURUOMHHEDRLBJZVDKEJLBENLCFBYJLDAFSFXFYGMCFAMTAADDYOTADLNCSDWYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYBZHPSGHKKPBWWMSS"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-specter-pkh-shuffled",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder, parts out of order",
+   "frames": [
+    "p1of4 [73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrS",
+    "p3of4 FNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb",
+    "p2of4 zQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWG",
+    "p4of4 6qx39T9nMdj"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-ur-pkh-10",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-12/lpadbncslacyenmhsoosgrtaadmutaaddlolaxhdclaxcltobnfg",
+    "ur:crypto-output/2-12/lpaobncslacyenmhsoosgrktgsmebstkatzsmtlojtoshgismdfn",
+    "ur:crypto-output/3-12/lpaxbncslacyenmhsoosgrmwwttlsgwenyzedyqzgrlstogsfgcs",
+    "ur:crypto-output/4-12/lpaabncslacyenmhsoosgrylvobwrkmomubakiwkryaarkdkkope",
+    "ur:crypto-output/5-12/lpahbncslacyenmhsoosgrhdcxfsoxrfcfbkdslabycadtnturcx",
+    "ur:crypto-output/6-12/lpambncslacyenmhsoosgrehzsuruomhhedrlbjzvdkedkdlcpey",
+    "ur:crypto-output/7-12/lpatbncslacyenmhsoosgrjlbenlcfbyjldafsfxfygmutlozohh",
+    "ur:crypto-output/8-12/lpaybncslacyenmhsoosgrcfahtaadehoeadaeaoaeamwdsewdoe",
+    "ur:crypto-output/9-12/lpasbncslacyenmhsoosgrtaaddyotadlncsdwykaeyklrttwfls",
+    "ur:crypto-output/10-12/lpbkbncslacyenmhsoosgraeykaocyjksktnbkaxaxayvauymnzt",
+    "ur:crypto-output/11-12/lpbdbncslacyenmhsoosgrcybzhpsghkasjeghihjkjywmbgbsen",
+    "ur:crypto-output/12-12/lpbnbncslacyenmhsoosgrcxkthsjzjzihjyaeaeaeaejysboygo"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-ur-pkh-30",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-5/lpadahcslacyenmhsooshdcytaadmutaaddlolaxhdclaxktgsmebstkatzsmtlojtosmwwttlsggoiewzrl",
+    "ur:crypto-output/2-5/lpaoahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsgrtpfswd",
+    "ur:crypto-output/3-5/lpaxahcslacyenmhsooshdcylabycaehzsuruomhhedrlbjzvdkejlbenlcfbyjldafsfxfygmcfvygoktgd",
+    "ur:crypto-output/4-5/lpaaahcslacyenmhsooshdcyahtaadehoeadaeaoaeamtaaddyotadlncsdwykaeykaeykaocyjkvwwkzspa",
+    "ur:crypto-output/5-5/lpahahcslacyenmhsooshdcysktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyaeaemezebzam"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-ur-pkh-120",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslacyenmhsooshdfztaadmutaaddlolaxhdclaxktgsmebstkatzsmtlojtosmwwttlsgwenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdslabycaehzsuruomhhedrlbjzndvtzsjp",
+    "ur:crypto-output/2-2/lpaoaocslacyenmhsooshdfzvdkejlbenlcfbyjldafsfxfygmcfahtaadehoeadaeaoaeamtaaddyotadlncsdwykaeykaeykaocyjksktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyfefzwnsw"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-ur-pkh-mixed-only",
+   "source": "fountain parts past the pure ones only",
+   "frames": [
+    "ur:crypto-output/13-5/lpbtahcslacyenmhsooshdcysktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyaeaegthdroks",
+    "ur:crypto-output/14-5/lpbaahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsytdpswdn",
+    "ur:crypto-output/15-5/lpbsahcslacyenmhsooshdcysktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyaeaemssomhat",
+    "ur:crypto-output/16-5/lpbeahcslacyenmhsooshdcyhkbemnvszowtknmuatbdkecwpywehnurnnvlltvdgrnytsqzlttepteoadem",
+    "ur:crypto-output/17-5/lpbyahcslacyenmhsooshdcysktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyaeaentmectaa",
+    "ur:crypto-output/18-5/lpbgahcslacyenmhsooshdcyuotpmovsotdmoladhdditnkokeeybagacttbialondoshswztkrhfxehsnko",
+    "ur:crypto-output/19-5/lpbwahcslacyenmhsooshdcyfesbcheyyttsswlpaavtdsihlkdebkiaweesiybagagydsdygmcfhkndmyhk",
+    "ur:crypto-output/20-5/lpbbahcslacyenmhsooshdcylabycaehzsuruomhhedrlbjzvdkejlbenlcfbyjldafsfxfygmcfrlhpfwey",
+    "ur:crypto-output/21-5/lpbzahcslacyenmhsooshdcyjyldkgwdwyprvljkrntyfllyiabbkkuegwwmhlolwsgmzouymslnltlkhlro",
+    "ur:crypto-output/22-5/lpcmahcslacyenmhsooshdcypagujswlwerdytiyvwckckloayfzcepmfrsbdrstlsfmnnpemslnatctswjz",
+    "ur:crypto-output/23-5/lpchahcslacyenmhsooshdcywnfpiowdrpjzfhvyvyyavywpqzsbchfdtouerhsofhjlgtnturwpjnmnmeyt",
+    "ur:crypto-output/24-5/lpcscsahcslacyenmhsooshdcyfesbcheyyttsswlpaavtdsihlkdebkiaweesiybagagydsdygmcfhgieplmw",
+    "ur:crypto-output/25-5/lpcscfahcslacyenmhsooshdcyhkbemnvszowtknmuatbdkecwpywehnurnnvlltvdgrnytsqzlttekihlaylp",
+    "ur:crypto-output/26-5/lpcscyahcslacyenmhsooshdcyfzbgcmaxhptbswltaavazmierflubdvwykbzmubarfgyteeyfdimotzctnyl",
+    "ur:crypto-output/27-5/lpcscwahcslacyenmhsooshdcysktnbkaxaxaycybzhpsghkasjeghihjkjycxkthsjzjzihjyaeaebwnndttb",
+    "ur:crypto-output/28-5/lpcsceahcslacyenmhsooshdcylabycaehzsuruomhhedrlbjzvdkejlbenlcfbyjldafsfxfygmcfvlskhhne",
+    "ur:crypto-output/29-5/lpcscaahcslacyenmhsooshdcyjnluvladglmwheioryessszejyjpbgvedkcagagwcsnlzmhlhdfhhgteplat",
+    "ur:crypto-output/30-5/lpcsckahcslacyenmhsooshdcyahtaadehoeadaeaoaeamtaaddyotadlncsdwykaeykaeykaocyjkasstmhue",
+    "ur:crypto-output/31-5/lpcsctahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsmutafmht",
+    "ur:crypto-output/32-5/lpcscxahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsutasctfn",
+    "ur:crypto-output/33-5/lpcsclahcslacyenmhsooshdcyahtaadehoeadaeaoaeamtaaddyotadlncsdwykaeykaeykaocyjkflchparo",
+    "ur:crypto-output/34-5/lpcscpahcslacyenmhsooshdcyahtaadehoeadaeaoaeamtaaddyotadlncsdwykaeykaeykaocyjkcakomntp",
+    "ur:crypto-output/35-5/lpcscnahcslacyenmhsooshdcyjyldkgwdwyprvljkrntyfllyiabbkkuegwwmhlolwsgmzouymslncaeykpjz",
+    "ur:crypto-output/36-5/lpcsdkahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsqdhtgals",
+    "ur:crypto-output/37-5/lpcsdaahcslacyenmhsooshdcyvsfxzmadcmgelsykvobzidmuotpmkejpondepmcxspoxgacwbegocaoeaola",
+    "ur:crypto-output/38-5/lpcsdsahcslacyenmhsooshdcywenyzedyqzgrlsylvobwrkmomubakiwkryaahdcxfsoxrfcfbkdsinsbhszt",
+    "ur:crypto-output/39-5/lpcsdiahcslacyenmhsooshdcydefzwkeorlfxnlvorhtavondyahtcsltsodkdlfpgysptajnbkdseosotdhg",
+    "ur:crypto-output/40-5/lpcsdeahcslacyenmhsooshdcylpspceaehdueuomohedwoljntsurjtmtlyecvejltifsrpfgfdimahtnqdzo"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-bbqr-pkh-Z",
+   "source": "Shrike descriptor text, BBQr reference split, encoding Z",
+   "frames": [
+    "B$ZU0100CXBMSCUCIAAABUEP5FJF3XBXRLAALBKIEE22PBIOWMSGGU5O3CGH47PVPAW2HS43UVQYGQAZJK5E4JPZ74XNUEMZLYZZI7S5SWZ4AIPPWP4VQ5NDDJ4EKPSQ42PSD7REAOEC565CUAKHFVZCPJVIADCEMGBCVW7F4Y24KCXKIU6IC6EOWQQPW2I6RSGYJHUIGMOZBWIJZXEZ2ORGJ5USW34UTW2F4LIYK7WZP5JGL4"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-bbqr-pkh-2",
+   "source": "Shrike descriptor text, BBQr reference split, encoding 2",
+   "frames": [
+    "B$2U0100OBVWQKC3G4ZWGNLEMEYGCLZUGRUC6MDIF4YGQXLYOB2WENSCN5ZWMQ3ONFTHU6DDIZ3XEU32KFUXC5JSIRBFMVDTNBVUGWDBMN3E442XI5MUUVSWNBUGC52BG5SDIURVK5JVOR2GJZRGSOCBO43FUUTDGFRHE6CNPFLU26SHGNCFGU2TKNXWK23LOVSGQVLEHF4UYYRWOF4DGOKUHFXE2ZDKF46DAOZRHYXSUKJDNN3TEODMG5WWI"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-bbqr-pkh-H",
+   "source": "Shrike descriptor text, BBQr reference split, encoding H",
+   "frames": [
+    "B$HU0200706B68285B37336335646130612F3434682F30682F30685D7870756236426F7366436E69667A7863467772537A51697175324442565473686B43586163764E735747594A56566868617741376434523557535747464E6269384177365A",
+    "B$HU02015263316272784D79574D7A473344535353536F656B6B756468556439794C62367178333954396E4D646A2F3C303B313E2F2A29236B7732386C376D64"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-bbqr-pkh-shuffled",
+   "source": "BBQr parts out of order",
+   "frames": [
+    "B$2U0403HF4UYYRWOF4DGOKUHFXE2ZDKF46DAOZRHYXSUKJDNN3TEODMG5WWI",
+    "B$2U0400OBVWQKC3G4ZWGNLEMEYGCLZUGRUC6MDIF4YGQXLYOB2WENSCN5ZWMQ3ONFTHU6DD",
+    "B$2U0401IZ3XEU32KFUXC5JSIRBFMVDTNBVUGWDBMN3E442XI5MUUVSWNBUGC52BG5SDIURV",
+    "B$2U0402K5JVOR2GJZRGSOCBO43FUUTDGFRHE6CNPFLU26SHGNCFGU2TKNXWK23LOVSGQVLE"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-text-pkh",
+   "source": "Shrike descriptor text as one plain QR",
+   "frames": [
+    "pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "shrike-text-apostrophe-pkh",
+   "source": "descriptor with ' for hardened",
+   "frames": [
+    "pkh([73c5da0a/44'/0'/0']xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#x4nu8kpc"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "seedsigner-static-shWpkh",
+   "source": "SeedSigner StaticXpubQrEncoder",
+   "frames": [
+    "[73c5da0a/49h/0h/0h]ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-shWpkh-L",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of4 [73c5da0a/49h/0h/0h]ypub6Ww3ibxVfGzLrAH1",
+    "p2of4 PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxo",
+    "p3of4 JwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJ",
+    "p4of4 JUZPf663zsP"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-shWpkh-L",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-11/LPADBDCSKOCYEEWDKSSAGROEADCYJKSKTNBKAOLYTAADAHHLLBDW",
+    "UR:CRYPTO-ACCOUNT/2-11/LPAOBDCSKOCYEEWDKSSAGRMHTAADMWTAADDLOXAXHDCLOSVOLEPS",
+    "UR:CRYPTO-ACCOUNT/3-11/LPAXBDCSKOCYEEWDKSSAGRAOWNWFFLLDCWCXYLHFMNPLTKESKTSS",
+    "UR:CRYPTO-ACCOUNT/4-11/LPAABDCSKOCYEEWDKSSAGRFMSOLNNERSRPKGSGRPWFHDTYHDSNJY",
+    "UR:CRYPTO-ACCOUNT/5-11/LPAHBDCSKOCYEEWDKSSAGREYJLBEWPSSCNHFRYGOMUNTEMOXFDPS",
+    "UR:CRYPTO-ACCOUNT/6-11/LPAMBDCSKOCYEEWDKSSAGRAAHDCXJTPKVLIHPLBABKBKYTDEKPWD",
+    "UR:CRYPTO-ACCOUNT/7-11/LPATBDCSKOCYEEWDKSSAGRPYLREYHHZEKETSJZFRMHMHDYRHSAPF",
+    "UR:CRYPTO-ACCOUNT/8-11/LPAYBDCSKOCYEEWDKSSAGRECYALDVDTEWNROFLPTNBKKSAATWNCN",
+    "UR:CRYPTO-ACCOUNT/9-11/LPASBDCSKOCYEEWDKSSAGRKBSBAMTAADDYOTADLNCSEHDRKOSOFN",
+    "UR:CRYPTO-ACCOUNT/10-11/LPBKBDCSKOCYEEWDKSSAGRYKAEYKAEYKAOCYJKSKTNBKBNOSGRGO",
+    "UR:CRYPTO-ACCOUNT/11-11/LPBDBDCSKOCYEEWDKSSAGRAXAXAYCYFSAHZMKPAEAEAERODYPATO"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-shWpkh-M",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of3 [73c5da0a/49h/0h/0h]ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSE",
+    "p2of3 gytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zs",
+    "p3of3 P"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-shWpkh-M",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-4/LPADAACSKOCYEEWDKSSAHDCKOEADCYJKSKTNBKAOLYTAADMHTAADMWTAADDLOXAXHDCLAOWNWFFLLDCWCXYLTTDKSBDR",
+    "UR:CRYPTO-ACCOUNT/2-4/LPAOAACSKOCYEEWDKSSAHDCKHFMNPLFMSOLNNERSRPKGSGRPWFHDEYJLBEWPSSCNHFRYGOMUNTAAHDCXJTPKFNGYEESW",
+    "UR:CRYPTO-ACCOUNT/3-4/LPAXAACSKOCYEEWDKSSAHDCKVLIHPLBABKBKPYLREYHHZEKETSJZFRMHMHECYALDVDTEWNROFLPTNBKKKBSBIDGTFNPF",
+    "UR:CRYPTO-ACCOUNT/4-4/LPAAAACSKOCYEEWDKSSAHDCKAMTAADDYOTADLNCSEHYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYFSAHZMKPAEAELUPLZEVL"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-shWpkh-H",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of2 [73c5da0a/49h/0h/0h]ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icm",
+    "p2of2 izBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-shWpkh-H",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/OEADCYJKSKTNBKAOLYTAADMHTAADMWTAADDLOXAXHDCLAOWNWFFLLDCWCXYLHFMNPLFMSOLNNERSRPKGSGRPWFHDEYJLBEWPSSCNHFRYGOMUNTAAHDCXJTPKVLIHPLBABKBKPYLREYHHZEKETSJZFRMHMHECYALDVDTEWNROFLPTNBKKKBSBAMTAADDYOTADLNCSEHYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYFSAHZMKPEEWDKSSA"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-shWpkh-shuffled",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder, parts out of order",
+   "frames": [
+    "p4of4 JUZPf663zsP",
+    "p3of4 JwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJ",
+    "p2of4 PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxo",
+    "p1of4 [73c5da0a/49h/0h/0h]ypub6Ww3ibxVfGzLrAH1"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-ur-shWpkh-10",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-12/lpadbncslscyksktfrjzgrtaadmhtaadmwtaaddlolaxntdivsnt",
+    "ur:crypto-output/2-12/lpaobncslscyksktfrjzgrhdclaownwfflldcwcxylhfaozscnro",
+    "ur:crypto-output/3-12/lpaxbncslscyksktfrjzgrmnplfmsolnnersrpkgsgrplorsdpzo",
+    "ur:crypto-output/4-12/lpaabncslscyksktfrjzgrwfhdeyjlbewpsscnhfrygodljocxyl",
+    "ur:crypto-output/5-12/lpahbncslscyksktfrjzgrmuntaahdcxjtpkvlihplbarfverpaa",
+    "ur:crypto-output/6-12/lpambncslscyksktfrjzgrbkbkpylreyhhzeketsjzfrtynnplvy",
+    "ur:crypto-output/7-12/lpatbncslscyksktfrjzgrmhmhecyaldvdtewnroflptaeftlbhe",
+    "ur:crypto-output/8-12/lpaybncslscyksktfrjzgrnbkkkbsbahtaadehoeadaebbbyonne",
+    "ur:crypto-output/9-12/lpasbncslscyksktfrjzgraoaeamtaaddyotadlncsehmsehsegy",
+    "ur:crypto-output/10-12/lpbkbncslscyksktfrjzgrykaeykaeykaocyjksktnbkskltkoht",
+    "ur:crypto-output/11-12/lpbdbncslscyksktfrjzgraxaxaycyfsahzmkpasjeghmwtomhtk",
+    "ur:crypto-output/12-12/lpbnbncslscyksktfrjzgrihjkjycxkthsjzjzihjyaenlotfrnl"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-ur-shWpkh-30",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-5/lpadahcslscyksktfrjzhdcwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnvabatosp",
+    "ur:crypto-output/2-5/lpaoahcslscyksktfrjzhdcwnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihplfghgsbgu",
+    "ur:crypto-output/3-5/lpaxahcslscyksktfrjzhdcwbabkbkpylreyhhzeketsjzfrmhmhecyaldvdtewnroflptnbkkkbsbiaspmuln",
+    "ur:crypto-output/4-5/lpaaahcslscyksktfrjzhdcwahtaadehoeadaeaoaeamtaaddyotadlncsehykaeykaeykaocyjkskkgqzpmgr",
+    "ur:crypto-output/5-5/lpahahcslscyksktfrjzhdcwtnbkaxaxaycyfsahzmkpasjeghihjkjycxkthsjzjzihjyaeaeaeaebaqdfxpe"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-ur-shWpkh-120",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslscyksktfrjzhdfwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihplbabkbkpylreyhhzeketsjzfroybdbgdr",
+    "ur:crypto-output/2-2/lpaoaocslscyksktfrjzhdfwmhmhecyaldvdtewnroflptnbkkkbsbahtaadehoeadaeaoaeamtaaddyotadlncsehykaeykaeykaocyjksktnbkaxaxaycyfsahzmkpasjeghihjkjycxkthsjzjzihjyaezekevors"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-ur-shWpkh-mixed-only",
+   "source": "fountain parts past the pure ones only",
+   "frames": [
+    "ur:crypto-output/13-5/lpbtahcslscyksktfrjzhdcwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnbkursobz",
+    "ur:crypto-output/14-5/lpbaahcslscyksktfrjzhdcwbabkbkpylreyhhzeketsjzfrmhmhecyaldvdtewnroflptnbkkkbsbaomeinrh",
+    "ur:crypto-output/15-5/lpbsahcslscyksktfrjzhdcwfdqzdwasgwbekooshscklbmykppamorpndzcgotlchehgaoxoxtdvlidpdmeos",
+    "ur:crypto-output/16-5/lpbeahcslscyksktfrjzhdcwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnueeertfl",
+    "ur:crypto-output/17-5/lpbyahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydsaxdklumw",
+    "ur:crypto-output/18-5/lpbgahcslscyksktfrjzhdcwtttaaynldmdthsytlsoxrfgywkhfflbkpaoyflntclcpdeoeiabtbaotkimnbs",
+    "ur:crypto-output/19-5/lpbwahcslscyksktfrjzhdcwmererftigllrpeolglroketsghqdiafeuojyglykvtiostbknycwihhletjtga",
+    "ur:crypto-output/20-5/lpbbahcslscyksktfrjzhdcwbabkbkpylreyhhzeketsjzfrmhmhecyaldvdtewnroflptnbkkkbsbrtcpntst",
+    "ur:crypto-output/21-5/lpbzahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydshdmwkour",
+    "ur:crypto-output/22-5/lpcmahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydsbzkekoro",
+    "ur:crypto-output/23-5/lpchahcslscyksktfrjzhdcwnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihpldautetms",
+    "ur:crypto-output/24-5/lpcscsahcslscyksktfrjzhdcwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnkoatlybn",
+    "ur:crypto-output/25-5/lpcscfahcslscyksktfrjzhdcwfdqzdwasgwbekooshscklbmykppamorpndzcgotlchehgaoxoxtdvlgumktata",
+    "ur:crypto-output/26-5/lpcscyahcslscyksktfrjzhdcwtnbkaxaxaycyfsahzmkpasjeghihjkjycxkthsjzjzihjyaeaeaeaeahimbnon",
+    "ur:crypto-output/27-5/lpcscwahcslscyksktfrjzhdcwnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihpltbhylrms",
+    "ur:crypto-output/28-5/lpcsceahcslscyksktfrjzhdcwbabkbkpylreyhhzeketsjzfrmhmhecyaldvdtewnroflptnbkkkbsbisbyuolk",
+    "ur:crypto-output/29-5/lpcscaahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydswtosemmw",
+    "ur:crypto-output/30-5/lpcsckahcslscyksktfrjzhdcwnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihplaeiylrfm",
+    "ur:crypto-output/31-5/lpcsctahcslscyksktfrjzhdcwnersrpkgsgrpwfhdeyjlbewpsscnhfrygomuntaahdcxjtpkvlihpllgwykkuo",
+    "ur:crypto-output/32-5/lpcscxahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydsmwhduehl",
+    "ur:crypto-output/33-5/lpcsclahcslscyksktfrjzhdcwtyaeaspdlkdehszolsoeihgdssykfglkptmhprnttycputnbkkkbsbtabeglem",
+    "ur:crypto-output/34-5/lpcscpahcslscyksktfrjzhdcwmsiodmfrvwbdgrnbnnjnpevwbyktvtfyotrkserhmnghspolrnoydsghetcntp",
+    "ur:crypto-output/35-5/lpcscnahcslscyksktfrjzhdcwtnbkaxaxaycyfsahzmkpasjeghihjkjycxkthsjzjzihjyaeaeaeaeftdacsdi",
+    "ur:crypto-output/36-5/lpcsdkahcslscyksktfrjzhdcwnyiyrlgeisrlwfhteyinsowewklahgfrgtoeisaapmcxndpdytcmjehepfyape",
+    "ur:crypto-output/37-5/lpcsdaahcslscyksktfrjzhdcwtaadmhtaadmwtaaddlolaxhdclaownwfflldcwcxylhfmnplfmsolnbgyaissk",
+    "ur:crypto-output/38-5/lpcsdsahcslscyksktfrjzhdcwahtaadehoeadaeaoaeamtaaddyotadlncsehykaeykaeykaocyjkskbbmobdlo",
+    "ur:crypto-output/39-5/lpcsdiahcslscyksktfrjzhdcwmwjzryvywplppeoxglrnontbiebeidsrssferkykbzioeyaylaisnbehbtguhl",
+    "ur:crypto-output/40-5/lpcsdeahcslscyksktfrjzhdcwahtaadehoeadaeaoaeamtaaddyotadlncsehykaeykaeykaocyjksketcnwnti"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-shWpkh-Z",
+   "source": "Shrike descriptor text, BBQr reference split, encoding Z",
+   "frames": [
+    "B$ZU0100CXBG2D4BIAAABYA74NF7S4U56Q3GMC2L5PCRFZOKPS4MWKNVHBORZ7L26PWODFJELBJUSJ2DFW2AWVRQTBNBKUH6Z4P7MIX2JK767BELR5SN6DK45NZ7QNC2FW3IVSFXNDDLNIKD7EG7DLBLBMMJTZA5AQ3O2LPP5LLBT4XLYNRW2FWLTAFQ6IKCDSDEVQNZJARTWH74CDBTUYMTEZWTM2MCHVWIBOJSQMFTBFXF2HIH5S33VXJB6"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-shWpkh-2",
+   "source": "Shrike descriptor text, BBQr reference split, encoding 2",
+   "frames": [
+    "B$2U0100ONUCQ53QNNUCQWZXGNRTKZDBGBQS6NBZNAXTA2BPGBUF26DQOVRDMQZWNZIXOSDBK5RFG4T2OM2XIWRROE3W2NKSHFRVASZZMVMXATSNIZSXG2KYONMXEZ3DGFIDQYTWJRGECZLUHFFGMSDKLFMEW2SUN5CDQY2CKJZXOSSYLBRGERTQLBTXO43TO5LFAQK2PJFU2YJRNJKXAMTLKZVUOVSVMFFGCNZPHQYDWMJ6F4VCSKJDPJWXSZ3ONIZWK"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-shWpkh-H",
+   "source": "Shrike descriptor text, BBQr reference split, encoding H",
+   "frames": [
+    "B$HU020073682877706B68285B37336335646130612F3439682F30682F30685D787075623643366E51774861576253727A7335745A3171376D35523963504B396559704E4D4665736958735972676331503862764C4C416574394A66486A59584B",
+    "B$HU02016A546F443863425273774A5858626246705867777373775650415A7A4B4D61316A5570326B566B475655614A61372F3C303B313E2F2A2929237A6D79676E6A3365"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-shWpkh-shuffled",
+   "source": "BBQr parts out of order",
+   "frames": [
+    "B$2U0401K5RFG4T2OM2XIWRROE3W2NKSHFRVASZZMVMXATSNIZSXG2KYONMXEZ3DGFIDQYTW",
+    "B$2U0403PJFU2YJRNJKXAMTLKZVUOVSVMFFGCNZPHQYDWMJ6F4VCSKJDPJWXSZ3ONIZWK",
+    "B$2U0402JRGECZLUHFFGMSDKLFMEW2SUN5CDQY2CKJZXOSSYLBRGERTQLBTXO43TO5LFAQK2",
+    "B$2U0400ONUCQ53QNNUCQWZXGNRTKZDBGBQS6NBZNAXTA2BPGBUF26DQOVRDMQZWNZIXOSDB"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-text-shWpkh",
+   "source": "Shrike descriptor text as one plain QR",
+   "frames": [
+    "sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "shrike-text-apostrophe-shWpkh",
+   "source": "descriptor with ' for hardened",
+   "frames": [
+    "sh(wpkh([73c5da0a/49'/0'/0']xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#wfg3f37j"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "seedsigner-static-wpkh",
+   "source": "SeedSigner StaticXpubQrEncoder",
+   "frames": [
+    "[73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-specter-wpkh-L",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of4 [73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqT",
+    "p2of4 UquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3Ef",
+    "p3of4 H1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz",
+    "p4of4 2oz2AGutZYs"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-ur-wpkh-L",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-11/LPADBDCSJKCYMNOYOLDNGROEADCYJKSKTNBKAOLYTAADWDBYGODP",
+    "UR:CRYPTO-ACCOUNT/2-11/LPAOBDCSJKCYMNOYOLDNGRMWTAADDLOXAXHDCLAOJOKNLFTKFHAS",
+    "UR:CRYPTO-ACCOUNT/3-11/LPAXBDCSJKCYMNOYOLDNGRIDZCPSSAJTPTRPFRCECFKKJYTKTYFH",
+    "UR:CRYPTO-ACCOUNT/4-11/LPAABDCSJKCYMNOYOLDNGRAMYKJTVTCSBTBDTKCFIYVYLBGLZETY",
+    "UR:CRYPTO-ACCOUNT/5-11/LPAHBDCSJKCYMNOYOLDNGROETNEEYKWFNBNYNDAAHDCXKKECOSLE",
+    "UR:CRYPTO-ACCOUNT/6-11/LPAMBDCSJKCYMNOYOLDNGRGEGUNBPYCLRHUOMDLNNSGLNYUORYMK",
+    "UR:CRYPTO-ACCOUNT/7-11/LPATBDCSJKCYMNOYOLDNGRMOOYHSCFGLAXRTWSFHYKADHNOETDNL",
+    "UR:CRYPTO-ACCOUNT/8-11/LPAYBDCSJKCYMNOYOLDNGRGESWMOWKEOSSKOGHMHZTAMGHNYCWTI",
+    "UR:CRYPTO-ACCOUNT/9-11/LPASBDCSJKCYMNOYOLDNGRTAADDYOTADLNCSGHYKAEYKBTPDMKNY",
+    "UR:CRYPTO-ACCOUNT/10-11/LPBKBDCSJKCYMNOYOLDNGRAEYKAOCYJKSKTNBKAXAXAYSEDTJNMT",
+    "UR:CRYPTO-ACCOUNT/11-11/LPBDBDCSJKCYMNOYOLDNGRCYKBWFDNUYAEAEAEAEAEAEKNLKWKPA"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-specter-wpkh-M",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of3 [73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1",
+    "p2of3 m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZY",
+    "p3of3 s"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-ur-wpkh-M",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-4/LPADAACSJKCYMNOYOLDNHDCAOEADCYJKSKTNBKAOLYTAADMWTAADDLOXAXHDCLAOJOKNIDZCPSSAJTPTRPJPRDTYWN",
+    "UR:CRYPTO-ACCOUNT/2-4/LPAOAACSJKCYMNOYOLDNHDCAFRCECFKKAMYKJTVTCSBTBDTKCFIYVYOETNEEYKWFNBNYNDAAHDCXGEGUNBHNOEGLSO",
+    "UR:CRYPTO-ACCOUNT/3-4/LPAXAACSJKCYMNOYOLDNHDCAPYCLRHUOMDLNNSGLMOOYHSCFGLAXRTWSFHYKADGESWMOWKEOSSKOGHMHZTFTMKPKKI",
+    "UR:CRYPTO-ACCOUNT/4-4/LPAAAACSJKCYMNOYOLDNHDCAAMTAADDYOTADLNCSGHYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYKBWFDNUYAEAYWKCNBK"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-specter-wpkh-H",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of2 [73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfS",
+    "p2of2 dVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-ur-wpkh-H",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/OEADCYJKSKTNBKAOLYTAADMWTAADDLOXAXHDCLAOJOKNIDZCPSSAJTPTRPFRCECFKKAMYKJTVTCSBTBDTKCFIYVYOETNEEYKWFNBNYNDAAHDCXGEGUNBPYCLRHUOMDLNNSGLMOOYHSCFGLAXRTWSFHYKADGESWMOWKEOSSKOGHMHZTAMTAADDYOTADLNCSGHYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYKBWFDNUYMNOYOLDN"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-specter-wpkh-shuffled",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder, parts out of order",
+   "frames": [
+    "p2of4 UquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3Ef",
+    "p4of4 2oz2AGutZYs",
+    "p1of4 [73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqT",
+    "p3of4 H1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-ur-wpkh-10",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-12/lpadbncslacytdfhvduygrtaadmwtaaddlolaxhdclaoemhymkjp",
+    "ur:crypto-output/2-12/lpaobncslacytdfhvduygrjoknidzcpssajtptrpfrcetofwwpbb",
+    "ur:crypto-output/3-12/lpaxbncslacytdfhvduygrcfkkamykjtvtcsbtbdtkcfdncarkze",
+    "ur:crypto-output/4-12/lpaabncslacytdfhvduygriyvyoetneeykwfnbnyndaabyytssca",
+    "ur:crypto-output/5-12/lpahbncslacytdfhvduygrhdcxgegunbpyclrhuomdlnqzuttojo",
+    "ur:crypto-output/6-12/lpambncslacytdfhvduygrnsglmooyhscfglaxrtwsfhdamklbts",
+    "ur:crypto-output/7-12/lpatbncslacytdfhvduygrykadgeswmowkeosskoghmhcklrtedn",
+    "ur:crypto-output/8-12/lpaybncslacytdfhvduygrztahtaadehoeadaeaoaeamrhgodwdw",
+    "ur:crypto-output/9-12/lpasbncslacytdfhvduygrtaaddyotadlncsghykaeykdlpsprnd",
+    "ur:crypto-output/10-12/lpbkbncslacytdfhvduygraeykaocyjksktnbkaxaxayvldpflms",
+    "ur:crypto-output/11-12/lpbdbncslacytdfhvduygrcykbwfdnuyasjeghihjkjyspjzstbk",
+    "ur:crypto-output/12-12/lpbnbncslacytdfhvduygrcxkthsjzjzihjyaeaeaeaejsfsisfm"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-ur-wpkh-30",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-5/lpadahcslacytdfhvduyhdcytaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykoeckiakt",
+    "ur:crypto-output/2-5/lpaoahcslacytdfhvduyhdcyjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhoxinossa",
+    "ur:crypto-output/3-5/lpaxahcslacytdfhvduyhdcyuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztbdhdrhmo",
+    "ur:crypto-output/4-5/lpaaahcslacytdfhvduyhdcyahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjkqdwdahwe",
+    "ur:crypto-output/5-5/lpahahcslacytdfhvduyhdcysktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyaeaefnbavway"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-ur-wpkh-120",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslacytdfhvduyhdfztaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuomdlnnsglmooyhscfglaxrttnademfh",
+    "ur:crypto-output/2-2/lpaoaocslacytdfhvduyhdfzwsfhykadgeswmowkeosskoghmhztahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjksktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjykilodkso"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-ur-wpkh-mixed-only",
+   "source": "fountain parts past the pure ones only",
+   "frames": [
+    "ur:crypto-output/13-5/lpbtahcslacytdfhvduyhdcyktvoltvapywloncfgepltngstyiyessrecckjkylvscndtoxfsfhtasnmnjp",
+    "ur:crypto-output/14-5/lpbaahcslacytdfhvduyhdcyjpkomdotveghoekgbdseuyztfpfrehjtryrpfdrevtzofgldpyenwtkgfxlo",
+    "ur:crypto-output/15-5/lpbsahcslacytdfhvduyhdcytagsltpmwpmuoyiacffdtnseurnswkltgmmoiowkswsslshflemyuouelblf",
+    "ur:crypto-output/16-5/lpbeahcslacytdfhvduyhdcyjpfrlntsasvsoncwgepdaxgtvesketfedpgelnylcacnuooldigswpltaxrt",
+    "ur:crypto-output/17-5/lpbyahcslacytdfhvduyhdcyaegtbwjywerfathnfpintppaonzeasdnmhzttofwzctpnydllkkngsoewdim",
+    "ur:crypto-output/18-5/lpbgahcslacytdfhvduyhdcyuotpmdvsotdmoladhddiuyjsgeseztdrtnfthhrptocewpkgcelnzmdyfskg",
+    "ur:crypto-output/19-5/lpbwahcslacytdfhvduyhdcyahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjkvwvedymy",
+    "ur:crypto-output/20-5/lpbbahcslacytdfhvduyhdcytagsltpmwpmuoyiacffdtnseurnswkltgmmoiowkswsslshflemyetdapacl",
+    "ur:crypto-output/21-5/lpbzahcslacytdfhvduyhdcycfaonewmnbdsrflbpybnaeksclmdnlhkplcydntsoejoldbscelnoyihnnmy",
+    "ur:crypto-output/22-5/lpcmahcslacytdfhvduyhdcysktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyaeaeaagulntl",
+    "ur:crypto-output/23-5/lpchahcslacytdfhvduyhdcyrlpsnenbvdhhroahyawdaeykdrjlghcasomtfhtylkmscnzcpyenoxkojllb",
+    "ur:crypto-output/24-5/lpcscsahcslacytdfhvduyhdcyahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjkwmcwbyfw",
+    "ur:crypto-output/25-5/lpcscfahcslacytdfhvduyhdcyrtglcsfggsrecaceprfytnrhzeasjnueztlogscnieqzbkhkmtaschdeaxfs",
+    "ur:crypto-output/26-5/lpcscyahcslacytdfhvduyhdcyuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztrybkwpnt",
+    "ur:crypto-output/27-5/lpcscwahcslacytdfhvduyhdcytaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykgldpascs",
+    "ur:crypto-output/28-5/lpcsceahcslacytdfhvduyhdcyrtaxbdeyoyascykewfdpaoayhpylieykjzjylfhsnljzmhkocyjkwsdllgtb",
+    "ur:crypto-output/29-5/lpcscaahcslacytdfhvduyhdcypyftbgbaaystaxcsbgldadfsnnosskwlwsdkdlfpdsfhskurclrhsfnnfgds",
+    "ur:crypto-output/30-5/lpcsckahcslacytdfhvduyhdcyjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhztmkqdjn",
+    "ur:crypto-output/31-5/lpcsctahcslacytdfhvduyhdcyjpkomdotveghoekgbdseuyztfpfrehjtryrpfdrevtzofgldpyennymyrkyt",
+    "ur:crypto-output/32-5/lpcscxahcslacytdfhvduyhdcyahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjkmeythkzo",
+    "ur:crypto-output/33-5/lpcsclahcslacytdfhvduyhdcyrtaxbdeyoyascykewfdpaoayhpylieykjzjylfhsnljzmhkocyjkkgjtlrtk",
+    "ur:crypto-output/34-5/lpcscpahcslacytdfhvduyhdcypyftbgbaaystaxcsbgldadfsnnosskwlwsdkdlfpdsfhskurclrhlfgliofz",
+    "ur:crypto-output/35-5/lpcscnahcslacytdfhvduyhdcyuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztflcsqdfr",
+    "ur:crypto-output/36-5/lpcsdkahcslacytdfhvduyhdcyplplaegrflknaaknguvaaelgbdzssnfyiolkbbaxdmvdpkwzrlpffehpwmcy",
+    "ur:crypto-output/37-5/lpcsdaahcslacytdfhvduyhdcyjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuocwssqz",
+    "ur:crypto-output/38-5/lpcsdsahcslacytdfhvduyhdcyjpkomdotveghoekgbdseuyztfpfrehjtryrpfdrevtzofgldpyenhnntvehe",
+    "ur:crypto-output/39-5/lpcsdiahcslacytdfhvduyhdcyuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztdtgrvwlr",
+    "ur:crypto-output/40-5/lpcsdeahcslacytdfhvduyhdcytaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykprayters"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-bbqr-wpkh-Z",
+   "source": "Shrike descriptor text, BBQr reference split, encoding Z",
+   "frames": [
+    "B$ZU0100CXBNWCUCGAAABUEP5GSXVGPGXRABDGBGSIXFNZFGIYHV5GMJHE2WP5XV2HQUZPDGZO524ZDKTZEASMBAAPJP7Y6DY5KLHERXZWV3Q2XTEYUG4NRX7SN5V5WGVNE324ZWZ3RKXU5ZD2EFG6YHPB2SPS2WYJ4RJ6EYRLHLYRCKN7RIDUIM7EW55FGIIGPIWTZQF3RDAIQB6OCUYUH7YSLI5KKGYBHNVST3WBPC3OQSVK6JTWIP"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-bbqr-wpkh-2",
+   "source": "Shrike descriptor text, BBQr reference split, encoding 2",
+   "frames": [
+    "B$2U0100O5YGW2BILM3TGYZVMRQTAYJPHA2GQLZQNAXTA2C5PBYHKYRWINQXIV3ENFNGS33ENVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCSJB3UGRBTLB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKLJBIEUNC2MVNFQWKWKVUEY5RRKZGXE2SQIM3VAVZWKYXTYMB3GE7C6KRJENYWMNBVOBWXS2A"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-bbqr-wpkh-H",
+   "source": "Shrike descriptor text, BBQr reference split, encoding H",
+   "frames": [
+    "B$HU020077706B68285B37336335646130612F3834682F30682F30685D78707562364361745764695A696F646D5565544470384C54356F72386E6D624B4E637579767A3757796B7356466B4B423452487743443358797576504562767141515933",
+    "B$HU0201724150736857634D4C6F5032664D464D4B48504A345A655A58595655684C7631564D726A504337505736562F3C303B313E2F2A292371663435706D7968"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-bbqr-wpkh-shuffled",
+   "source": "BBQr parts out of order",
+   "frames": [
+    "B$2U0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCSJB3UGRBT",
+    "B$2U0402LB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKLJBIEUNC2MVNFQWKW",
+    "B$2U0400O5YGW2BILM3TGYZVMRQTAYJPHA2GQLZQNAXTA2C5PBYHKYRWINQXIV3ENFNGS33E",
+    "B$2U0403KVUEY5RRKZGXE2SQIM3VAVZWKYXTYMB3GE7C6KRJENYWMNBVOBWXS2A"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-text-wpkh",
+   "source": "Shrike descriptor text as one plain QR",
+   "frames": [
+    "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "shrike-text-apostrophe-wpkh",
+   "source": "descriptor with ' for hardened",
+   "frames": [
+    "wpkh([73c5da0a/84'/0'/0']xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#hpg6d6w2"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "seedsigner-static-tr",
+   "source": "SeedSigner StaticXpubQrEncoder",
+   "frames": [
+    "[73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-tr-L",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of4 [73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3L",
+    "p2of4 HQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcL",
+    "p3of4 teoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCt",
+    "p4of4 MMj92pReUsQ"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-tr-L",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-11/LPADBDCSJKCYQZHKYTCTGROEADCYJKSKTNBKAOLYTAADUERLQZNB",
+    "UR:CRYPTO-ACCOUNT/2-11/LPAOBDCSJKCYQZHKYTCTGRNLTAADDLOXAXHDCLAXFPLFASAALRDE",
+    "UR:CRYPTO-ACCOUNT/3-11/LPAXBDCSJKCYQZHKYTCTGRKSOELOHHLURHLYFDBZLGBBPFAOLOWS",
+    "UR:CRYPTO-ACCOUNT/4-11/LPAABDCSJKCYQZHKYTCTGRJYIAFZMSOYKKSWFWWZFNWNCKASGDPL",
+    "UR:CRYPTO-ACCOUNT/5-11/LPAHBDCSJKCYQZHKYTCTGRSFAATNIDNYSWWTZOAAHDCXWNLBUESF",
+    "UR:CRYPTO-ACCOUNT/6-11/LPAMBDCSJKCYQZHKYTCTGRSWCYMYDIWLLYLFEHGTDKFYWMDYBZCW",
+    "UR:CRYPTO-ACCOUNT/7-11/LPATBDCSJKCYQZHKYTCTGRTNFMHNBARELSJTSPPMCSFNPLFMGOBA",
+    "UR:CRYPTO-ACCOUNT/8-11/LPAYBDCSJKCYQZHKYTCTGRLNSRBYYTHLYAAYDNCSPKAMEMEOAYBZ",
+    "UR:CRYPTO-ACCOUNT/9-11/LPASBDCSJKCYQZHKYTCTGRTAADDYOTADLNCSHFYKAEYKMUATPANS",
+    "UR:CRYPTO-ACCOUNT/10-11/LPBKBDCSJKCYQZHKYTCTGRAEYKAOCYJKSKTNBKAXAXAYYKMYLKCW",
+    "UR:CRYPTO-ACCOUNT/11-11/LPBDBDCSJKCYQZHKYTCTGRCYAXGMJOTNAEAEAEAEAEAEBEKKINNE"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-tr-M",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of3 [73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53",
+    "p2of3 QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUs",
+    "p3of3 Q"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-tr-M",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-4/LPADAACSJKCYQZHKYTCTHDCAOEADCYJKSKTNBKAOLYTAADNLTAADDLOXAXHDCLAXFPLFKSOELOHHLURHLYJZBWZMMY",
+    "UR:CRYPTO-ACCOUNT/2-4/LPAOAACSJKCYQZHKYTCTHDCAFDBZLGBBJYIAFZMSOYKKSWFWWZFNWNSFAATNIDNYSWWTZOAAHDCXSWCYMYCNBYCPFP",
+    "UR:CRYPTO-ACCOUNT/3-4/LPAXAACSJKCYQZHKYTCTHDCADIWLLYLFEHGTDKFYTNFMHNBARELSJTSPPMCSFNLNSRBYYTHLYAAYDNCSPKNLDNEECE",
+    "UR:CRYPTO-ACCOUNT/4-4/LPAAAACSJKCYQZHKYTCTHDCAAMTAADDYOTADLNCSHFYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYAXGMJOTNAEKEPMCTHD"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-tr-H",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder",
+   "frames": [
+    "p1of2 [73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3",
+    "p2of2 UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-ur-tr-H",
+   "source": "SeedSigner UrXpubQrEncoder (crypto-account)",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/OEADCYJKSKTNBKAOLYTAADNLTAADDLOXAXHDCLAXFPLFKSOELOHHLURHLYFDBZLGBBJYIAFZMSOYKKSWFWWZFNWNSFAATNIDNYSWWTZOAAHDCXSWCYMYDIWLLYLFEHGTDKFYTNFMHNBARELSJTSPPMCSFNLNSRBYYTHLYAAYDNCSPKAMTAADDYOTADLNCSHFYKAEYKAEYKAOCYJKSKTNBKAXAXAYCYAXGMJOTNQZHKYTCT"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "seedsigner-specter-tr-shuffled",
+   "source": "SeedSigner SpecterLegacyXPubQrEncoder, parts out of order",
+   "frames": [
+    "p4of4 MMj92pReUsQ",
+    "p3of4 teoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCt",
+    "p1of4 [73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3L",
+    "p2of4 HQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcL"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-ur-tr-10",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-12/lpadbncslacybahllrpkgrtaadnltaaddlolaxhdclaxzmynfwim",
+    "ur:crypto-output/2-12/lpaobncslacybahllrpkgrfplfksoelohhlurhlyfdbzdljzlrwn",
+    "ur:crypto-output/3-12/lpaxbncslacybahllrpkgrlgbbjyiafzmsoykkswfwwzgwfschvd",
+    "ur:crypto-output/4-12/lpaabncslacybahllrpkgrfnwnsfaatnidnyswwtzoaansrnmhms",
+    "ur:crypto-output/5-12/lpahbncslacybahllrpkgrhdcxswcymydiwllylfehgtgdbniyta",
+    "ur:crypto-output/6-12/lpambncslacybahllrpkgrdkfytnfmhnbarelsjtsppmktsroxss",
+    "ur:crypto-output/7-12/lpatbncslacybahllrpkgrcsfnlnsrbyythlyaaydncsrkwslych",
+    "ur:crypto-output/8-12/lpaybncslacybahllrpkgrpkahtaadehoeadaeaoaeamiornenmo",
+    "ur:crypto-output/9-12/lpasbncslacybahllrpkgrtaaddyotadlncshfykaeyksbfektso",
+    "ur:crypto-output/10-12/lpbkbncslacybahllrpkgraeykaocyjksktnbkaxaxaypmsngegl",
+    "ur:crypto-output/11-12/lpbdbncslacybahllrpkgrcyaxgmjotnasjeghihjkjytpurrpjo",
+    "ur:crypto-output/12-12/lpbnbncslacybahllrpkgrcxkthsjzjzihjyaeaeaeaefhutihvd"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-ur-tr-30",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-5/lpadahcslacybahllrpkhdcytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiahtykmkhh",
+    "ur:crypto-output/2-5/lpaoahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllyvlfniejt",
+    "ur:crypto-output/3-5/lpaxahcslacybahllrpkhdcylfehgtdkfytnfmhnbarelsjtsppmcsfnlnsrbyythlyaaydncspkswvessrt",
+    "ur:crypto-output/4-5/lpaaahcslacybahllrpkhdcyahtaadehoeadaeaoaeamtaaddyotadlncshfykaeykaeykaocyjkhnayldyt",
+    "ur:crypto-output/5-5/lpahahcslacybahllrpkhdcysktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaesrkpvyse"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-ur-tr-120",
+   "source": "urtypes crypto-output as Shrike builds it, SeedSigner ur2 encoder",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslacybahllrpkhdfztaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiafzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllylfehgtdkfytnfmhnbarelsjtktmksben",
+    "ur:crypto-output/2-2/lpaoaocslacybahllrpkhdfzsppmcsfnlnsrbyythlyaaydncspkahtaadehoeadaeaoaeamtaaddyotadlncshfykaeykaeykaocyjksktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyhlvocste"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-ur-tr-mixed-only",
+   "source": "fountain parts past the pure ones only",
+   "frames": [
+    "ur:crypto-output/13-5/lpbtahcslacybahllrpkhdcytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiavsaeiant",
+    "ur:crypto-output/14-5/lpbaahcslacybahllrpkhdcytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiaprhshhzc",
+    "ur:crypto-output/15-5/lpbsahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllytteslopf",
+    "ur:crypto-output/16-5/lpbeahcslacybahllrpkhdcyuyoxkbrpcprnjohyykdmltzcjkrocspagtftjpesgendnyjtnefrfmnscwis",
+    "ur:crypto-output/17-5/lpbyahcslacybahllrpkhdcytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiaetsossvy",
+    "ur:crypto-output/18-5/lpbgahcslacybahllrpkhdcynlmtetnbstjnghfhptweatndvtvoieksosmyvyoymnbsaoeontvockuykily",
+    "ur:crypto-output/19-5/lpbwahcslacybahllrpkhdcyuyoxkbrpcprnjohyykdmltzcjkrocspagtftjpesgendnyjtnefriezcdkay",
+    "ur:crypto-output/20-5/lpbbahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllyecsafgbw",
+    "ur:crypto-output/21-5/lpbzahcslacybahllrpkhdcyuyoxkbrpcprnjohyykdmltzcjkrocspagtftjpesgendnyjtnefrtifhhtsp",
+    "ur:crypto-output/22-5/lpcmahcslacybahllrpkhdcysktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaezodelfce",
+    "ur:crypto-output/23-5/lpchahcslacybahllrpkhdcyltvsgsbzvauyfmidbaqdhtjlyabacfrdnnmdveytpdyazcdtaotalybauymd",
+    "ur:crypto-output/24-5/lpcscsahcslacybahllrpkhdcyceuymutnaodirfaebkgytafdwldwstzodepytovtdkkkvshnjyialrpeoscn",
+    "ur:crypto-output/25-5/lpcscfahcslacybahllrpkhdcytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiajzhgtngs",
+    "ur:crypto-output/26-5/lpcscyahcslacybahllrpkhdcyuotpmkvsotdmoladhdditnfzpruyotbafyutgslyrybzkscmjtbekiqdwtkg",
+    "ur:crypto-output/27-5/lpcscwahcslacybahllrpkhdcystlbwejzcxnlsfhyzmlbhyrenymwurgeihmerftajtvojpbawmhdstpfbzlt",
+    "ur:crypto-output/28-5/lpcsceahcslacybahllrpkhdcyhpdytyzcfeykmkiahfmwladlgetlrdqztnfdpdksbzwelpfhjzsohppepkhl",
+    "ur:crypto-output/29-5/lpcscaahcslacybahllrpkhdcyltvsgsbzvauyfmidbaqdhtjlyabacfrdnnmdveytpdyazcdtaotabsadwefl",
+    "ur:crypto-output/30-5/lpcsckahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllyrksnjose",
+    "ur:crypto-output/31-5/lpcsctahcslacybahllrpkhdcyhpdytyzcfeykmkiahfmwladlgetlrdqztnfdpdksbzwelpfhjzsoadtomdfs",
+    "ur:crypto-output/32-5/lpcscxahcslacybahllrpkhdcyhhgseyotssihglfnzontutmolurpadbdtepemtrtvoiaioflntvolffminny",
+    "ur:crypto-output/33-5/lpcsclahcslacybahllrpkhdcyndeourtkveztlfidaavolsdibycpuefprpfmdrcflklybzgakordwpiauoia",
+    "ur:crypto-output/34-5/lpcscpahcslacybahllrpkhdcylfehgtdkfytnfmhnbarelsjtsppmcsfnlnsrbyythlyaaydncspkbkghtako",
+    "ur:crypto-output/35-5/lpcscnahcslacybahllrpkhdcysktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaefrylmdpd",
+    "ur:crypto-output/36-5/lpcsdkahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllycwrnbeat",
+    "ur:crypto-output/37-5/lpcsdaahcslacybahllrpkhdcyfzmsoykkswfwwzfnwnsfaatnidnyswwtzoaahdcxswcymydiwllyndglatcs",
+    "ur:crypto-output/38-5/lpcsdsahcslacybahllrpkhdcysktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaetlghtyay",
+    "ur:crypto-output/39-5/lpcsdiahcslacybahllrpkhdcyhkmdeomoiyieglfmzondaamurkbzaelgsbytiartchiamofeltmezcldbzbg",
+    "ur:crypto-output/40-5/lpcsdeahcslacybahllrpkhdcysktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaerydyatrp"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-tr-Z",
+   "source": "Shrike descriptor text, BBQr reference split, encoding Z",
+   "frames": [
+    "B$ZU0100CXBMCCUCGAAABUEP5FJF2XBOGUUTUOEXKIFM2UER5CYDMZYY4SOFGZS7D46Z4VWLXMDZTQZJUDLM47KZ4D7WDZHYOSBSM2EGPKIOLBFTCNGGEMV25DJ7GSPAJGTYZNEVMLM5OOEQTTNZXINKWWU2QSUW5C5IXCXX5SCTBP4EK6P4YKURRLAAEYOUKVNX6FR4YRYYI5E2W27C3MZ2D6EHKAH3ZXIVVLYWIYAI7AM674AA"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-tr-2",
+   "source": "Shrike descriptor text, BBQr reference split, encoding 2",
+   "frames": [
+    "B$2U0100ORZCQWZXGNRTKZDBGBQS6OBWNAXTA2BPGBUF26DQOVRDMQTHIJTXGZLTOBLXMRKSIYZUYSCROU3EG3TRMR3GMRLWORGWGULKLFZGGUT2PA2TGUKKNJJXQYLSNIZGCZSZK5RUY5DFN5DVM23ZG5CDGVKLIRIDSULZOJGHA4SRGNLEGRKDN5MTIOLZMZSEIRKII5BXITKNNI4TE4CSMVKXGUJPHQYDWMJ6F4VCSI3YMYYDOYZQOFSA"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-tr-H",
+   "source": "Shrike descriptor text, BBQr reference split, encoding H",
+   "frames": [
+    "B$HU02007472285B37336335646130612F3836682F30682F30685D787075623642674267736573705776455246334C48517536436E716476664576744D63516A597263527A783533514A6A537861726A3261665957634C74656F47566B79374433",
+    "B$HU0201554B4450395179724C70725133564345436F5934397966644445484743744D4D6A39327052655573512F3C303B313E2F2A29237866303763307164"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-bbqr-tr-shuffled",
+   "source": "BBQr parts out of order",
+   "frames": [
+    "B$2U0400ORZCQWZXGNRTKZDBGBQS6OBWNAXTA2BPGBUF26DQOVRDMQTHIJTXGZLTOBLXMRKS",
+    "B$2U0402K5RUY5DFN5DVM23ZG5CDGVKLIRIDSULZOJGHA4SRGNLEGRKDN5MTIOLZMZSEIRKI",
+    "B$2U0403I5BXITKNNI4TE4CSMVKXGUJPHQYDWMJ6F4VCSI3YMYYDOYZQOFSA",
+    "B$2U0401IYZUYSCROU3EG3TRMR3GMRLWORGWGULKLFZGGUT2PA2TGUKKNJJXQYLSNIZGCZSZ"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-text-tr",
+   "source": "Shrike descriptor text as one plain QR",
+   "frames": [
+    "tr([73c5da0a/86h/0h/0h]xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ/<0;1>/*)#xf07c0qd"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "shrike-text-apostrophe-tr",
+   "source": "descriptor with ' for hardened",
+   "frames": [
+    "tr([73c5da0a/86'/0'/0']xpub6BgBgsespWvERF3LHQu6CnqdvfEvtMcQjYrcRzx53QJjSxarj2afYWcLteoGVky7D3UKDP9QyrLprQ3VCECoY49yfdDEHGCtMMj92pReUsQ/<0;1>/*)#kjk9q86c"
+   ],
+   "expect": {
+    "scriptType": "tr",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+    "change0": "bc1p3qkhfews2uk44qtvauqyr2ttdsw7svhkl9nkm9s9c3x4ax5h60wqwruhk7"
+   }
+  },
+  {
+   "name": "coldcard-keyexpr-pkh",
+   "source": "Coldcard make_key_expression_export format",
+   "frames": [
+    "[73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "coldcard-descriptor-two-lines-pkh",
+   "source": "Coldcard descriptor export without <0;1> (two lines)",
+   "frames": [
+    "pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/0/*)#5l2aanww\npkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/1/*)#9t0uqx7k"
+   ],
+   "expect": {
+    "scriptType": "pkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+    "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+   }
+  },
+  {
+   "name": "coldcard-keyexpr-shWpkh",
+   "source": "Coldcard make_key_expression_export format",
+   "frames": [
+    "[73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "coldcard-descriptor-two-lines-shWpkh",
+   "source": "Coldcard descriptor export without <0;1> (two lines)",
+   "frames": [
+    "sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/0/*))#vu666hnq\nsh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/1/*))#ea5vzgxl"
+   ],
+   "expect": {
+    "scriptType": "shWpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+    "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+   }
+  },
+  {
+   "name": "coldcard-keyexpr-wpkh",
+   "source": "Coldcard make_key_expression_export format",
+   "frames": [
+    "[73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "coldcard-descriptor-two-lines-wpkh",
+   "source": "Coldcard descriptor export without <0;1> (two lines)",
+   "frames": [
+    "wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*)#afwvtk2s\nwpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/1/*)#vatdkr6g"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "coldcard-bare-xpub",
+   "source": "Coldcard Export XPUB (no origin)",
+   "frames": [
+    "xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V"
+   ],
+   "refuse": "missingOrigin"
+  },
+  {
+   "name": "coldcard-json-bbqr-2",
+   "source": "Coldcard generic export, BBQr J base32 as the Q shows it",
+   "frames": [
+    "B$2J0C00PMRGG2DBNFXCEORAEJBFIQZCFQQCE6DGOARDUIBCG4ZUGNKEIEYECIRMEARGCY3DN52W45BCHIQDALBAEJ4HA5LCEI5CAITYOB2WENRWGFGXSTLXIFYVEYTDIZVVASDVMNGW44SHJZ5EI53CGZ2GKQKYGFJGES2RNVYXIRKGHBVUWM22G5GFUNJZOFQWMQ3KII4WKQ2SJRUVIVSHGN2XQQTYM5FXMUTHMJ2WEUTIOFJUWWDOI5DWEMLBN5QXCTDSOBGUERDSKZ4GOYJYEIWCAITCNFYDINBCHIQHWITOMFWWKIR2EARHAMTQNNUCELBAEJ4GM4BCHIQCEMJVGVBEGQJVHERCYIBCMRSXE2LWEI5CAITNF42DI2BPGBUC6MDI",
+    "B$2J0C01EIWCAITYOB2WEIR2EARHQ4DVMI3EE33TMZBW42LGPJ4GGRTXOJJXUULJOF2TERCCKZKHG2DLINMGCY3WJZZVOR2ZJJLFM2DIMF3UCN3EGRJDKV2TK5DUMTTCNE4EC5ZWLJJGGMLCOJ4E26KXJV5EOM2EKNJVGU3PMVVWW5LENBKWIOLZJRRDM4LYGM4VIOLOJVSGUIRMEARGIZLTMMRDUIBCOBVWQKC3G4ZWGNLEMEYGCLZUGRUC6MDIF4YGQXLYOB2WENSCN5ZWMQ3ONFTHU6DDIZ3XEU32KFUXC5JSIRBFMVDTNBVUGWDBMN3E442XI5MUUVSWNBUGC52BG5SDIURVK5JVOR2GJZRGSOCBO43FUUTDGFRHE6CNPFLU26SH",
+    "B$2J0C02GNCFGU2TKNXWK23LOVSGQVLEHF4UYYRWOF4DGOKUHFXE2ZDKF46DAOZRHYXSUKJDNN3TEODMG5WWIIRMEARGM2LSON2CEORAEIYUY4KCI5JUW5KYGV4VSVLPNZVHQVBVOFDWM4CVONMEWWKZK5SWCYSBEJ6SYIBCMJUXANBZEI5CA6ZCNZQW2ZJCHIQCE4BSONUC24BSO5YGW2BCFQQCE6DGOARDUIBCGNCDANKGIY3TKIRMEARGIZLSNF3CEORAEJWS6NBZNAXTA2BPGBUCELBAEJ4HA5LCEI5CAITYOB2WENSDGZXFC52IMFLWEU3SPJZTK5C2GFYTO3JVKI4WGUCLHFSVS4COJVDGK43JLBZVS4THMMYVAODCOZGEYQLF",
+    "B$2J0C03OQ4UUZSINJMVQS3KKRXUIODDIJJHG52KLBMGEYSGOBMGO53TON3VMUCBLJ5EWTLBGFVFK4BSNNLGWR2WKVQUUYJXEIWCAITEMVZWGIR2EARHG2BIO5YGW2BILM3TGYZVMRQTAYJPGQ4WQLZQNAXTA2C5PBYHKYRWIM3G4ULXJBQVOYSTOJ5HGNLULIYXCN3NGVJDSY2QJM4WKWLQJZGUMZLTNFMHGWLSM5RTCUBYMJ3EYTCBMV2DSSTGJBVFSWCLNJKG6RBYMNBFE43XJJMFQYTCIZYFQZ3XONZXOVSQIFNHUS2NMEYWUVLQGJVVM22HKZKWCSTBG4XTYMB3GE7C6KRJFERXU3LZM5XGUM3FEIWCAIS7OB2WEIR2EARHS4DV",
+    "B$2J0C04MI3FO5ZTNFRHQVTGI55EY4SBJAYVATTDNJ4UCV3FNZGVIYTCIFXXGR2OII3FM5TNKNCWO6LUKNCVEOLBPJGEIV2DPBXUU52XG5FWKN3JMNWWS6SCJVMHE6SCPA4TSNZZIZTGCSDYJBRXEQLSMYZXUYTFJJFEUVK2KBTDMNRTPJZVAIRMEARGM2LSON2CEORAEIZTOVTVMNMVGYKYJRBUC43YLF4UCUDGMJJWSOLFNA2GSRLDMJJWQZ3GEJ6SYIBCMJUXAOBUEI5CA6ZCNZQW2ZJCHIQCE4BSO5YGW2BCFQQCE6DGOARDUIBCG5CUMMZSIJCEEIRMEARGIZLSNF3CEORAEJWS6OBUNAXTA2BPGBUCELBAEJ4HA5LCEI5CAITY",
+    "B$2J0C05OB2WENSDMF2FOZDJLJUW6ZDNKVSVIRDQHBGFINLPOI4G43LCJNHGG5LZOZ5DOV3ZNNZVMRTLJNBDIUSIO5BUIM2YPF2XMUCFMJ3HCQKRLEZXEQKQONUFOY2NJRXVAMTGJVDE2S2IKBFDIWTFLJMFSVSVNBGHMMKWJVZGUUCDG5IFONSWEIWCAITEMVZWGIR2EARHO4DLNAUFWNZTMM2WIYJQMEXTQNDIF4YGQLZQNBOXQ4DVMI3EGYLUK5SGSWTJN5SG2VLFKRCHAOCMKQ2W64RYNZWWES2OMN2XS5T2G5LXS23TKZDGWS2CGRJEQ52DIQZVQ6LVOZIEKYTWOFAVCWJTOJAVA43IK5RU2TDPKAZGMTKGJVFUQUCKGRNGKWSY",
+    "B$2J0C06LFLFK2CMOYYVMTLSNJIEGN2QK43FMLZ4GA5TCPRPFIUSG4LGGQ2XA3LZNARCYIBCL5YHKYRCHIQCE6TQOVRDM4SGKI3XSNCRGJAWS2SCIVYVIVLROVUFM6RTHE4GQ5CEIZZHI6LNIQ4XQWKZMZDTC3JUO5AWG5SQNBME4ZSFGNCWMSBROIYUCRDRORTFGZCWINKG6VKHHA3DQUTWKVKWWZ2EJNTDGMLNI5CHIS3TIFMXUMTPPIZECR3VORNFS4ZCFQQCEZTJOJZXIIR2EARGEYZROFRXEODUMU2GW4RWGA4WOY3BO52XI3LSPJQTA2RUPB3DQMDKPE4HUMZQGZTHS5JCPUWCAITCNFYDIOC7GERDUID3EJXGC3LFEI5CAITN",
+    "B$2J0C07OMRCYIBCPBTHAIR2EARDCQ2GGI4TOMJWEIWCAITEMVZGS5RCHIQCE3JPGQ4GQLZQNAXTA2BPGFUCELBAEJ4HA5LCEI5CAITYOB2WENSENNDECWCXKEZGISDYNZGUW32TIJXWOSDSO4YXEZ2OJJFVENDVNVSGE3SOKZHFIWLFINDWGZDVPBLW4TSVJBTUO4DUOFCVCV2QJNJG2ZKXGRNG4NCGJBJWETCNIJFUKV2ZMFGUIWLVGQ3VS5DHGZCGIRTOKBHHIODIO5XDK3KFEIWCAITEMVZWGIR2EARHG2BIO5ZWQKDTN5ZHIZLENV2WY5DJFBGSYWZXGNRTKZDBGBQS6NBYNAXTA2BPGBUC6MLILV4HA5LCGZCGWRSBLBLVCMTE",
+    "B$2J0C08JB4G4TKLN5JUE33HJBZHOMLSM5HEUS2SGR2W2ZDCNZHFMTSULFSUGR3DMR2XQV3OJZKUQZ2HOB2HCRKRK5IEWUTNMVLTIWTOGRDEQU3CJRGUES2FK5MWCTKELF2TIN2ZORTTMRDEIZXFATTUHBUHO3RVNVCS6MBPFIWC4LROFEUSSIT5FQQCEYTJOA2DQXZSEI5CA6ZCNZQW2ZJCHIQCE3LTEIWCAITYMZYCEORAEIYUGRRSHE3TCNRCFQQCEZDFOJUXMIR2EARG2LZUHBUC6MDIF4YGQLZSNARCYIBCPBYHKYRCHIQCE6DQOVRDMRDLIZAVQV2RGJSEQ6DRGJ3GC5DSOQ4XC6KBGNRFQWKVGRKG6V2RO5BUQYTGGVMEEMTN",
+    "B$2J0C09KNKGK6DDJBNEGZKLKMYVMWSZMNIG6QTEGVMDQ6KWMNRFQRSIJJJDSURYKVBVM4DUHAZFMWBRKZUFEMRYNVBXS6CVIZGDI4RWJNDHEZRCFQQCEZDFONRSEORAEJ3XG2BIONXXE5DFMRWXK3DUNEUE2LC3G4ZWGNLEMEYGCLZUHBUC6MDIF4YGQLZSNBOXQ4DVMI3EI22GIFMFOUJSMREHQ4JSOZQXI4TUHFYXSQJTMJMFSVJUKRXVOULXINEGEZRVLBBDE3KTKRSXQY2ILJBWKS2TGFLFUWLDKBXUEZBVLA4HSVTDMJMEMSCKKI4VEOCVINLHA5BYGJLFQMKWNBJDEODNIN4XQVKGJQ2HENSLIZZGMLZQF4VCYLROFYUSSIT5",
+    "B$2J0C0AFQQCEYTJOA2DKIR2EB5SE3TBNVSSEORAEJWXGIRMEARHQZTQEI5CAIRXGNBTKRCBGBASELBAEJSGK4TJOYRDUIBCNUXTINLIEIWCAITYOB2WEIR2EARHQ4DVMI3DQ2TSKJ5FC33QKNKVG2LDPJ2XC2SSO53FM3RTINDHIU2FLJMTMYJTNJRFINRWJRGTG5DWOQYXEWDULFKDOVLENE4GI5BTNUYXC2RTOE4HAS22NJ2DO5DROJJXIN3CKJHDITCEGJ3FGVTRGEYTMN2QKNATKQLZJUZTCRSVJB3VKIRMEARGIZLTMMRDUIBCONUCQ43POJ2GKZDNOVWHI2JIJUWFWNZTMM2WIYJQMEXTINLILV4HA5LCGY4GU4SSPJIW64CT",
+    "B$2J0C0BKVJWSY32OVYWUUTXOZLG4M2DIZ2FGRK2LE3GCM3KMJKDMNSMJUZXI5TUGFZFQ5CZKQ3VKZDJHBSHIM3NGFYWUM3RHBYEWWTKOQ3XI4LSKN2DOYSSJY2EYRBSOZJVM4JRGE3DOUCTIE2UC6KNGMYUMVKIO5KS6MBPFIWC4LROFEUSE7L5"
+   ],
+   "accounts": [
+    {
+     "scriptType": "wpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+     "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+    },
+    {
+     "scriptType": "shWpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+     "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+    },
+    {
+     "scriptType": "pkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+     "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+    }
+   ]
+  },
+  {
+   "name": "coldcard-json-bbqr-Z",
+   "source": "same, zlib",
+   "frames": [
+    "B$ZJ0600XWJOTDU3KYAEMXZFOL7MYRDJNR3GRK2KFQDGJQGC5S4IUIRORMAYP7NSIZ47PDWTZHCOG2FKJJK4PQVSXBBOF6D447FSUTEDVROP36TGYVM7Z2X5TPKZJVEXHMFOGCMB3WYJPIZABSV35BAPY6N4WA3VB4XE6XD6JEJNCZTNMQNQHBHCLGL7WUBLLNU36CBDEBQ4Y6UIAGKEHUOAVVEJ6FPMJCUUPATJQKCM6OJG4YGTLMY4BHVSO3R2FGBXCAR5GDJMMVF4KKJAAESUIGR3NNOGBGWTHHIC7IBAFMQ2Y4P557LFKUDEK7EBVDI7VHC6MERQJQPRFTAVZDVCXDGYNS3BWHDPC5F5XFOKXWZ7YBKV3QUXLGZEZIJYW3THFSE2",
+    "B$ZJ0601DYKTRR7K2IZ66BPBWDXVZSO7HFHJUBRDJNC3QQNYUYVYS64Q2HWEQHUNCAA63JGNV23ERGDAHZ6KV6D452R5JDUYLECWIM3BRTCZIWUU76G5JBO7WDH6TXM7CQLBEUNQBF7NA7L4MWSPL34336ID7VXP53PZ4R4U7ZGBLUIFGLE5UDT6SOUTNHDEFK6UPTF6LWK7SZARRWKNI5XHFG7O7RQBMBLV6H2XMFXFN2OSL5VHI7F6BUTGYCCRUSENW3MYS63ODSPSGDFICC6MO3UQQ6CEDKVCADBG2QKSN5XLXUTMMXPGOV7HWCQRTUDIHKVSGFSHNCM47OPJEW4VICDZZUMNHPHQGQFMXXJ5Q5NDUOZ4ORORAISLO27U5SOCLRYO",
+    "B$ZJ0602OYAXLPKNS7PI2N73GDH7M6J5VSTX33W7F3CXYKTTFS7JA7T2SQ2F62G4CHF4BZBE2KRLNLEM5D5TBH2ZG4XDKCYAW3VKIPKHHJBWC3SPGM2LOBQTFSVOB4STWUNV2SUJVEWCZMUF2O6HNYJGQ2QRQMIJ4REQ4W5WJWYALRF33XHD52QJJFREXJZ7NMB2HHB66TG4AU3ZW2N7ZGOVCNQGMTE44LMTMBDGPJFL5N2B4M3W3XDEIFWUKDHFATXCMCY2P4YYWAF2KF3MZKVIWBRUXKDJ2URKVFROBOQOZQ36DYLMVHOPTURZ4FIOG7SJCFZQN7XAO7ILQ2DD36CYZPVF32UGTJNOS2FCRGNCF2Z37QMB6PO7WFJXKQA4VXGXLHWS",
+    "B$ZJ0603LXJLTTXCU2ESPPEPV7GPJVGE3MTMDCN2TDJ6WJEWBNGCWGWURQPVANWLXFWWHWKNT45AXRWQFEKMIFWOQXAEZPU7JBEIDD3MHDUKTN2PW3MDNEMRCZQYKBRGM3SPAVTFJM2ESG4DNWPU7AUSMBECCCKQ5FMH6QNLAVS2KHQ67XXFSERAISNLBJLBRSPVW4WDTTBGB3DB2EXMCJWHU6A55ZBTXVQBWMUZ7PXWTYHUE7SFSHCFO4KQNQULFBBSDZCNDA4P22D6RX6NZBTQCZM46PNASE6JLGSSTFOHLEW3CFUU7645MLQH2EMBOLX6YLJ742STB2RHW7ONX4SJVJQ3GPNYXJRBJMMLD5FVZFCNUBVJZMTV7VABH7A6U56HQIUF",
+    "B$ZJ0604JAWPKPNE2OYSJCXNOUNV26RXHZ6LXKUFOFKPJH3BO2T3376RZI27DR2XYZOG7VXP3Z77R4HB737P5SR27IP2ZI77NC6UDBYAW2IGSZQWAOPG7Y2W4UPEMXQGBHQXC2DBLLYRJSSHHZLEZRBZ7KQV44IR4HI3GEYCJ6KHOBTD2A3O7VEQIYOQ64KSAOSQW7U6NRI4KW2SCHN6JWX2X5JY57VM7R7WN7FB7TETR4NSN4FOGCMB3WYLPPUJT425G6LLFSD2UNTNGMFZPPWJRVYXASUMC6Q3SPP2MSAOLQBCJFK4HYAASHLIHPSF3FIUMRYQFOICNRY2XJLI4ONEMDJZVEACYYPFOBLUGCOQMQKIJI3VTAU5GUGBC3LZWRX6E7WR",
+    "B$ZJ0605GLYSR57VZCXOK7X5BM"
+   ],
+   "accounts": [
+    {
+     "scriptType": "wpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+     "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+    },
+    {
+     "scriptType": "shWpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+     "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+    },
+    {
+     "scriptType": "pkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+     "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+    }
+   ]
+  },
+  {
+   "name": "coldcard-json-bbqr-shuffled",
+   "source": "same, out of order",
+   "frames": [
+    "B$2J0O0LNVSSEORAEJWXGIRMEARHQZTQEI5CAIRXGNBTKRCBGBASELBAEJSGK4TJOYRDUIBCNUXTINLIEIWCAITYOB2WEIR2EARHQ4DVMI3DQ2TSKJ5FC33QKNKVG2LDPJ2XC2SSO53FM3RTINDHIU2FLJMTMYJTNJRFINRWJRGTG5DWOQYXEWDULFKDOVLE",
+    "B$2J0O0CMN2XS5T2G5LXS23TKZDGWS2CGRJEQ52DIQZVQ6LVOZIEKYTWOFAVCWJTOJAVA43IK5RU2TDPKAZGMTKGJVFUQUCKGRNGKWSYLFLFK2CMOYYVMTLSNJIEGN2QK43FMLZ4GA5TCPRPFIUSG4LGGQ2XA3LZNARCYIBCL5YHKYRCHIQCE6TQOVRDM4SG",
+    "B$2J0O0HMR2XQV3OJZKUQZ2HOB2HCRKRK5IEWUTNMVLTIWTOGRDEQU3CJRGUES2FK5MWCTKELF2TIN2ZORTTMRDEIZXFATTUHBUHO3RVNVCS6MBPFIWC4LROFEUSSIT5FQQCEYTJOA2DQXZSEI5CA6ZCNZQW2ZJCHIQCE3LTEIWCAITYMZYCEORAEIYUGRRS",
+    "B$2J0O0KHFYXSQJTMJMFSVJUKRXVOULXINEGEZRVLBBDE3KTKRSXQY2ILJBWKS2TGFLFUWLDKBXUEZBVLA4HSVTDMJMEMSCKKI4VEOCVINLHA5BYGJLFQMKWNBJDEODNIN4XQVKGJQ2HENSLIZZGMLZQF4VCYLROFYUSSIT5FQQCEYTJOA2DKIR2EB5SE3TB",
+    "B$2J0O0FGFUCELBAEJ4HA5LCEI5CAITYOB2WENSENNDECWCXKEZGISDYNZGUW32TIJXWOSDSO4YXEZ2OJJFVENDVNVSGE3SOKZHFIWLFINDWGZDVPBLW4TSVJBTUO4DUOFCVCV2QJNJG2ZKXGRNG4NCGJBJWETCNIJFUKV2ZMFGUIWLVGQ3VS5DHGZCGIRTO",
+    "B$2J0O0EEARGEYZROFRXEODUMU2GW4RWGA4WOY3BO52XI3LSPJQTA2RUPB3DQMDKPE4HUMZQGZTHS5JCPUWCAITCNFYDIOC7GERDUID3EJXGC3LFEI5CAITNOMRCYIBCPBTHAIR2EARDCQ2GGI4TOMJWEIWCAITEMVZGS5RCHIQCE3JPGQ4GQLZQNAXTA2BP",
+    "B$2J0O0GKBHHIODIO5XDK3KFEIWCAITEMVZWGIR2EARHG2BIO5ZWQKDTN5ZHIZLENV2WY5DJFBGSYWZXGNRTKZDBGBQS6NBYNAXTA2BPGBUC6MLILV4HA5LCGZCGWRSBLBLVCMTEJB4G4TKLN5JUE33HJBZHOMLSM5HEUS2SGR2W2ZDCNZHFMTSULFSUGR3D",
+    "B$2J0O0AOARDUIBCG5CUMMZSIJCEEIRMEARGIZLSNF3CEORAEJWS6OBUNAXTA2BPGBUCELBAEJ4HA5LCEI5CAITYOB2WENSDMF2FOZDJLJUW6ZDNKVSVIRDQHBGFINLPOI4G43LCJNHGG5LZOZ5DOV3ZNNZVMRTLJNBDIUSIO5BUIM2YPF2XMUCFMJ3HCQKR",
+    "B$2J0O07GQ4WQLZQNAXTA2C5PBYHKYRWIM3G4ULXJBQVOYSTOJ5HGNLULIYXCN3NGVJDSY2QJM4WKWLQJZGUMZLTNFMHGWLSM5RTCUBYMJ3EYTCBMV2DSSTGJBVFSWCLNJKG6RBYMNBFE43XJJMFQYTCIZYFQZ3XONZXOVSQIFNHUS2NMEYWUVLQGJVVM22H",
+    "B$2J0O02F42DI2BPGBUC6MDIEIWCAITYOB2WEIR2EARHQ4DVMI3EE33TMZBW42LGPJ4GGRTXOJJXUULJOF2TERCCKZKHG2DLINMGCY3WJZZVOR2ZJJLFM2DIMF3UCN3EGRJDKV2TK5DUMTTCNE4EC5ZWLJJGGMLCOJ4E26KXJV5EOM2EKNJVGU3PMVVWW5LE",
+    "B$2J0O01OFQWMQ3KII4WKQ2SJRUVIVSHGN2XQQTYM5FXMUTHMJ2WEUTIOFJUWWDOI5DWEMLBN5QXCTDSOBGUERDSKZ4GOYJYEIWCAITCNFYDINBCHIQHWITOMFWWKIR2EARHAMTQNNUCELBAEJ4GM4BCHIQCEMJVGVBEGQJVHERCYIBCMRSXE2LWEI5CAITN",
+    "B$2J0O0NOVYWUUTXOZLG4M2DIZ2FGRK2LE3GCM3KMJKDMNSMJUZXI5TUGFZFQ5CZKQ3VKZDJHBSHIM3NGFYWUM3RHBYEWWTKOQ3XI4LSKN2DOYSSJY2EYRBSOZJVM4JRGE3DOUCTIE2UC6KNGMYUMVKIO5KS6MBPFIWC4LROFEUSE7L5",
+    "B$2J0O05EJ6SYIBCMJUXANBZEI5CA6ZCNZQW2ZJCHIQCE4BSONUC24BSO5YGW2BCFQQCE6DGOARDUIBCGNCDANKGIY3TKIRMEARGIZLSNF3CEORAEJWS6NBZNAXTA2BPGBUCELBAEJ4HA5LCEI5CAITYOB2WENSDGZXFC52IMFLWEU3SPJZTK5C2GFYTO3JV",
+    "B$2J0O0IHE3TCNRCFQQCEZDFOJUXMIR2EARG2LZUHBUC6MDIF4YGQLZSNARCYIBCPBYHKYRCHIQCE6DQOVRDMRDLIZAVQV2RGJSEQ6DRGJ3GC5DSOQ4XC6KBGNRFQWKVGRKG6V2RO5BUQYTGGVMEEMTNKNKGK6DDJBNEGZKLKMYVMWSZMNIG6QTEGVMDQ6KW",
+    "B$2J0O03NBKWIOLZJRRDM4LYGM4VIOLOJVSGUIRMEARGIZLTMMRDUIBCOBVWQKC3G4ZWGNLEMEYGCLZUGRUC6MDIF4YGQXLYOB2WENSCN5ZWMQ3ONFTHU6DDIZ3XEU32KFUXC5JSIRBFMVDTNBVUGWDBMN3E442XI5MUUVSWNBUGC52BG5SDIURVK5JVOR2G",
+    "B$2J0O0MNE4GI5BTNUYXC2RTOE4HAS22NJ2DO5DROJJXIN3CKJHDITCEGJ3FGVTRGEYTMN2QKNATKQLZJUZTCRSVJB3VKIRMEARGIZLTMMRDUIBCONUCQ43POJ2GKZDNOVWHI2JIJUWFWNZTMM2WIYJQMEXTINLILV4HA5LCGY4GU4SSPJIW64CTKVJWSY32",
+    "B$2J0O06KI4WGUCLHFSVS4COJVDGK43JLBZVS4THMMYVAODCOZGEYQLFOQ4UUZSINJMVQS3KKRXUIODDIJJHG52KLBMGEYSGOBMGO53TON3VMUCBLJ5EWTLBGFVFK4BSNNLGWR2WKVQUUYJXEIWCAITEMVZWGIR2EARHG2BIO5YGW2BILM3TGYZVMRQTAYJP",
+    "B$2J0O0BLEZXEQKQONUFOY2NJRXVAMTGJVDE2S2IKBFDIWTFLJMFSVSVNBGHMMKWJVZGUUCDG5IFONSWEIWCAITEMVZWGIR2EARHO4DLNAUFWNZTMM2WIYJQMEXTQNDIF4YGQLZQNBOXQ4DVMI3EGYLUK5SGSWTJN5SG2VLFKRCHAOCMKQ2W64RYNZWWES2O",
+    "B$2J0O0DKI3XSNCRGJAWS2SCIVYVIVLROVUFM6RTHE4GQ5CEIZZHI6LNIQ4XQWKZMZDTC3JUO5AWG5SQNBME4ZSFGNCWMSBROIYUCRDRORTFGZCWINKG6VKHHA3DQUTWKVKWWZ2EJNTDGMLNI5CHIS3TIFMXUMTPPIZECR3VORNFS4ZCFQQCEZTJOJZXIIR2",
+    "B$2J0O08KZKWCSTBG4XTYMB3GE7C6KRJFERXU3LZM5XGUM3FEIWCAIS7OB2WEIR2EARHS4DVMI3FO5ZTNFRHQVTGI55EY4SBJAYVATTDNJ4UCV3FNZGVIYTCIFXXGR2OII3FM5TNKNCWO6LUKNCVEOLBPJGEIV2DPBXUU52XG5FWKN3JMNWWS6SCJVMHE6SC",
+    "B$2J0O04JZRGSOCBO43FUUTDGFRHE6CNPFLU26SHGNCFGU2TKNXWK23LOVSGQVLEHF4UYYRWOF4DGOKUHFXE2ZDKF46DAOZRHYXSUKJDNN3TEODMG5WWIIRMEARGM2LSON2CEORAEIYUY4KCI5JUW5KYGV4VSVLPNZVHQVBVOFDWM4CVONMEWWKZK5SWCYSB",
+    "B$2J0O00PMRGG2DBNFXCEORAEJBFIQZCFQQCE6DGOARDUIBCG4ZUGNKEIEYECIRMEARGCY3DN52W45BCHIQDALBAEJ4HA5LCEI5CAITYOB2WENRWGFGXSTLXIFYVEYTDIZVVASDVMNGW44SHJZ5EI53CGZ2GKQKYGFJGES2RNVYXIRKGHBVUWM22G5GFUNJZ",
+    "B$2J0O09PA4TSNZZIZTGCSDYJBRXEQLSMYZXUYTFJJFEUVK2KBTDMNRTPJZVAIRMEARGM2LSON2CEORAEIZTOVTVMNMVGYKYJRBUC43YLF4UCUDGMJJWSOLFNA2GSRLDMJJWQZ3GEJ6SYIBCMJUXAOBUEI5CA6ZCNZQW2ZJCHIQCE4BSO5YGW2BCFQQCE6DG",
+    "B$2J0O0JMNRFQRSIJJJDSURYKVBVM4DUHAZFMWBRKZUFEMRYNVBXS6CVIZGDI4RWJNDHEZRCFQQCEZDFONRSEORAEJ3XG2BIONXXE5DFMRWXK3DUNEUE2LC3G4ZWGNLEMEYGCLZUHBUC6MDIF4YGQLZSNBOXQ4DVMI3EI22GIFMFOUJSMREHQ4JSOZQXI4TU"
+   ],
+   "accounts": [
+    {
+     "scriptType": "wpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+     "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+    },
+    {
+     "scriptType": "shWpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+     "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+    },
+    {
+     "scriptType": "pkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+     "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+    }
+   ]
+  },
+  {
+   "name": "coldcard-json-plain",
+   "source": "the JSON as one plain QR",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip49\": {\"name\": \"p2sh-p2wpkh\", \"xfp\": \"3D05FF75\", \"deriv\": \"m/49h/0h/0h\", \"xpub\": \"xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7\", \"desc\": \"sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e\", \"_pub\": \"ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP\", \"first\": \"37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf\"}, \"bip84\": {\"name\": \"p2wpkh\", \"xfp\": \"7EF32BDB\", \"deriv\": \"m/84h/0h/0h\", \"xpub\": \"xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V\", \"desc\": \"wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh\", \"_pub\": \"zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs\", \"first\": \"bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "accounts": [
+    {
+     "scriptType": "wpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+     "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+    },
+    {
+     "scriptType": "shWpkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf",
+     "change0": "34K56kSjgUCUSD8GTtuF7c9Zzwokbs6uZ7"
+    },
+    {
+     "scriptType": "pkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+     "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+    }
+   ]
+  },
+  {
+   "name": "coldcard-json-only-44",
+   "source": "export holding only bip44",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "accounts": [
+    {
+     "scriptType": "pkh",
+     "fingerprint": "73c5da0a",
+     "receive0": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+     "change0": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+    }
+   ]
+  },
+  {
+   "name": "coldcard-json-first-tampered",
+   "source": "bip84 'first' is not the wallet's first address",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip49\": {\"name\": \"p2sh-p2wpkh\", \"xfp\": \"3D05FF75\", \"deriv\": \"m/49h/0h/0h\", \"xpub\": \"xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7\", \"desc\": \"sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e\", \"_pub\": \"ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP\", \"first\": \"37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf\"}, \"bip84\": {\"name\": \"p2wpkh\", \"xfp\": \"7EF32BDB\", \"deriv\": \"m/84h/0h/0h\", \"xpub\": \"xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V\", \"desc\": \"wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh\", \"_pub\": \"zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs\", \"first\": \"bc1qnjg0jd8228aq7egyzacy8cys3knf9xvrerkf9g\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "refuse": "invalid"
+  },
+  {
+   "name": "coldcard-json-testnet",
+   "source": "chain XTN",
+   "frames": [
+    "{\"chain\": \"XTN\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip49\": {\"name\": \"p2sh-p2wpkh\", \"xfp\": \"3D05FF75\", \"deriv\": \"m/49h/0h/0h\", \"xpub\": \"xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7\", \"desc\": \"sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e\", \"_pub\": \"ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP\", \"first\": \"37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf\"}, \"bip84\": {\"name\": \"p2wpkh\", \"xfp\": \"7EF32BDB\", \"deriv\": \"m/84h/0h/0h\", \"xpub\": \"xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V\", \"desc\": \"wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh\", \"_pub\": \"zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs\", \"first\": \"bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "refuse": "testnet"
+  },
+  {
+   "name": "coldcard-json-other-xfp",
+   "source": "top-level xfp differs from the descriptors' fingerprint",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"DEADBEEF\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip49\": {\"name\": \"p2sh-p2wpkh\", \"xfp\": \"3D05FF75\", \"deriv\": \"m/49h/0h/0h\", \"xpub\": \"xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7\", \"desc\": \"sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e\", \"_pub\": \"ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP\", \"first\": \"37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf\"}, \"bip84\": {\"name\": \"p2wpkh\", \"xfp\": \"7EF32BDB\", \"deriv\": \"m/84h/0h/0h\", \"xpub\": \"xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V\", \"desc\": \"wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh\", \"_pub\": \"zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs\", \"first\": \"bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "refuse": "invalid"
+  },
+  {
+   "name": "coldcard-json-no-single-key",
+   "source": "only multisig entries",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU/0/*,...))\"}}"
+   ],
+   "refuse": "unsupportedType"
+  },
+  {
+   "name": "json-not-coldcard",
+   "source": "JSON that is not a wallet export",
+   "frames": [
+    "{\"hello\": \"world\"}"
+   ],
+   "refuse": "notAWallet"
+  },
+  {
+   "name": "json-truncated",
+   "source": "JSON cut short",
+   "frames": [
+    "{\"chain\": \"BTC\", \"xfp\": \"73C5DA0A\", \"account\": 0, \"xpub\": \"xpub661MyMwAqRbcFkPHucMnrGNzDwb6teAX1RbKQmqtEF8kK3Z7LZ59qafCjB9eCRLiTVG3uxBxgKvRgbubRhqSKXnGGb1aoaqLrpMBDrVxga8\", \"bip44\": {\"name\": \"p2pkh\", \"xfp\": \"155BCA59\", \"deriv\": \"m/44h/0h/0h\", \"xpub\": \"xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj\", \"desc\": \"pkh([73c5da0a/44h/0h/0h]xpub6BosfCnifzxcFwrSzQiqu2DBVTshkCXacvNsWGYJVVhhawA7d4R5WSWGFNbi8Aw6ZRc1brxMyWMzG3DSSSSoekkudhUd9yLb6qx39T9nMdj/<0;1>/*)#kw28l7md\", \"first\": \"1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA\"}, \"bip49\": {\"name\": \"p2sh-p2wpkh\", \"xfp\": \"3D05FF75\", \"deriv\": \"m/49h/0h/0h\", \"xpub\": \"xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7\", \"desc\": \"sh(wpkh([73c5da0a/49h/0h/0h]xpub6C6nQwHaWbSrzs5tZ1q7m5R9cPK9eYpNMFesiXsYrgc1P8bvLLAet9JfHjYXKjToD8cBRswJXXbbFpXgwsswVPAZzKMa1jUp2kVkGVUaJa7/<0;1>/*))#zmygnj3e\", \"_pub\": \"ypub6Ww3ibxVfGzLrAH1PNcjyAWenMTbbAosGNB6VvmSEgytSER9azLDWCxoJwW7Ke7icmizBMXrzBx9979FfaHxHcrArf3zbeJJJUZPf663zsP\", \"first\": \"37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf\"}, \"bip84\": {\"name\": \"p2wpkh\", \"xfp\": \"7EF32BDB\", \"deriv\": \"m/84h/0h/0h\", \"xpub\": \"xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V\", \"desc\": \"wpkh([73c5da0a/84h/0h/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/<0;1>/*)#qf45pmyh\", \"_pub\": \"zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs\", \"first\": \"bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu\"}, \"bip48_1\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/1h\", \"xpub\": \"xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE\", \"desc\": \"sh(wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/1h]xpub6DkFAXWQ2dHxnMKoSBogHrw1rgNJKR4umdbnNVNTYeCGcduxWnNUHgGptqEQWPKRmeW4Zn4FHSbLMBKEWYaMDYu47Ytg6DdFnPNt8hwn5mE/0/*,...)))\"}, \"bip48_2\": {\"name\": \"ms\", \"xfp\": \"1CF29716\", \"deriv\": \"m/48h/0h/0h/2h\", \"xpub\": \"xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf\", \"desc\": \"wsh(sortedmulti(M,[73c5da0a/48h/0h/0h/2h]xpub6DkFAXWQ2dHxq2vatrt9qyA3bXYU4ToWQwCHbf5XB2mSTexcHZCeKS1VZYcPoBd5X8yVcbXFHJR9R8UCVpt82VX1VhR28mCyxUFL4r6KFrf/0/*,...))\"}, \"bip45\": {\"name\": \"ms\", \"xfp\": \"73C5DA0A\", \"deriv\": \"m/45h\", \"xpub\": \"xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bRN4LD2vSVq1167PSA5AyM31FUHwU\", \"desc\": \"sh(sortedmulti(M,[73c5da0a/45h]xpub68jrRzQopSUSiczuqjRwvVn3CFtSEZY6a3jbT66LM3tvt1rXtYT7Udi8dt3m1qj3q8pKZjt7tqrSt7bR"
+   ],
+   "refuse": "corruptQR"
+  },
+  {
+   "name": "stray-qr-then-wallet",
+   "source": "two unrelated QR codes, then SeedSigner's static export",
+   "frames": [
+    "https://example.com/menu",
+    "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "[73c5da0a/84h/0h/0h]zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "psbt-then-wallet",
+   "source": "a PSBT shown first, then Shrike's crypto-output",
+   "frames": [
+    "ur:crypto-psbt/hddpjojkidjyzmaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaewebevlam",
+    "ur:crypto-output/1-5/lpadahcslacytdfhvduyhdcytaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykoeckiakt",
+    "ur:crypto-output/2-5/lpaoahcslacytdfhvduyhdcyjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhoxinossa",
+    "ur:crypto-output/3-5/lpaxahcslacytdfhvduyhdcyuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztbdhdrhmo",
+    "ur:crypto-output/4-5/lpaaahcslacytdfhvduyhdcyahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjkqdwdahwe",
+    "ur:crypto-output/5-5/lpahahcslacytdfhvduyhdcysktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyaeaefnbavway"
+   ],
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": "73c5da0a",
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
+  },
+  {
+   "name": "static-zprv",
+   "source": "SeedSigner static format with a private key",
+   "frames": [
+    "[73c5da0a/84h/0h/0h]zprvAdG4iTXWBoARxkkzNpNh8r6Qag3irQB8PzEMkAFeTRXxHpbF9z4QgEvBRmfvqWvGp42t42nvgGpNgYSJA9iefm1yYNZKEm7z6qUWCroSQnE"
+   ],
+   "refuse": "containsPrivateKey"
+  },
+  {
+   "name": "bare-zpub",
+   "source": "zpub without [fingerprint/path]",
+   "frames": [
+    "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+   ],
+   "refuse": "missingOrigin"
+  },
+  {
+   "name": "zpub-with-44-path",
+   "source": "zpub under a BIP44 path",
+   "frames": [
+    "[73c5da0a/44h/0h/0h]zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+   ],
+   "refuse": "scriptTypeMismatch"
+  },
+  {
+   "name": "xpub-unknown-purpose",
+   "source": "xpub whose path does not name a script type",
+   "frames": [
+    "[73c5da0a/0h]xpub68jrRzQopSUQm76hJ6TNtiJMJfhj38u1X12xCzExrw388hcN443UVnYpswdUkV7vPJ3KayiCdp3Q5E23s4wvkucohVTh7eSstJdBFyn2DMx"
+   ],
+   "refuse": "ambiguousScriptType"
+  },
+  {
+   "name": "origin-depth-mismatch",
+   "source": "account xpub (depth 3) under a one-step origin",
+   "frames": [
+    "[73c5da0a/0h]xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V"
+   ],
+   "refuse": "invalid"
+  },
+  {
+   "name": "multisig-Zpub",
+   "source": "multisig key from SeedSigner",
+   "frames": [
+    "[73c5da0a/48h/0h/0h/2h]Zpub739WFCnqb8H6bozqRWNgL4NwrVvUUDaa5UodTovoPXuLnoVJTvkwKA6b5ioUif4ntuhU53ob9LUdZ66F3uNGoX8S6gzjGa1yvYFtkDRknR2"
+   ],
+   "refuse": "unsupportedType"
+  },
+  {
+   "name": "seedsigner-multisig-ur",
+   "source": "SeedSigner crypto-account for a multisig path",
+   "frames": [
+    "UR:CRYPTO-ACCOUNT/1-4/LPADAACSKPCYVLAABKZSHDCKOEADCYJKSKTNBKAOLYTAADMETAADDLOXAXHDCLAOCYFRYKZOYLEMTIWFINMUHKFYROPY",
+    "UR:CRYPTO-ACCOUNT/2-4/LPAOAACSKPCYVLAABKZSHDCKZCFGUOGABWASFRWMGUDPIHGWVTURTALUTDKPLPUONEDTAAHDCXRKNBSTSGCMJSNBSNRO",
+    "UR:CRYPTO-ACCOUNT/3-4/LPAXAACSKPCYVLAABKZSHDCKBKLTBAZERHFZPYMHTIWKDEGWWDCWHYBTCLCHIOKBLFFHSRKBDPHGIAAMTAADWLMSCSMW",
+    "UR:CRYPTO-ACCOUNT/4-4/LPAAAACSKPCYVLAABKZSHDCKDYOTADLOCSDYYKAEYKAEYKAOYKAOCYJKSKTNBKAXAAAYCYCEWZMSCMAEAEAEYTZMSRHE"
+   ],
+   "refuse": "unsupportedType"
+  },
+  {
+   "name": "shrike-ur-testnet",
+   "source": "use_info network 1",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslacyjkamiaechdfztaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuomdlnnsglmooyhscfglaxrthtdpsbpf",
+    "ur:crypto-output/2-2/lpaoaocslacyjkamiaechdfzwsfhykadgeswmowkeosskoghmhztahtaadehoeadaeaoadamtaaddyotadlncsghykaeykaeykaocyjksktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyhhnthhpd"
+   ],
+   "refuse": "testnet"
+  },
+  {
+   "name": "shrike-ur-private",
+   "source": "crypto-hdkey with is-private",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslfcysemoismhhdfptaadmwtaaddlosaoykaxhdclaojoknidzcpssajtptrpfrcecfkkamykjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuomdlnnsglmooyhscfglaxplsfckrn",
+    "ur:crypto-output/2-2/lpaoaocslfcysemoismhhdfprtwsfhykadgeswmowkeosskoghmhztahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjksktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyyabeahoe"
+   ],
+   "refuse": "containsPrivateKey"
+  },
+  {
+   "name": "shrike-ur-multisig",
+   "source": "wsh(sortedmulti) crypto-output",
+   "frames": [
+    "ur:crypto-output/1-2/lpadaocslocyuoievetohdfytaadmetaadmsoeadadaolytaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuomdlnnsglmooyhsbtadgajs",
+    "ur:crypto-output/2-2/lpaoaocslocyuoievetohdfycfglaxrtwsfhykadgeswmowkeosskoghmhztahtaadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjksktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjyktdmyajz"
+   ],
+   "refuse": "unsupportedType"
+  },
+  {
+   "name": "account-two-wallets",
+   "source": "crypto-account with two outputs",
+   "frames": [
+    "ur:crypto-account/1-3/lpadaxcfadascyfwcxaydehdhkoeadcyjksktnbkaolftaadmwtaaddlolaxhdclaojoknidzcpssajtptrpfrcecfkkamykjtvtcsbtbdtkcfiyvyoetneeykwfnbnyndaahdcxgegunbpyclrhuomdlnnsglmooyhscfglaxrtwsfhykadgeswmowkeosskoghmhztahtapezomkvt",
+    "ur:crypto-account/2-3/lpaoaxcfadascyfwcxaydehdhkadehoeadaeaoaeamtaaddyotadlncsghykaeykaeykaocyjksktnbkaxaxaycykbwfdnuyasjeghihjkjycxkthsjzjzihjytaadnltaaddlolaxhdclaxfplfksoelohhlurhlyfdbzlgbbjyiafzmsoykkswfwwzfnwnsfaatnidnyswjetnfhkp",
+    "ur:crypto-account/3-3/lpaxaxcfadascyfwcxaydehdhkwtzoaahdcxswcymydiwllylfehgtdkfytnfmhnbarelsjtsppmcsfnlnsrbyythlyaaydncspkahtaadehoeadaeaoaeamtaaddyotadlncshfykaeykaeykaocyjksktnbkaxaxaycyaxgmjotnasjeghihjkjycxkthsjzjzihjyaeaeaecklgyk"
+   ],
+   "refuse": "severalWallets"
+  },
+  {
+   "name": "ur-crypto-psbt",
+   "source": "a PSBT, not a wallet",
+   "frames": [
+    "ur:crypto-psbt/hddpjojkidjyzmaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaewebevlam"
+   ],
+   "refuse": "notAWallet"
+  },
+  {
+   "name": "bbqr-psbt-type",
+   "source": "BBQr of file type P",
+   "frames": [
+    "B$HP010070736274FF"
+   ],
+   "refuse": "notAWallet"
+  },
+  {
+   "name": "bbqr-bad-checksum",
+   "source": "descriptor checksum altered by one character",
+   "frames": [
+    "B$2U0100O5YGW2BILM3TGYZVMRQTAYJPHA2GQLZQNAXTA2C5PBYHKYRWINQXIV3ENFNGS33ENVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCSJB3UGRBTLB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKLJBIEUNC2MVNFQWKWKVUEY5RRKZGXE2SQIM3VAVZWKYXTYMB3GE7C6KRJENYWMNBVOBWXS4I"
+   ],
+   "refuse": "invalid"
+  },
+  {
+   "name": "bbqr-mixed-headers",
+   "source": "parts disagree on encoding",
+   "frames": [
+    "B$2U0400O5YGW2BILM3TGYZVMRQTAYJPHA2GQLZQNAXTA2C5PBYHKYRWINQXIV3ENFNGS33E",
+    "B$HU0401NVKWKVCEOA4EYVBVN5ZDQ3TNMJFU4Y3VPF3HUN2XPFVXGVSGNNFUENCSJB3UGRBT",
+    "B$2U0402LB4XK5SQIVRHM4KBKFMTG4SBKBZWQV3DJVGG6UBSMZGUMTKLJBIEUNC2MVNFQWKW",
+    "B$2U0403KVUEY5RRKZGXE2SQIM3VAVZWKYXTYMB3GE7C6KRJENYWMNBVOBWXS2A"
+   ],
+   "refuse": "corruptQR"
+  },
+  {
+   "name": "bbqr-zlib-bomb",
+   "source": "5 MB of text compressed into one QR",
+   "frames": [
+    "B$ZU01005TAYCAAAAAAIAIGW7USRNKIKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA3OBQGEQAAAAAAQP7L73SGVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOAK"
+   ],
+   "refuse": "corruptQR"
+  },
+  {
+   "name": "bbqr-zero-parts",
+   "source": "header claims zero parts",
+   "frames": [
+    "B$2U0000AAAA"
+   ],
+   "refuse": "corruptQR"
+  },
+  {
+   "name": "bbqr-index-beyond",
+   "source": "part index 2 of 1",
+   "frames": [
+    "B$2U0102AAAA"
+   ],
+   "refuse": "corruptQR"
+  }
+ ]
+}

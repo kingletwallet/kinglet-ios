@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Cancelled payment of %@" : {
+      "comment" : "Note on a cancel of a payment without a note. An amount in XBT follows."
+    },
+    "Cancelled: %@" : {
+      "comment" : "Note on a cancel. The cancelled payment's own note follows."
+    },
+    "Category" : {
+      "comment" : "Name of a new category of wallets"
+    },
+    "Wallet %lld" : {
+      "comment" : "Name of a new wallet the user did not name"
+    }
+  },
+  "version" : "1.0"
+}

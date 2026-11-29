@@ -1,0 +1,14 @@
+{
+  "originHash" : "402580c67db47d2d65e1cdc9f5802a7ec144df3b0ed3aa0893bdce3f378a5b57",
+  "pins" : [
+    {
+      "identity" : "blakeur",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kingletwallet/blakeur",
+      "state" : {
+        "revision" : "bdda1f3b01d0b4f8edd86118f4170748e43d18d2"
+      }
+    }
+  ],
+  "version" : 3
+}

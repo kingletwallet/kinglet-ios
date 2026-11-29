@@ -1,0 +1,7 @@
+// Debug builds sign with your own team. Put it in Local.xcconfig next to this file,
+// which git ignores, as one line:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//
+// Release builds sign as Neralo AB (project.yml) and come only from scripts/testflight.sh.
+#include? "Local.xcconfig"
