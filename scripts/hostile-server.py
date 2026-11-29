@@ -14,6 +14,7 @@ import http.server
 import json
 import os
 import socket
+import socketserver
 import ssl
 import struct
 import subprocess
@@ -416,6 +417,15 @@ class Control(http.server.BaseHTTPRequestHandler):
         pass
 
 
+class ControlServer(http.server.ThreadingHTTPServer):
+    """HTTPServer.server_bind looks up a name for 127.0.0.1 (socket.getfqdn), which can hang
+    for minutes on some Macs before the port listens. The name is never used, so skip it."""
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def tls_context(directory):
     cert, key = os.path.join(directory, "cert.pem"), os.path.join(directory, "key.pem")
     subprocess.run(["openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256",
@@ -431,7 +441,7 @@ def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 50311
     with tempfile.TemporaryDirectory() as directory:
         context = tls_context(directory)
-    threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", port + 1), Control).serve_forever,
+    threading.Thread(target=ControlServer(("127.0.0.1", port + 1), Control).serve_forever,
                      daemon=True).start()
     listener = socket.create_server(("127.0.0.1", port), reuse_port=True)
     print(f"hostile server on 127.0.0.1:{port}, control on {port + 1}", flush=True)
