@@ -171,6 +171,7 @@ private struct AddServerView: View {
     @State private var needsAddress = false
     @State private var showingMore = false
     @State private var comparing = false
+    @State private var scanningServer = false
 
     init(initialURL: String, saved: @escaping () -> Void) {
         _setup = State(initialValue: ServerSetup(url: initialURL))
@@ -187,6 +188,12 @@ private struct AddServerView: View {
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .clearButton($setup.url)
+                // StartOS shows a QR code next to each interface address. The scan only
+                // fills the field, so the address is on screen before anything connects.
+                Button { scanningServer = true } label: {
+                    Label("Scan", systemImage: "qrcode.viewfinder")
+                }
+                .secondaryButton()
             } header: {
                 Text("Address")
             } footer: {
@@ -210,6 +217,15 @@ private struct AddServerView: View {
             defer { if scoped { fileURL.stopAccessingSecurityScopedResource() } }
             let pem = (try? String(contentsOf: fileURL, encoding: .utf8)) ?? ""
             Task { await setup.connect(pem: pem) }
+        }
+        .sheet(isPresented: $scanningServer) {
+            SingleCodeScanView(title: "Scan server",
+                               refusal: "Not a server address. Scan the code next to the Electrum address on your server.",
+                               noCamera: "This device has no camera. Type the address instead.") { code in
+                guard let url = ScannedServer.url(from: code) else { return false }
+                setup.url = url
+                return true
+            }
         }
         .sheet(isPresented: $comparing) {
             if let fingerprint = setup.savable?.trust.pinnedFingerprint {

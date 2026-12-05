@@ -32,6 +32,8 @@ enum DebugScreen: String, CaseIterable {
     case start, demo
     /// The saved server, checked; and the same server out of reach.
     case server, serverFailed
+    /// No server yet: the address field with Scan.
+    case addServer
     /// A wallet whose keys are not on the phone, and one whose keys could not be read.
     case keysMissing, keysUnreadable
 
@@ -89,6 +91,8 @@ struct DebugScreenView: View {
             RootView().previewing(.noWallet, server: nil)
         case .demo:
             RootView().previewing(.demo, server: nil)
+        case .addServer:
+            NavigationStack { ServerSettingsView() }.previewing([("Savings", .funded)], server: nil)
         default:
             inWallet.previewing([("Savings", .funded)], server: DebugScreen.demoServer)
         }

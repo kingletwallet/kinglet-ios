@@ -353,50 +353,14 @@ extension SendProblem {
 /// scanning goes on.
 private struct AddressScanView: View {
     let onFound: (ScannedAddress) -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var camera: CameraAccess.Status?
-    @State private var rejected = false
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                switch camera {
-                case .allowed?:
-                    QRCameraView { code in
-                        if let scanned = ScannedAddress(code) {
-                            onFound(scanned)
-                            dismiss()
-                        } else {
-                            rejected = true
-                        }
-                    }
-                    .aspectRatio(1, contentMode: .fit)
-                    .clipShape(.rect(cornerRadius: 12))
-                    .accessibilityLabel("Camera viewfinder")
-                case .denied?:
-                    Label("Kinglet may not use the camera. Allow it in Settings → Privacy & Security → Camera.",
-                          systemImage: "camera.badge.ellipsis")
-                case .unavailable?:
-                    Label("This device has no camera. Paste the address instead.", systemImage: "camera")
-                case nil:
-                    ProgressView()
-                }
-                if rejected {
-                    Label("Not a Bitcoin XBT address (bc1…, 1…, 3…).", systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.warning)
-                }
-                Spacer()
-            }
-            .padding()
-            .navigationTitle("Scan address")
-            .gradientTitle()
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
-            .task { camera = await CameraAccess.request() }
+        SingleCodeScanView(title: "Scan address",
+                           refusal: "Not a Bitcoin XBT address (bc1…, 1…, 3…).",
+                           noCamera: "This device has no camera. Paste the address instead.") { code in
+            guard let scanned = ScannedAddress(code) else { return false }
+            onFound(scanned)
+            return true
         }
     }
 }

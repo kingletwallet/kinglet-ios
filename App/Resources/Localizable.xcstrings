@@ -816,6 +816,9 @@
     "Not a certificate" : {
 
     },
+    "Not a server address. Scan the code next to the Electrum address on your server." : {
+
+    },
     "Not a transaction" : {
 
     },
@@ -1028,6 +1031,9 @@
 
     },
     "Scan again" : {
+
+    },
+    "Scan server" : {
 
     },
     "Scan wallet" : {
@@ -1362,6 +1368,9 @@
 
     },
     "This device has no camera. Paste the descriptor instead." : {
+
+    },
+    "This device has no camera. Type the address instead." : {
 
     },
     "This export holds several wallets. Set your server first, so Kinglet can see which one you use." : {

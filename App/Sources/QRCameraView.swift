@@ -91,3 +91,57 @@ struct CameraAccess {
         }
     }
 }
+
+/// A sheet that reads one QR code. `read` returns true when the code was what this sheet is
+/// for, which closes it; anything else shows `refusal` and scanning goes on.
+struct SingleCodeScanView: View {
+    let title: LocalizedStringResource
+    let refusal: LocalizedStringResource
+    let noCamera: LocalizedStringResource
+    let read: (String) -> Bool
+    @Environment(\.dismiss) private var dismiss
+    @State private var camera: CameraAccess.Status?
+    @State private var rejected = false
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                switch camera {
+                case .allowed?:
+                    QRCameraView { code in
+                        if read(code) {
+                            dismiss()
+                        } else {
+                            rejected = true
+                        }
+                    }
+                    .aspectRatio(1, contentMode: .fit)
+                    .clipShape(.rect(cornerRadius: 12))
+                    .accessibilityLabel("Camera viewfinder")
+                case .denied?:
+                    Label("Kinglet may not use the camera. Allow it in Settings → Privacy & Security → Camera.",
+                          systemImage: "camera.badge.ellipsis")
+                case .unavailable?:
+                    Label { Text(noCamera) } icon: { Image(systemName: "camera") }
+                case nil:
+                    ProgressView()
+                }
+                if rejected {
+                    Label { Text(refusal) } icon: { Image(systemName: "exclamationmark.triangle") }
+                        .foregroundStyle(.warning)
+                }
+                Spacer()
+            }
+            .padding()
+            .navigationTitle(Text(title))
+            .gradientTitle()
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+            .task { camera = await CameraAccess.request() }
+        }
+    }
+}
