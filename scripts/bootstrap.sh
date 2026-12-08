@@ -10,7 +10,7 @@ set -euo pipefail
 BDK_FFI_URL="https://github.com/kingletwallet/xbt-bdk-ffi"
 # Branch kinglet. Its Cargo.toml pins rust-bitcoin, rust-miniscript and
 # electrum-client by commit, and its Cargo.lock everything else.
-BDK_FFI_REV="4a70d30c921cb652b2f2c352caeb7dc4d2228e8d"
+BDK_FFI_REV="9dd878b37389596f09b91c5994bc89399f2ff3f5"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/Vendor/xbt-bdk-ffi"
