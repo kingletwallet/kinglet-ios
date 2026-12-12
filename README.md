@@ -1,7 +1,45 @@
 # Kinglet
 
-A watch-only wallet for Bitcoin BLAKE2b (XBT) on iOS. It never holds a private key: it
-builds transactions, shows them to your signer as QR codes and sends them once signed.
+Self-custody for Bitcoin XBT. Your keys never touch your phone.
+
+Kinglet is a wallet coordinator for Bitcoin XBT on the BLAKE2b chain. It shows your balances
+and builds your transactions. Your air-gapped signer signs them, and Kinglet sends.
+
+## Receive and send
+
+- **Receive.** Show your address as a QR code, or copy it.
+- **Send.** Choose the amount and the fee on your phone. Your air-gapped signer signs, and
+  Kinglet sends.
+
+## Split your coins
+
+Kinglet can separate your XBT from your BTC.
+
+## Safe from replay
+
+Your transactions cannot be copied to the SHA256 chain. Kinglet sends a transaction only when
+every input is signed with the unified sighash and the transaction is exactly the one you
+reviewed.
+
+## No account. No tracking.
+
+No sign-up, no email and no phone number. No analytics and no tracking. We never see your
+wallet.
+
+## What you need
+
+- An iPhone with iOS 26 or later.
+- An air-gapped signer, such as SeedSigner or Coldcard Q with XBT firmware.
+- An Electrum server on a BLAKE2b node, for example Fulcrum on StartOS or Electrs on Umbrel.
+  Kinglet checks the header at the fork height and refuses a server on the SHA256 chain.
+
+Want to try it first? Kinglet comes with a demo wallet with made-up XBT. It needs no signer and
+no server.
+
+## Status
+
+Coming to the App Store. Try the beta now on [TestFlight](https://testflight.apple.com/join/Ggsg8W88).
+Kinglet has not been independently audited and comes with no warranty of any kind.
 
 ## Building
 
@@ -23,3 +61,7 @@ The app's Licenses screen lists everything it is built from with its license
 Its texts are in String Catalogs (`App/Resources/Localizable.xcstrings`, `InfoPlist.xcstrings`,
 and KingletKit's own for a new wallet's name and a cancel's note). `scripts/strings.sh`
 brings them in line with the code after texts change; CI fails when they differ.
+
+## Website
+
+[kingletwallet.com](https://kingletwallet.com)
