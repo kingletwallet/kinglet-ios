@@ -15,6 +15,12 @@
 # for the reviewed commit the clone stands on, so the first release is measured from it.
 # Nothing reaches testers on its own: automatic distribution is off in the TestFlight
 # groups, and a build is added to a group by hand.
+#
+# Signing and upload need no Xcode account. Made once, as neralo, and kept only here:
+# - an Apple Distribution certificate with its private key, in neralo's login keychain
+# - an App Store profile for com.kingletwallet named "Kinglet App Store", installed
+# - an App Store Connect team key with the App Manager role, as ~/kinglet/asc/AuthKey_<key ID>.p8
+#   (mode 600), and the issuer ID on the one line of ~/kinglet/asc/issuer
 set -euo pipefail
 # The whole script is one block, read in full before it runs: the checkout below replaces
 # this file, and zsh would otherwise go on reading the new one from the old offset.
@@ -38,6 +44,19 @@ BUILD_BASE=175
 touch "$LOG"
 
 [[ "$TEAM_ID" =~ "^[A-Z0-9]{10}$" ]] || { echo "TEAM_ID is not a team ID."; exit 1; }
+
+# The upload key, checked before anything is fetched or built.
+ASC="$WORK/asc"
+KEYS=("$ASC"/AuthKey_*.p8(N))
+(( ${#KEYS} == 1 )) || { echo "Put exactly one AuthKey_<key ID>.p8 in $ASC."; exit 1; }
+KEY_PATH="${KEYS[1]}"
+KEY_ID="${${KEY_PATH:t:r}#AuthKey_}"
+[[ "$KEY_ID" =~ "^[A-Z0-9]{10}$" ]] || { echo "$KEY_PATH is not named AuthKey_<key ID>.p8."; exit 1; }
+[[ "$(stat -f '%Su %Lp' "$KEY_PATH")" == "neralo 600" ]] || { echo "$KEY_PATH must be neralo's, mode 600."; exit 1; }
+ISSUER_ID="$(tr -d '[:space:]' < "$ASC/issuer" 2>/dev/null || true)"
+[[ "$ISSUER_ID" =~ "^[0-9a-f-]{36}$" ]] || { echo "Write the issuer ID in $ASC/issuer."; exit 1; }
+security find-identity -v -p codesigning | grep -q "Apple Distribution: .*($TEAM_ID)" ||
+    { echo "No Apple Distribution certificate for $TEAM_ID in the keychain."; exit 1; }
 
 # Xcode signs with Neralo's account: wholly root-owned, and still sealed by Apple.
 if [[ -n "$(find "$XCODE" ! -user root -print -quit)" ]]; then
@@ -145,7 +164,6 @@ ARCHIVE="$WORK/archives/Kinglet-$VERSION-$BUILD.xcarchive"
 rm -rf "$ARCHIVE"
 xcodebuild archive -project "$ROOT/Kinglet.xcodeproj" -scheme Kinglet -configuration Release \
     -destination "generic/platform=iOS" -archivePath "$ARCHIVE" -scmProvider system \
-    -allowProvisioningUpdates DEVELOPMENT_TEAM="$TEAM_ID" \
     MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" KINGLET_COMMIT="$COMMIT" \
     -quiet
 
@@ -161,7 +179,10 @@ cat > "$OPTIONS" <<PLIST
 <dict>
     <key>method</key><string>app-store-connect</string>
     <key>destination</key><string>upload</string>
-    <key>signingStyle</key><string>automatic</string>
+    <key>signingStyle</key><string>manual</string>
+    <key>signingCertificate</key><string>Apple Distribution</string>
+    <key>provisioningProfiles</key>
+    <dict><key>com.kingletwallet</key><string>Kinglet App Store</string></dict>
     <key>teamID</key><string>$TEAM_ID</string>
     <key>manageAppVersionAndBuildNumber</key><false/>
     <key>uploadSymbols</key><true/>
@@ -169,7 +190,8 @@ cat > "$OPTIONS" <<PLIST
 </plist>
 PLIST
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$OPTIONS" \
-    -exportPath "$WORK/export" -allowProvisioningUpdates -quiet
+    -exportPath "$WORK/export" -authenticationKeyPath "$KEY_PATH" \
+    -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" -quiet
 echo "$TAG $COMMIT $(date +%Y-%m-%d)" >> "$LOG"
 echo "Uploaded $VERSION ($BUILD). It shows in TestFlight once Apple has processed it; add it to a group by hand."
 exit 0

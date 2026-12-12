@@ -10,7 +10,7 @@ options:
   createIntermediateGroups: true
 
 # Debug: your own team, from Local.xcconfig (see Signing.xcconfig). Release: Neralo AB,
-# built, signed and uploaded only from the Neralo user (scripts/testflight.sh).
+# signed by hand and uploaded only from the Neralo user (scripts/testflight.sh).
 configFiles:
   Debug: Signing.xcconfig
 
@@ -69,3 +69,8 @@ targets:
         Release:
           PRODUCT_BUNDLE_IDENTIFIER: com.kingletwallet
           DEVELOPMENT_TEAM: ZPZTA4YNAF
+          # Signed by hand, with the certificate and profile in neralo's keychain and
+          # Library: no Xcode account (testflight.sh uploads with an API key).
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: Kinglet App Store
