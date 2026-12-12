@@ -13,8 +13,10 @@
 # last uploaded, kept in ~/kinglet/uploaded.log, so moving a tag cannot shrink them.
 # Before the first upload the user writes one line there by hand, "base <commit> <date>",
 # for the reviewed commit the clone stands on, so the first release is measured from it.
-# Nothing reaches testers on its own: automatic distribution is off in the TestFlight
-# groups, and a build is added to a group by hand.
+# Nothing reaches outside testers on its own: automatic distribution is off in the
+# external TestFlight groups, and a build is added to them by hand. The internal group
+# (Neralo's own people) gets each build automatically: every upload is already approved
+# by the "yes" below.
 #
 # Signing and upload need no Xcode account. Made once, as neralo, and kept only here:
 # - an Apple Distribution certificate with its private key, in neralo's login keychain
