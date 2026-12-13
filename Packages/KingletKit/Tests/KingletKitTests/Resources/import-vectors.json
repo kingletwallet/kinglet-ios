@@ -1298,7 +1298,7 @@
    "frames": [
     "xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V"
    ],
-   "refuse": "missingOrigin"
+   "refuse": "ambiguousScriptType"
   },
   {
    "name": "coldcard-json-bbqr-2",
@@ -1553,11 +1553,16 @@
   },
   {
    "name": "bare-zpub",
-   "source": "zpub without [fingerprint/path]",
+   "source": "zpub without [fingerprint/path], watch-only",
    "frames": [
     "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
    ],
-   "refuse": "missingOrigin"
+   "expect": {
+    "scriptType": "wpkh",
+    "fingerprint": null,
+    "receive0": "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu",
+    "change0": "bc1q8c6fshw2dlwun7ekn9qwf37cu2rn755upcp6el"
+   }
   },
   {
    "name": "zpub-with-44-path",

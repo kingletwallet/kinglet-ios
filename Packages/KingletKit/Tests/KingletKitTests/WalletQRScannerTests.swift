@@ -21,7 +21,8 @@ struct WalletQRScannerTests {
     }
     struct Expect: Decodable {
         let scriptType: String
-        let fingerprint: String
+        /// Nil for a watch-only wallet, imported without key origin.
+        let fingerprint: String?
         let receive0: String
         let change0: String
     }

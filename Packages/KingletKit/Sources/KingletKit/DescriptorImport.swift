@@ -31,7 +31,7 @@ public enum DescriptorImport {
         case empty
         /// An xprv or WIF key: the app must never hold one.
         case containsPrivateKey
-        /// No `[fingerprint/path]`: syncing would work, signing would not.
+        /// A zero fingerprint, or a QR export without origin: a signer would not find its key.
         case missingOrigin
         /// Multisig, scripts, or anything but pkh, sh(wpkh), wpkh and tr.
         case unsupportedType
@@ -93,8 +93,8 @@ public enum DescriptorImport {
     }
 
     /// The multipath descriptor for a key expression `[fingerprint/path]xpub` (or ypub, zpub,
-    /// optionally ending in `/<0;1>/*`), nil if `line` is not one. A bare key without origin
-    /// is refused, since a signer could not find its key in a PSBT.
+    /// optionally ending in `/<0;1>/*`), nil if `line` is not one. A bare ypub or zpub becomes
+    /// a watch-only descriptor; a bare xpub is refused, since it does not name its type.
     static func descriptorText(fromKey line: String) throws(Problem) -> String? {
         let base58 = "[1-9A-HJ-NP-Za-km-z]{100,120}"
         if let bare = try? Regex("^\(base58)$"), line.wholeMatch(of: bare) != nil, let key = ExtendedKey(line) {
