@@ -674,13 +674,19 @@
     "Kinglet" : {
 
     },
-    "Kinglet is a wallet coordinator for Bitcoin XBT on the BLAKE2b chain. Import your watch-only wallets to see their balances and build transactions. Your signer signs and Kinglet sends. Kinglet never holds a private key." : {
+    "Kinglet can't send from this wallet because the import does not say which seed it comes from. Compare the first address with what your signer shows for this wallet before you import it." : {
+
+    },
+    "Kinglet is a wallet for Bitcoin XBT on the BLAKE2b chain. Import your wallets to see their balances and build transactions. Your signer signs and Kinglet sends. Kinglet never holds a private key." : {
 
     },
     "Kinglet may not use the camera. Allow it in Settings → Privacy & Security → Camera." : {
 
     },
     "Kinglet remembers this certificate and stops if the server ever shows another one." : {
+
+    },
+    "Kinglet shows its balance and transactions, but can't send from it. Send from the wallet that holds the keys." : {
 
     },
     "Kinglet supports single-key wallets only (P2PKH, P2SH-P2WPKH, P2WPKH and P2TR)." : {
@@ -808,6 +814,9 @@
 
     },
     "No transactions yet" : {
+
+    },
+    "None" : {
 
     },
     "Not a Bitcoin XBT address (bc1…, 1…, 3…)." : {
@@ -1358,7 +1367,7 @@
     "This coin is unconfirmed." : {
 
     },
-    "This contains a private key. Kinglet is watch-only and never holds one, so the text was cleared. Export the public descriptor from your signer instead." : {
+    "This contains a private key. Kinglet never holds one, so the text was cleared. Export the public descriptor from your signer instead." : {
 
     },
     "This device has no camera." : {
@@ -1413,6 +1422,9 @@
 
     },
     "This wallet is in Kinglet already, as %@." : {
+
+    },
+    "This wallet is watch-only" : {
 
     },
     "This wallet's keys are not on this phone." : {
@@ -1516,6 +1528,9 @@
 
     },
     "Wallet name" : {
+
+    },
+    "Watch-only wallet found" : {
 
     },
     "We can't see your wallets, balances or transactions. Kinglet talks only to your own server and sends nothing to us." : {

@@ -17,6 +17,8 @@ enum PreviewState {
     case empty
     /// Synced, with the demo's coins and history.
     case funded
+    /// Funded, imported without key origin.
+    case watchOnly
     /// The demo's coins and history from an earlier sync; the latest one fails.
     case syncFailed(ConnectionProblem)
     /// Funded, a send whose outcome is unknown, and the server still unreachable.
@@ -116,7 +118,7 @@ extension ServerConfig {
 
 /// Keeps nothing: what it loads follows from the state.
 @MainActor
-private struct PreviewStorage: WalletStorage {
+struct PreviewStorage: WalletStorage {
     let state: PreviewState
 
     struct Unreadable: Error {}
@@ -127,10 +129,17 @@ private struct PreviewStorage: WalletStorage {
         if case .keysMissing = state { return nil }
         if case .keysUnreadable = state { throw Unreadable() }
         guard let demo = try? DemoWallet() else { return nil }
+        if case .watchOnly = state { return Self.withoutOrigin(demo.descriptors) }
         return "\(demo.descriptors.external)\n\(demo.descriptors.internal)"
     }
 
     func saveDescriptors(_ text: String) {}
+
+    /// The demo wallet's descriptors with origin and checksum taken out.
+    static func withoutOrigin(_ d: WalletDescriptors) -> String {
+        [d.external, d.internal].map { $0.replacing(/\[[^\]]*\]/, with: "").replacing(/#.*$/, with: "") }
+            .joined(separator: "\n")
+    }
 
     func openWallet(_ descriptors: WalletDescriptors) throws -> WalletSource {
         try PreviewWallet(state: state)
@@ -180,7 +189,7 @@ private final class PreviewWallet: WalletSource, @unchecked Sendable {
             WalletSnapshot(coins: [], history: [], syncedHeight: nil)
         case .empty:
             WalletSnapshot(coins: [], history: [], syncedHeight: demo.snapshot().syncedHeight)
-        case .funded, .syncFailed, .pendingSend, .demo:
+        case .funded, .watchOnly, .syncFailed, .pendingSend, .demo:
             demo.snapshot()
         case .receiving:
             {

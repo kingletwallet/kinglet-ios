@@ -2,7 +2,7 @@
 
 Self-custody for Bitcoin XBT. Your keys never touch your phone.
 
-Kinglet is a watch-only wallet coordinator for Bitcoin XBT on the BLAKE2b chain. It shows your balances
+Kinglet is a wallet for Bitcoin XBT on the BLAKE2b chain. It shows your balances
 and builds your transactions. Your air-gapped signer signs them, and Kinglet sends.
 
 ## Receive and send

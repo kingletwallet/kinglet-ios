@@ -110,7 +110,7 @@ extension DescriptorImport.Problem {
     var message: LocalizedStringResource {
         switch self {
         case .empty: "Paste a descriptor."
-        case .containsPrivateKey: "This contains a private key. Kinglet is watch-only and never holds one, so the text was cleared. Export the public descriptor from your signer instead."
+        case .containsPrivateKey: "This contains a private key. Kinglet never holds one, so the text was cleared. Export the public descriptor from your signer instead."
         case .missingOrigin: "The key origin [fingerprint/path] is missing or zero. Without it your signer cannot recognise its key."
         case .unsupportedType: "Kinglet supports single-key wallets only (P2PKH, P2SH-P2WPKH, P2WPKH and P2TR)."
         case .notAWalletPair: "Give one descriptor ending in /<0;1>/*, or the receive (/0/*) and change (/1/*) descriptors of the same key."

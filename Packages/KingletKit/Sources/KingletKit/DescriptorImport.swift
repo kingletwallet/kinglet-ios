@@ -8,8 +8,12 @@ public struct WalletDescriptors: Equatable, Sendable {
     public let external: String
     public let `internal`: String
     public let scriptType: DescriptorImport.ScriptType
-    /// The master key fingerprint from the key origin; the signer finds its key by it.
-    public let fingerprint: String
+    /// The master key fingerprint from the key origin; the signer finds its key by it. Nil for
+    /// a key imported without origin: Kinglet can watch that wallet but not send from it.
+    public let fingerprint: String?
+
+    /// Whether a signer could sign what Kinglet builds for this wallet.
+    public var canSend: Bool { fingerprint != nil }
 }
 
 /// Turns what the user pastes into the wallet's descriptors, or says why not.
@@ -82,9 +86,9 @@ public enum DescriptorImport {
         guard isBranch(external, 0), isBranch(internalDesc, 1),
               withoutChecksum(external).replacing("/0/*)", with: "/1/*)") == withoutChecksum(internalDesc)
         else { throw .notAWalletPair }
-        guard let fingerprint = external.firstMatch(of: /\[([0-9a-f]{8})(\/[0-9]+'?)*\]/).map({ String($0.1) }),
-              fingerprint != "00000000"
-        else { throw .missingOrigin }
+        // No origin at all: watch only. A zero fingerprint is a made-up origin, refused.
+        let fingerprint = external.firstMatch(of: /\[([0-9a-f]{8})(\/[0-9]+'?)*\]/).map({ String($0.1) })
+        guard fingerprint != "00000000" else { throw .missingOrigin }
         return WalletDescriptors(external: external, internal: internalDesc, scriptType: type, fingerprint: fingerprint)
     }
 
@@ -98,7 +102,11 @@ public enum DescriptorImport {
             case .privateKey: throw .containsPrivateKey
             case .multisig: throw .unsupportedType
             case .testnet: throw .testnet
-            case .singleKey: throw .missingOrigin
+            // A bare ypub or zpub names its type, so it can be watched. A bare xpub does not.
+            case .singleKey(let type?):
+                let keyText = "\(key.xpub ?? line)/<0;1>/*"
+                return type == .shWpkh ? "sh(wpkh(\(keyText)))" : "wpkh(\(keyText))"
+            case .singleKey(nil): throw .ambiguousScriptType
             }
         }
         guard let match = line.wholeMatch(of: /\[([0-9a-fA-F]{8})((?:\/[0-9]{1,10}[h'H]?)*)\]([1-9A-HJ-NP-Za-km-z]{100,120})(\/<0;1>\/\*)?/)

@@ -54,13 +54,34 @@ struct DescriptorImportTests {
         }
     }
 
-    /// A bare xpub syncs, but a signer cannot find its key in a PSBT without the origin.
-    @Test(arguments: [
-        "wpkh(\(xpub)/<0;1>/*)",
-        "wpkh([00000000/84h/0h/0h]\(xpub)/<0;1>/*)",
-    ])
-    func missingOriginIsRefused(text: String) {
-        #expect(throws: DescriptorImport.Problem.missingOrigin) { try DescriptorImport.parse(text) }
+    /// Without origin a signer cannot find its key in a PSBT, so the wallet is watch only.
+    @Test func missingOriginIsWatchOnly() throws {
+        let d = try DescriptorImport.parse("wpkh(\(Self.xpub)/<0;1>/*)")
+        #expect(d.fingerprint == nil)
+        #expect(!d.canSend)
+        #expect(d.scriptType == .wpkh)
+    }
+
+    /// A zero fingerprint is a made-up origin: a signer would look for a key that is not there.
+    @Test func zeroOriginIsRefused() {
+        #expect(throws: DescriptorImport.Problem.missingOrigin) {
+            try DescriptorImport.parse("wpkh([00000000/84h/0h/0h]\(Self.xpub)/<0;1>/*)")
+        }
+    }
+
+    /// A bare zpub names its address type, so it can be watched: the same wallet as the xpub.
+    @Test func bareZpubIsWatchOnly() throws {
+        let zpub = "zpub6rFR7y4Q2AijBEqTUquhVz398htDFrtymD9xYYfG1m4wAcvPhXNfE3EfH1r1ADqtfSdVCToUG868RvUUkgDKf31mGDtKsAYz2oz2AGutZYs"
+        let d = try DescriptorImport.parse(zpub)
+        #expect(!d.canSend)
+        #expect(d.scriptType == .wpkh)
+        let same = try DescriptorImport.parse("wpkh(\(Self.xpub)/<0;1>/*)")
+        #expect(try WalletEngine.inMemory(d).receiveAddress(index: 0) == WalletEngine.inMemory(same).receiveAddress(index: 0))
+    }
+
+    /// A bare xpub does not say which address type it is for.
+    @Test func bareXpubIsAmbiguous() {
+        #expect(throws: DescriptorImport.Problem.ambiguousScriptType) { try DescriptorImport.parse(Self.xpub) }
     }
 
     @Test func testnetKeyIsRefused() {

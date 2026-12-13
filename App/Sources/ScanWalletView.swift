@@ -214,14 +214,14 @@ struct FoundWalletView: View {
                         .font(.system(size: 56))
                         .foregroundStyle(.positive)
                         .accessibilityHidden(true)
-                    Text("Wallet found").font(.title2.bold())
+                    Text(descriptors.canSend ? "Wallet found" : "Watch-only wallet found").font(.title2.bold())
                 }
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
             }
             Section {
                 LabeledContent("Type") { Text(descriptors.scriptType.label) }
-                LabeledContent("Fingerprint") { Text(descriptors.fingerprint).monospaced() }
+                FingerprintRow(fingerprint: descriptors.fingerprint)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("First address")
                     Text(firstAddress.map { "\($0)" } ?? "Could not be derived")
@@ -231,7 +231,11 @@ struct FoundWalletView: View {
                 }
                 balanceRow
             } footer: {
-                Text("Compare the fingerprint and first address with what your signer shows for this wallet before you import it.")
+                if descriptors.canSend {
+                    Text("Compare the fingerprint and first address with what your signer shows for this wallet before you import it.")
+                } else {
+                    Text("Kinglet can't send from this wallet because the import does not say which seed it comes from. Compare the first address with what your signer shows for this wallet before you import it.")
+                }
             }
             Section {
                 TextField(wallets.nextName, text: $name)

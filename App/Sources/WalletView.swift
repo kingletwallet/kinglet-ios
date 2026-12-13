@@ -11,6 +11,7 @@ struct WalletHomeView: View {
     @State private var removingKeyless = false
     @State private var sending = false
     @State private var sendRefused = false
+    @State private var watchOnlyRefused = false
     @State private var retrying = false
     @State private var retryProblem: BroadcastProblem?
     @State private var speedingUp: WaitingSend?
@@ -35,7 +36,13 @@ struct WalletHomeView: View {
                             .frame(minWidth: 112)
                     }
                     Button {
-                        if wallet.server(server) == nil { sendRefused = true } else { sending = true }
+                        if wallet.descriptors?.canSend == false {
+                            watchOnlyRefused = true
+                        } else if wallet.server(server) == nil {
+                            sendRefused = true
+                        } else {
+                            sending = true
+                        }
                     } label: {
                         Label("Send", systemImage: "arrow.up")
                             .frame(minWidth: 112)
@@ -44,6 +51,14 @@ struct WalletHomeView: View {
                     .foregroundStyle(nothingToSpend ? Color.secondaryText : Color.black)
                     .alert("Add a server to send", isPresented: $sendRefused) {
                         Button("OK", role: .cancel) {}
+                    }
+                    #if DEBUG
+                    .onAppear { if DebugScreen.current == .watchOnlySend { watchOnlyRefused = true } }
+                    #endif
+                    .alert("This wallet is watch-only", isPresented: $watchOnlyRefused) {
+                        Button("OK", role: .cancel) {}
+                    } message: {
+                        Text(watchOnlyMessage)
                     }
                 }
                 // A List shows a button's label as title only unless told otherwise.
@@ -139,7 +154,9 @@ struct WalletHomeView: View {
             if let waiting = wallet.snapshot?.waiting, !waiting.isEmpty {
                 Section {
                     ForEach(waiting) { send in
-                        Button { speedingUp = send } label: { WaitingSendRow(send: send) }
+                        Button {
+                            if wallet.descriptors?.canSend == false { watchOnlyRefused = true } else { speedingUp = send }
+                        } label: { WaitingSendRow(send: send) }
                     }
                 }
             }
@@ -193,6 +210,20 @@ struct WalletHomeView: View {
 /// The balance, large: what can be spent, with any unconfirmed or locked amount named
 /// under it. Shown only once the wallet has synced; before that 0 would be a false statement.
 /// When a wallet was last updated: the time today, the day and time before that.
+/// Why Send does nothing in a wallet imported without key origin.
+let watchOnlyMessage: LocalizedStringResource = "Kinglet shows its balance and transactions, but can't send from it. Send from the wallet that holds the keys."
+
+/// The key origin's fingerprint, or None for a watch-only wallet.
+struct FingerprintRow: View {
+    let fingerprint: String?
+
+    var body: some View {
+        LabeledContent("Fingerprint") {
+            if let fingerprint { Text(fingerprint).monospaced() } else { Text("None") }
+        }
+    }
+}
+
 func updatedTime(_ date: Date) -> String {
     date.formatted(Calendar.current.isDateInToday(date) ? .dateTime.hour().minute() : .dateTime.day().month().hour().minute())
 }
@@ -685,7 +716,9 @@ struct CoinsView: View {
     @ToolbarContentBuilder private var actions: some ToolbarContent {
         ToolbarItemGroup(placement: .bottomBar) {
             Button("Send") {
-                if let reason = unspendableReason {
+                if wallet.descriptors?.canSend == false {
+                    refusal = watchOnlyMessage
+                } else if let reason = unspendableReason {
                     refusal = reason
                 } else if wallet.choiceMissesPendingSend(selected) {
                     refusal = "Choose the coin marked May be spent too. Then only one of the two can confirm."
@@ -698,7 +731,9 @@ struct CoinsView: View {
             .disabled(selected.isEmpty)
             Spacer()
             Button("Consolidate") {
-                if let reason = unspendableReason {
+                if wallet.descriptors?.canSend == false {
+                    refusal = watchOnlyMessage
+                } else if let reason = unspendableReason {
                     refusal = reason
                 } else if wallet.server(server) == nil {
                     refusal = "Add a server first."
@@ -983,7 +1018,7 @@ struct WalletInfoView: View {
                             }
                         }
                         LabeledContent("Type") { Text(descriptors.scriptType.label) }
-                        LabeledContent("Fingerprint") { Text(descriptors.fingerprint).monospaced() }
+                        FingerprintRow(fingerprint: descriptors.fingerprint)
                         VStack(alignment: .leading, spacing: 4) {
                             Text("First address")
                             Text(firstAddress ?? "")

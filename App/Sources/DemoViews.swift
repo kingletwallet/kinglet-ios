@@ -11,7 +11,7 @@ struct HelpView: View {
     var body: some View {
         List {
             Section {
-                Text("Kinglet is a wallet coordinator for Bitcoin XBT on the BLAKE2b chain. Import your watch-only wallets to see their balances and build transactions. Your signer signs and Kinglet sends. Kinglet never holds a private key.")
+                Text("Kinglet is a wallet for Bitcoin XBT on the BLAKE2b chain. Import your wallets to see their balances and build transactions. Your signer signs and Kinglet sends. Kinglet never holds a private key.")
             }
             Section("What you need") {
                 HelpRow("A signer that signs with unified sighash (0x21). Kinglet shows it the transaction as a QR code and scans the signed one back.", systemImage: "qrcode")

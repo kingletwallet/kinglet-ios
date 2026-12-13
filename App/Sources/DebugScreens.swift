@@ -36,6 +36,10 @@ enum DebugScreen: String, CaseIterable {
     case addServer
     /// A wallet whose keys are not on the phone, and one whose keys could not be read.
     case keysMissing, keysUnreadable
+    /// A wallet without key origin, on import, after Send, and in its settings.
+    case watchOnlyFound, watchOnlySend, watchOnlySettings
+    /// The same two with a fingerprint, to compare.
+    case originFound, originSettings
 
     static var current: DebugScreen? {
         UserDefaults.standard.string(forKey: "screen").flatMap(DebugScreen.init)
@@ -91,6 +95,25 @@ struct DebugScreenView: View {
             RootView().previewing(.noWallet, server: nil)
         case .demo:
             RootView().previewing(.demo, server: nil)
+        case .watchOnlySend:
+            RootView().previewing([("Lightning node", .watchOnly)], server: DebugScreen.demoServer)
+        case .watchOnlySettings:
+            NavigationStack { WalletInfoView() }.previewing([("Lightning node", .watchOnly)], server: DebugScreen.demoServer)
+        case .originSettings:
+            NavigationStack { WalletInfoView() }.previewing([("Savings", .funded)], server: DebugScreen.demoServer)
+        case .watchOnlyFound, .originFound:
+            if let demo = try? DemoWallet(),
+               let d = screen == .originFound ? demo.descriptors
+                   : try? DescriptorImport.parse(PreviewStorage.withoutOrigin(demo.descriptors)) {
+                Color.clear.sheet(isPresented: .constant(true)) {
+                    NavigationStack {
+                        FoundWalletView(descriptors: d, checked: nil) {}
+                            .navigationTitle("Check wallet")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
+                }
+                .previewing([("Savings", .funded)], server: DebugScreen.demoServer)
+            }
         case .addServer:
             NavigationStack { ServerSettingsView() }.previewing([("Savings", .funded)], server: nil)
         default:
