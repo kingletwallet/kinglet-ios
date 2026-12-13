@@ -44,6 +44,12 @@ public struct OnTheWayItem: Equatable, Identifiable, Sendable {
                                               kind: .receiving, sats: payment.received, dropped: false))
                 }
             }
+            // Spent elsewhere: Sending, with what left the wallet. Not Moving even when another
+            // wallet in Kinglet receives part of it, since the rest may leave Kinglet.
+            for spent in snapshot.outgoing {
+                items.append(OnTheWayItem(txid: spent.txid, walletID: entry.id, name: entry.name,
+                                          kind: .sending, sats: UInt64(-spent.net), dropped: false))
+            }
             for send in snapshot.waiting {
                 let kind: Kind
                 var sats = send.amount

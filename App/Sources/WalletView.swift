@@ -17,6 +17,12 @@ struct WalletHomeView: View {
     @State private var speedingUp: WaitingSend?
     @AppStorage("showDetails") private var showDetails = false
 
+    /// Cards for what waits for a block, between the balance and the buttons.
+    private var hasWaitingCards: Bool {
+        guard let snapshot = wallet.snapshot else { return false }
+        return !snapshot.waiting.isEmpty || !snapshot.outgoing.isEmpty
+    }
+
     private var nothingToSpend: Bool {
         wallet.snapshot.map { $0.balance.spendable == 0 } ?? true
     }
@@ -30,6 +36,27 @@ struct WalletHomeView: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets())
+                // What waits for a block, between the balance and the buttons where the eye is. Each card is drawn here, since a row between two clear ones gets no
+                // rounded corners from the list. Kinglet's own sends open Speed up; a send
+                // made elsewhere opens its transaction.
+                ForEach(wallet.snapshot?.waiting ?? []) { send in
+                    Button {
+                        if wallet.descriptors?.canSend == false { watchOnlyRefused = true } else { speedingUp = send }
+                    } label: { WaitingSendRow(send: send).waitingCard() }
+                    .buttonStyle(.plain)
+                    .waitingCardRow()
+                }
+                if let outgoing = wallet.snapshot?.outgoing, !outgoing.isEmpty {
+                    let sending = outgoing.reduce(UInt64(0)) { $0 + UInt64(-$1.net) }
+                    ZStack {
+                        NavigationLink(value: outgoing.count == 1 ? Route.transaction(outgoing[0].txid) : Route.transactions) {
+                            EmptyView()
+                        }
+                        .opacity(0)
+                        WaitingSendRow(amount: sending, dropped: false).waitingCard()
+                    }
+                    .waitingCardRow()
+                }
                 HStack(spacing: 24) {
                     Button { receiving = true } label: {
                         Label("Receive", systemImage: "arrow.down")
@@ -68,6 +95,7 @@ struct WalletHomeView: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
+                .padding(.top, hasWaitingCards ? 24 : 0)
                 .padding(.bottom, 36)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
@@ -148,15 +176,6 @@ struct WalletHomeView: View {
                             } message: {
                                 Text("Your XBT is not affected. You can import the wallet again.")
                             }
-                    }
-                }
-            }
-            if let waiting = wallet.snapshot?.waiting, !waiting.isEmpty {
-                Section {
-                    ForEach(waiting) { send in
-                        Button {
-                            if wallet.descriptors?.canSend == false { watchOnlyRefused = true } else { speedingUp = send }
-                        } label: { WaitingSendRow(send: send) }
                     }
                 }
             }
@@ -244,6 +263,7 @@ private struct BalanceHeader: View {
                     Text("\(XBT.format(balance.unconfirmed)) unconfirmed")
                         .foregroundStyle(.secondaryText)
                 }
+
                 if balance.lockedCoinbase > 0 {
                     Text("\(XBT.format(balance.lockedCoinbase)) locked mining rewards")
                         .foregroundStyle(.secondaryText)
@@ -275,7 +295,8 @@ private struct BalanceHeader: View {
         }
         .multilineTextAlignment(.center)
         .padding(.top, 24)
-        .padding(.bottom, 56)
+        // With cards below, the gap to the buttons is under the cards.
+        .padding(.bottom, wallet.snapshot.map { $0.waiting.isEmpty && $0.outgoing.isEmpty } == false ? 28 : 56)
         .overlay(alignment: .topTrailing) {
             if wallet.showsOwnSpinner && wallet.snapshot?.syncedHeight != nil {
                 ProgressView().controlSize(.small)
@@ -1135,3 +1156,18 @@ private struct ConfirmingPreview: View {
     }
 }
 #endif
+
+/// A waiting send as a card of its own, between the balance and the buttons.
+extension View {
+    func waitingCard() -> some View {
+        padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 26, style: .continuous))
+    }
+
+    func waitingCardRow() -> some View {
+        listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0))
+    }
+}

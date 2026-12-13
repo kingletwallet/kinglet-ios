@@ -40,6 +40,8 @@ enum DebugScreen: String, CaseIterable {
     case watchOnlyFound, watchOnlySend, watchOnlySettings
     /// The same two with a fingerprint, to compare.
     case originFound, originSettings
+    /// A send made elsewhere, in the wallet and in the list; a long wallet name; Kinglet's own send.
+    case spentElsewhere, spentElsewhereList, longTitle, ownWaiting
 
     static var current: DebugScreen? {
         UserDefaults.standard.string(forKey: "screen").flatMap(DebugScreen.init)
@@ -114,6 +116,15 @@ struct DebugScreenView: View {
                 }
                 .previewing([("Savings", .funded)], server: DebugScreen.demoServer)
             }
+        case .spentElsewhere:
+            RootView().previewing([("Lightning fork", .spentElsewhere)], server: DebugScreen.demoServer)
+        case .spentElsewhereList:
+            RootView().previewing([("Hot", .funded), ("Lightning fork", .spentElsewhere),
+                                   ("Lightning fork taproot", .receiving)], server: DebugScreen.demoServer)
+        case .ownWaiting:
+            RootView().previewing([("Savings", .sendingToReceiving)], server: DebugScreen.demoServer)
+        case .longTitle:
+            RootView().previewing([("Lightning fork taproot savings", .receiving)], server: DebugScreen.demoServer)
         case .addServer:
             NavigationStack { ServerSettingsView() }.previewing([("Savings", .funded)], server: nil)
         default:

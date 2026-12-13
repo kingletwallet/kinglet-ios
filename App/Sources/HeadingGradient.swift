@@ -91,15 +91,24 @@ private struct GradientTitle: UIViewControllerRepresentable {
         func apply() {
             guard let screen, let bar = screen.navigationController?.navigationBar,
                   let title = screen.navigationItem.title, !title.isEmpty else { return }
-            let large = HeadingGradient.largeTitleFont
-            let largeColor = HeadingGradient.patternColor(span: (title as NSString).size(withAttributes: [.font: large]).width)
+            // A title wider than the bar shrinks to fit, to 60 %, then ends in an ellipsis
+            // instead of running off the screen.
+            var large = HeadingGradient.largeTitleFont
+            let full = (title as NSString).size(withAttributes: [.font: large]).width
+            let room = bar.bounds.width - bar.layoutMargins.left - bar.layoutMargins.right
+            if room > 0, full > room {
+                large = large.withSize(large.pointSize * max(0.6, room / full))
+            }
+            let lines = HeadingGradient.titleLines.mutableCopy() as! NSMutableParagraphStyle
+            lines.lineBreakMode = .byTruncatingTail
+            let largeColor = HeadingGradient.patternColor(span: min(full, room > 0 ? room : full))
             // Copies of the bar's own, so only the title's color and typeface change.
             func styled(_ appearance: UINavigationBarAppearance) -> UINavigationBarAppearance {
                 let copy = appearance.copy()
                 copy.largeTitleTextAttributes[.foregroundColor] = largeColor
                 copy.largeTitleTextAttributes[.font] = large
                 copy.largeTitleTextAttributes[.kern] = 0
-                copy.largeTitleTextAttributes[.paragraphStyle] = HeadingGradient.titleLines
+                copy.largeTitleTextAttributes[.paragraphStyle] = lines
                 return copy
             }
             let item = screen.navigationItem

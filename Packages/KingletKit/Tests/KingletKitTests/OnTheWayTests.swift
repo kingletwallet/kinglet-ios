@@ -30,6 +30,19 @@ struct OnTheWayTests {
         #expect(items.map(\.sats) == [10_000, 5_000])
     }
 
+    /// Spent elsewhere: Sending with what left the wallet, and the part another wallet in
+    /// Kinglet receives stays Receiving there, since the rest may have left Kinglet.
+    @Test func aSendMadeElsewhereIsSendingWithWhatLeft() {
+        let spent = HistoryEntry(txid: "channel", received: 0, sent: 50_000, confirmationHeight: nil, time: nil)
+        let items = OnTheWayItem.list([
+            (Self.savings, WalletSnapshot(coins: [], history: [spent], syncedHeight: 100)),
+            (Self.daily, Self.snapshot(in: [Self.incoming("channel", 35_000)])),
+        ])
+        #expect(items.map(\.kind) == [.sending, .receiving])
+        #expect(items.map(\.sats) == [50_000, 35_000])
+        #expect(items.map(\.walletID) == [Self.savings.id, Self.daily.id])
+    }
+
     @Test func aSendToTheWalletItselfIsMoving() {
         let items = OnTheWayItem.list([(Self.savings, Self.snapshot(out: [Self.waiting("self", 7_000, toSelf: true)]))])
         #expect(items.map(\.kind) == [.moving(to: nil)])

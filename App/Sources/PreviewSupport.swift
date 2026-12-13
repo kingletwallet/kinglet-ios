@@ -32,6 +32,8 @@ enum PreviewState {
     /// Funded, and a send of the same payment as `.receiving` waiting for a block: two
     /// wallets in these states show one Moving row.
     case sendingToReceiving
+    /// Every coin spent by a transaction made elsewhere, still unconfirmed.
+    case spentElsewhere
 }
 
 extension WalletStore {
@@ -175,6 +177,7 @@ struct PreviewStorage: WalletStorage {
 private final class PreviewWallet: WalletSource, @unchecked Sendable {
     /// The payment `.receiving` waits for and `.sendingToReceiving` sends.
     static let movedTxid = String(repeating: "ef", count: 32)
+    static let elsewhereTxid = String(repeating: "cd", count: 32)
     private let demo: DemoWallet
     private let state: PreviewState
 
@@ -197,6 +200,14 @@ private final class PreviewWallet: WalletSource, @unchecked Sendable {
                 let payment = HistoryEntry(txid: Self.movedTxid, received: 10_000_000, sent: 0,
                                            confirmationHeight: nil, time: nil)
                 return WalletSnapshot(coins: funded.coins, history: [payment] + funded.history,
+                                      syncedHeight: funded.syncedHeight)
+            }()
+        case .spentElsewhere:
+            {
+                let funded = demo.snapshot()
+                let spent = HistoryEntry(txid: Self.elsewhereTxid, received: 0, sent: 50_195_760,
+                                         confirmationHeight: nil, time: nil, fee: 1_210, inputCount: 1)
+                return WalletSnapshot(coins: [], history: [spent] + funded.history,
                                       syncedHeight: funded.syncedHeight)
             }()
         case .sendingToReceiving:

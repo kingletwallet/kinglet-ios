@@ -54,6 +54,16 @@ public struct WalletSnapshot: Equatable, Sendable {
         history.filter { $0.confirmationHeight == nil && $0.sent == 0 && $0.received > 0 }
     }
 
+    /// Transactions in the mempool that spend the wallet's coins but are not in `waiting`,
+    /// such as a channel opened by a Lightning node with the same keys. Kinglet cannot speed
+    /// them up, but the balance has already dropped, so the wallet must say why.
+    public var outgoing: [HistoryEntry] {
+        history.filter { entry in
+            entry.confirmationHeight == nil && entry.net < 0 && !entry.toSelf
+                && !waiting.contains { $0.txid == entry.txid }
+        }
+    }
+
     public init(coins: [Coin], history: [HistoryEntry], syncedHeight: UInt32?, waiting: [WaitingSend] = []) {
         self.coins = coins
         self.history = history
