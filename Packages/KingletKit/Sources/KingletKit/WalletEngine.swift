@@ -148,7 +148,7 @@ public enum BroadcastProblem: Error, Equatable, Sendable {
     }
 }
 
-/// The watch-only BDK wallet. bdk-ffi objects lock internally, so this class can be shared
+/// The BDK wallet, from public descriptors only. bdk-ffi objects lock internally, so this class can be shared
 /// across tasks.
 public final class WalletEngine: WalletSource, @unchecked Sendable {
     let wallet: Wallet

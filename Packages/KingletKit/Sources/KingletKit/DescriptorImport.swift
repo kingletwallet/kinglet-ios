@@ -1,7 +1,7 @@
 import BitcoinDevKit
 import Foundation
 
-/// The two public descriptors of a single-key watch-only wallet, as BDK prints them
+/// The two public descriptors of a single-key wallet, as BDK prints them
 /// (with checksum). They hold an xpub, which reveals the whole wallet's history: treat them
 /// as private, never log them.
 public struct WalletDescriptors: Equatable, Sendable {
@@ -29,7 +29,7 @@ public enum DescriptorImport {
 
     public enum Problem: Error, Equatable, Sendable {
         case empty
-        /// An xprv or WIF key: the app is watch-only and must never hold one.
+        /// An xprv or WIF key: the app must never hold one.
         case containsPrivateKey
         /// No `[fingerprint/path]`: syncing would work, signing would not.
         case missingOrigin

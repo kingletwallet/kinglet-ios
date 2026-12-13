@@ -1,9 +1,11 @@
 # Kinglet: guide for agents
 
-Kinglet is a watch-only iOS wallet for the BLAKE2b fork of Bitcoin (XBT). It never holds a
+Kinglet is an iOS wallet for the BLAKE2b fork of Bitcoin (XBT). It never holds a
 private key and never signs: it builds a PSBT, shows it as an animated QR code to an air-gapped
 signer (SeedSigner as `ur:crypto-psbt`, Coldcard Q as BBQr; both privkeyio builds), scans the
 answer back, verifies it and broadcasts.
+In user-facing text "watch-only" names only a wallet imported without key origin, which
+Kinglet shows but cannot send from. Kinglet itself is called a wallet.
 Real money is at stake on two chains that share addresses, so correctness rules below override
 convenience.
 
