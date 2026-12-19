@@ -136,7 +136,8 @@ struct DebugScreenView: View {
         switch screen {
         case .transactions: NavigationStack { TransactionsView() }
         case .coins: NavigationStack { CoinsView() }
-        case .receive: Color.clear.sheet(isPresented: .constant(true)) { ReceiveView() }
+        // Over the wallet, as the Receive button opens it.
+        case .receive: RootView().sheet(isPresented: .constant(true)) { ReceiveView() }
         case .send: NavigationStack { SendView {} }
         case .settings: NavigationStack { SettingsView() }
         case .server, .serverFailed: NavigationStack { ServerSettingsView() }
