@@ -4,7 +4,7 @@ import Testing
 struct ScannedServerTests {
     static let onion = String(repeating: "a", count: 55) + "d.onion"
 
-    /// What StartOS shows for Fulcrum: the TLS address on the LAN, and an onion address.
+    /// What StartOS shows for Fulcrum (TLS on the LAN and over Tor), and a plain onion server.
     @Test func startOSAddresses() {
         #expect(ScannedServer.url(from: "ssl://my-node.local:50002") == "ssl://my-node.local:50002")
         #expect(ScannedServer.url(from: "ssl://192.168.1.10:50002") == "ssl://192.168.1.10:50002")
@@ -19,10 +19,13 @@ struct ScannedServerTests {
         #expect(ScannedServer.url(from: "TCP://\(Self.onion.uppercased()):50001") == "tcp://\(Self.onion):50001")
     }
 
-    /// Without a scheme: TLS, except an onion host, as the field footer says.
+    /// Without a scheme: TLS, except an onion host on 50001, Electrum's plain TCP port.
+    /// StartOS serves its onion address over TLS on 50002, so plain TCP there would fail.
     @Test func bareHostAndPort() {
         #expect(ScannedServer.url(from: "electrum.example:50002") == "ssl://electrum.example:50002")
         #expect(ScannedServer.url(from: "\(Self.onion):50001") == "tcp://\(Self.onion):50001")
+        #expect(ScannedServer.url(from: "\(Self.onion):50002") == "ssl://\(Self.onion):50002")
+        #expect(ScannedServer.url(from: "\(Self.onion):60002") == "ssl://\(Self.onion):60002")
     }
 
     @Test(arguments: [

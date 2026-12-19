@@ -1588,7 +1588,7 @@
     "Your fee is at least what your server suggests now, so it will likely confirm without speeding up." : {
 
     },
-    "Your own Electrum server on the BLAKE2b chain, e.g. on StartOS or Umbrel. Use ssl://, or tcp:// for an .onion address." : {
+    "Your own Electrum server on the BLAKE2b chain, e.g. on StartOS or Umbrel. Type the address as your server shows it, with ssl://, or tcp:// for an .onion address without SSL." : {
 
     },
     "Your own Electrum server on the BLAKE2b chain, for example on StartOS or Umbrel." : {

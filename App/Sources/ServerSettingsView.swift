@@ -197,7 +197,7 @@ private struct AddServerView: View {
             } header: {
                 Text("Address")
             } footer: {
-                Text("Your own Electrum server on the BLAKE2b chain, e.g. on StartOS or Umbrel. Use ssl://, or tcp:// for an .onion address.")
+                Text("Your own Electrum server on the BLAKE2b chain, e.g. on StartOS or Umbrel. Type the address as your server shows it, with ssl://, or tcp:// for an .onion address without SSL.")
             }
 
             switch setup.phase {
