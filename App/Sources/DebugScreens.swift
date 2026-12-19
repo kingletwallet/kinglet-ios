@@ -136,8 +136,11 @@ struct DebugScreenView: View {
         switch screen {
         case .transactions: NavigationStack { TransactionsView() }
         case .coins: NavigationStack { CoinsView() }
-        // Over the wallet, as the Receive button opens it.
-        case .receive: RootView().sheet(isPresented: .constant(true)) { ReceiveView() }
+        // Over the wallet, as the Receive button opens it, pulled up to full height.
+        case .receive:
+            RootView().sheet(isPresented: .constant(true)) {
+                ReceiveView().presentationDetents([.medium, .large], selection: .constant(.large))
+            }
         case .send: NavigationStack { SendView {} }
         case .settings: NavigationStack { SettingsView() }
         case .server, .serverFailed: NavigationStack { ServerSettingsView() }
