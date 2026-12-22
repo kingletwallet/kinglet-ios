@@ -125,6 +125,7 @@ struct RootView: View {
             }
         }
         .environment(shown)
+        .environment(\.openRoute) { path.append($0) }
         // Sync on launch, after an import and after the server changes. On the stack, not on
         // the list: the list's task waits while a wallet is pushed over it.
         .task(id: SyncKey(wallets: wallets.entries.map(\.id), demo: noWallet.isDemo, server: store.config?.url)) {

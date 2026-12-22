@@ -11,6 +11,7 @@ struct WalletHomeView: View {
     @State private var removingKeyless = false
     @State private var sending = false
     @State private var sendRefused = false
+    @Environment(\.openRoute) private var openRoute
     @State private var watchOnlyRefused = false
     @State private var retrying = false
     @State private var retryProblem: BroadcastProblem?
@@ -48,13 +49,17 @@ struct WalletHomeView: View {
                 }
                 if let outgoing = wallet.snapshot?.outgoing, !outgoing.isEmpty {
                     let sending = outgoing.reduce(UInt64(0)) { $0 + UInt64(-$1.net) }
+                    let route = outgoing.count == 1 ? Route.transaction(outgoing[0].txid) : Route.transactions
                     ZStack {
-                        NavigationLink(value: outgoing.count == 1 ? Route.transaction(outgoing[0].txid) : Route.transactions) {
-                            EmptyView()
-                        }
-                        .opacity(0)
+                        NavigationLink(value: route) { EmptyView() }
+                            .opacity(0)
                         WaitingSendRow(amount: sending, dropped: false).waitingCard()
                     }
+                    // The link is invisible, so VoiceOver would not find it: the card itself is
+                    // the button there.
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { openRoute(route) }
                     .waitingCardRow()
                 }
                 HStack(spacing: 24) {

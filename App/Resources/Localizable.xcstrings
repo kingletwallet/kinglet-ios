@@ -344,6 +344,9 @@
     "Camera viewfinder" : {
 
     },
+    "Can't be added" : {
+
+    },
     "Cancel" : {
 
     },
@@ -672,6 +675,9 @@
 
     },
     "Kinglet" : {
+
+    },
+    "Kinglet can't read the keys of %@ right now. Unlock your iPhone and try again." : {
 
     },
     "Kinglet can't send from this wallet because the import does not say which seed it comes from. Compare the first address with what your signer shows for this wallet before you import it." : {
@@ -1425,6 +1431,9 @@
 
     },
     "This wallet is watch-only" : {
+
+    },
+    "This wallet is watch-only. Send from the wallet that holds the keys." : {
 
     },
     "This wallet's keys are not on this phone." : {
