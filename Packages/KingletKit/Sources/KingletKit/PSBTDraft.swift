@@ -128,6 +128,8 @@ public enum SendProblem: Error, Equatable, Sendable {
     case unreadableAddress
     /// The demo wallet has nothing to speed up or cancel.
     case notInDemo
+    /// The wallet has no key origin, so no signer can sign for it (watch-only).
+    case watchOnly
     /// A library's own error text, shown as it is.
     case other(String)
 }
@@ -137,6 +139,7 @@ extension WalletEngine {
     /// coins, and coinbase outputs only once Knots relays a spend of them.
     public func draftPSBT(_ request: SendRequest, minimumFeeRate: SatPerVB, spendingOneOf: [String] = [],
                           canSpend: ((Coin) -> Bool)? = nil) throws(SendProblem) -> PSBTDraft {
+        guard canSend else { throw .watchOnly }
         releaseDraftChange()
         let tip = wallet.latestCheckpoint().height
         let policy: (Coin) -> Bool = canSpend ?? { $0.state(tipHeight: tip == 0 ? nil : tip) == .spendable }

@@ -205,9 +205,14 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
     /// been gone for days, so an hour costs nothing.
     static let droppedAfter: TimeInterval = 3600
 
-    init(wallet: Wallet, persister: Persister) {
+    /// False for a wallet without key origin (watch-only): no signer knows its keys, so
+    /// Kinglet never drafts a send for it and none of its sends is Kinglet's own.
+    let canSend: Bool
+
+    init(wallet: Wallet, persister: Persister, canSend: Bool = true) {
         self.wallet = wallet
         self.persister = persister
+        self.canSend = canSend
     }
 
     /// Opens the wallet stored at `path`, or creates it there. Refuses a store that belongs
@@ -223,7 +228,7 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
                                 persister: persister)
             _ = try wallet.persist(persister: persister)
         }
-        return WalletEngine(wallet: wallet, persister: persister)
+        return WalletEngine(wallet: wallet, persister: persister, canSend: descriptors.canSend)
     }
 
     /// A wallet that lives only in memory: for previewing an import and for headless checks.
@@ -232,7 +237,7 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
         let (external, internalDesc) = try bdkDescriptors(descriptors)
         let wallet = try Wallet(descriptor: external, changeDescriptor: internalDesc, network: .bitcoin,
                                 persister: persister)
-        return WalletEngine(wallet: wallet, persister: persister)
+        return WalletEngine(wallet: wallet, persister: persister, canSend: descriptors.canSend)
     }
 
     private static func bdkDescriptors(_ d: WalletDescriptors) throws -> (Descriptor, Descriptor) {

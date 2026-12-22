@@ -230,3 +230,49 @@ import Testing
         }
     }
 }
+
+/// A wallet without key origin (watch-only) can never send from Kinglet, so none of its
+/// unconfirmed sends is Kinglet's own: they are shown as sent elsewhere, and no draft is
+/// made for it at all.
+struct WatchOnlySendTests {
+    /// The same keys and funding as PSBTDraftTests' wallet, without the origin, and one of
+    /// its sends unconfirmed, as when another wallet with the keys sent it.
+    static func watchOnlyWithASend() throws -> (WalletEngine, String) {
+        let funded = try PSBTDraftTests.fundedEngine()
+        let draft = try funded.draftPSBT(SendRequest(address: PSBTDraftTests.recipient, amount: 20_000_000, feeRate: 1),
+                                         minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
+        let send = try Psbt(psbtBase64: draft.base64).extractTxUncheckedFeeRate()
+        let engine = try WalletEngine.inMemory(try DescriptorImport.parse(
+            "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"))
+        var txs: [UnconfirmedTx] = []
+        for name in ["regtest-funding-1", "regtest-funding-2"] {
+            let url = try #require(Bundle.module.url(forResource: name, withExtension: "hex"))
+            let hex = try String(contentsOf: url, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+            txs.append(UnconfirmedTx(tx: try Transaction(transactionBytes: Data(hex: hex)), lastSeen: 1))
+        }
+        txs.append(UnconfirmedTx(tx: send, lastSeen: 10))
+        engine.wallet.applyUnconfirmedTxs(unconfirmedTxs: txs)
+        return (engine, send.computeTxid().description)
+    }
+
+    @Test func itsSendsAreSentElsewhereNotWaiting() throws {
+        let (engine, txid) = try Self.watchOnlyWithASend()
+        let snapshot = engine.snapshot()
+        #expect(snapshot.waiting.isEmpty)
+        #expect(snapshot.outgoing.contains { $0.txid == txid })
+    }
+
+    @Test func noDraftIsMadeForIt() throws {
+        let (engine, txid) = try Self.watchOnlyWithASend()
+        #expect(throws: SendProblem.watchOnly) {
+            try engine.draftPSBT(SendRequest(address: PSBTDraftTests.recipient, amount: 10_000, feeRate: 2),
+                                 minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
+        }
+        #expect(throws: SendProblem.watchOnly) {
+            try engine.draftSpeedUpPSBT(txid, feeRate: 5, minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
+        }
+        #expect(throws: SendProblem.watchOnly) {
+            try engine.draftCancelPSBT(txid, feeRate: 5, minimumFeeRate: 1)
+        }
+    }
+}

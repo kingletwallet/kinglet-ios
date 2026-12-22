@@ -85,6 +85,7 @@ struct CancelBuild {
 extension WalletEngine {
     /// The unsigned cancel of a waiting send at `feeRate`, for Review.
     public func draftCancelPSBT(_ txid: String, feeRate: SatPerVB, minimumFeeRate: SatPerVB) throws(SendProblem) -> PSBTDraft {
+        guard canSend else { throw .watchOnly }
         releaseDraftChange()
         let cancel = try cancelSetup(txid)
         let minimum = try cancel.minimum(minimumFeeRate)

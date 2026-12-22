@@ -343,6 +343,7 @@ extension SendProblem {
         case .cancelToSelf: "This transaction goes to your own wallet. There is no payment to cancel."
         case .unreadableAddress: "An address in this transaction could not be read."
         case .notInDemo: "The demo wallet has nothing to speed up or cancel."
+        case .watchOnly: "This wallet is watch-only. Send from the wallet that holds the keys."
         // Either a library's own words or a sentence the app wrote with String(localized:).
         case .other(let detail): "\(detail)"
         }

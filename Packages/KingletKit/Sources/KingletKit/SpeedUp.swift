@@ -182,7 +182,9 @@ public struct Replacement: Equatable, Sendable {
 extension WalletEngine {
     /// The wallet's own sends in the mempool that can be replaced, newest first.
     func waitingSends() -> [WaitingSend] {
-        wallet.transactions().compactMap { canonical -> WaitingSend? in
+        // Kinglet cannot have sent from a watch-only wallet: its sends are all made elsewhere.
+        guard canSend else { return [] }
+        return wallet.transactions().compactMap { canonical -> WaitingSend? in
             guard case .unconfirmed(let seen) = canonical.chainPosition else { return nil }
             let tx = canonical.transaction
             // It spends the wallet's coins, so it is the wallet's own send.
@@ -217,6 +219,7 @@ extension WalletEngine {
     /// coin more for a send of everything, which would send that coin too.
     public func draftSpeedUpPSBT(_ txid: String, feeRate: SatPerVB, minimumFeeRate: SatPerVB, adding: String? = nil,
                                  canSpend: ((Coin) -> Bool)? = nil) throws(SendProblem) -> PSBTDraft {
+        guard canSend else { throw .watchOnly }
         releaseDraftChange()
         let bump = try speedUpSetup(txid, feeRate: feeRate, minimumFeeRate: minimumFeeRate, canSpend: canSpend)
         if let adding {
