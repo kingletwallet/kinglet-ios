@@ -87,9 +87,15 @@ public enum DescriptorImport {
               withoutChecksum(external).replacing("/0/*)", with: "/1/*)") == withoutChecksum(internalDesc)
         else { throw .notAWalletPair }
         // No origin at all: watch only. A zero fingerprint is a made-up origin, refused.
-        let fingerprint = external.firstMatch(of: /\[([0-9a-f]{8})(\/[0-9]+'?)*\]/).map({ String($0.1) })
+        let fingerprint = originFingerprint(in: external)
         guard fingerprint != "00000000" else { throw .missingOrigin }
         return WalletDescriptors(external: external, internal: internalDesc, scriptType: type, fingerprint: fingerprint)
+    }
+
+    /// The key origin's fingerprint, in lower case, nil when the descriptor names none.
+    /// Hardened steps may be written ' or h.
+    static func originFingerprint(in descriptor: String) -> String? {
+        descriptor.firstMatch(of: /\[([0-9a-fA-F]{8})(\/[0-9]+['hH]?)*\]/).map { String($0.1).lowercased() }
     }
 
     /// The multipath descriptor for a key expression `[fingerprint/path]xpub` (or ypub, zpub,

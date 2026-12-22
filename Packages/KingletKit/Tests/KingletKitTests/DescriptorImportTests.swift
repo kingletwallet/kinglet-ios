@@ -63,6 +63,16 @@ struct DescriptorImportTests {
     }
 
     /// A zero fingerprint is a made-up origin: a signer would look for a key that is not there.
+    /// The origin is read whether hardened steps are written ' or h: BDK writes ' today, and
+    /// a wallet must not turn watch-only without a word if that changes.
+    @Test func theFingerprintIsReadInEitherHardenedNotation() {
+        let key = "xpub6CatWdiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V"
+        #expect(DescriptorImport.originFingerprint(in: "wpkh([73c5da0a/84'/0'/0']\(key)/0/*)") == "73c5da0a")
+        #expect(DescriptorImport.originFingerprint(in: "wpkh([73c5da0a/84h/0h/0h]\(key)/0/*)") == "73c5da0a")
+        #expect(DescriptorImport.originFingerprint(in: "wpkh([73C5DA0A/84H/0H/0H]\(key)/0/*)") == "73c5da0a")
+        #expect(DescriptorImport.originFingerprint(in: "wpkh(\(key)/0/*)") == nil)
+    }
+
     @Test func zeroOriginIsRefused() {
         #expect(throws: DescriptorImport.Problem.missingOrigin) {
             try DescriptorImport.parse("wpkh([00000000/84h/0h/0h]\(Self.xpub)/<0;1>/*)")
