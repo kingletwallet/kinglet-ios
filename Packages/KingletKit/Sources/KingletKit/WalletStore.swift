@@ -24,11 +24,15 @@ public protocol WalletStorage {
     /// The txids of the wallet's sends of everything (Send all), which a speed up must know.
     func loadSendsAll() -> Set<String>
     func saveSendsAll(_ txids: Set<String>)
+    /// Deletes the wallet's database only, keeping its keys, notes and pending sends: the
+    /// next sync fetches the history again.
+    func forgetDatabase()
 }
 
 public extension WalletStorage {
     func loadSendsAll() -> Set<String> { [] }
     func saveSendsAll(_ txids: Set<String>) {}
+    func forgetDatabase() {}
 }
 
 /// Why a wallet in the list has no descriptors to open, so it can say so rather than wait
@@ -193,6 +197,28 @@ public final class WalletStore {
     }
 
     /// Replaces any existing wallet with the parsed descriptors.
+    /// The same wallet, now with its key origin: a watch-only import becomes one that can
+    /// send. Its notes stay. The database is made again for the new descriptors, so the next
+    /// sync fetches its history.
+    func addOrigin(_ parsed: WalletDescriptors) throws(AddWalletProblem) {
+        guard let current = descriptors, !current.canSend, parsed.canSend else {
+            throw .couldNotOpen("not a watch-only wallet")
+        }
+        do {
+            try storage.saveDescriptors("\(parsed.external)\n\(parsed.internal)")
+        } catch {
+            throw .couldNotOpen("Its keys could not be saved on this phone.")
+        }
+        generation += 1
+        running = nil
+        source = nil
+        snapshot = nil
+        syncedAt = nil
+        storage.forgetDatabase()
+        open(parsed)
+        if descriptors != parsed { throw .couldNotOpen(openProblem ?? "the wallet did not open") }
+    }
+
     public func adopt(_ parsed: WalletDescriptors) {
         remove()
         do {

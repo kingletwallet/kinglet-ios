@@ -423,6 +423,8 @@ final class MemoryStorage: WalletStorage {
     func saveNotes(_ notes: WalletNotes) { self.notes = notes }
     func loadSendsAll() -> Set<String> { sendsAll }
     func saveSendsAll(_ txids: Set<String>) { sendsAll = txids }
+    var databaseForgotten = 0
+    func forgetDatabase() { databaseForgotten += 1 }
 }
 
 /// BDK without a server: the snapshot and drafts are a real in-memory wallet's, sync and

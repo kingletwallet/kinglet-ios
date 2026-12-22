@@ -87,6 +87,12 @@ struct FolderWalletStorage: WalletStorage {
 
     func loadSendsAll() -> Set<String> { Set(sendsAll.read() ?? []) }
 
+    func forgetDatabase() {
+        for name in ["wallet.sqlite", "wallet.sqlite-wal", "wallet.sqlite-shm"] {
+            try? FileManager.default.removeItem(at: folder.appending(path: name))
+        }
+    }
+
     func saveSendsAll(_ txids: Set<String>) { sendsAll.save(txids.isEmpty ? nil : txids.sorted()) }
 
     /// Creates the folder, excluded from backups with all it holds.

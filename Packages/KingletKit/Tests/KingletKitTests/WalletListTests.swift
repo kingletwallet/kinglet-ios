@@ -50,6 +50,38 @@ struct WalletListTests {
         #expect(list.entries.count == 1)
     }
 
+    /// A wallet imported watch-only (no key origin) and then again with its origin becomes
+    /// the wallet it is: it can send now, and keeps its name and notes. Not a second copy.
+    @Test func aWatchOnlyWalletImportedWithItsOriginIsUpgraded() throws {
+        let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
+        let storage = MemoryListStorage()
+        storage.sources[try Self.parsed(watchOnly).external] = storage.sources[try Self.parsed(Self.walletA).external]
+        let (list, _) = try Self.list(storage)
+        let first = try list.add(Self.parsed(watchOnly), name: "Lightning")
+        let store = try #require(list.store(first.id))
+        #expect(store.descriptors?.canSend == false)
+        store.setNote("Channel", forTransaction: String(repeating: "a", count: 64))
+        let again = try list.add(Self.parsed(Self.walletA), name: "Other name")
+        #expect(again == first)
+        #expect(list.entries == [first])
+        #expect(store.descriptors == (try Self.parsed(Self.walletA)))
+        #expect(store.descriptors?.canSend == true)
+        #expect(store.note(forTransaction: String(repeating: "a", count: 64)) == "Channel")
+        #expect(storage.wallets[first.id]?.databaseForgotten == 1)
+    }
+
+    /// The other way round stays refused: a wallet that can send does not become watch-only.
+    @Test func aWalletWithOriginIsNotReplacedByItsWatchOnlyImport() throws {
+        let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
+        let storage = MemoryListStorage()
+        storage.sources[try Self.parsed(watchOnly).external] = storage.sources[try Self.parsed(Self.walletA).external]
+        let (list, _) = try Self.list(storage)
+        try list.add(Self.parsed(Self.walletA))
+        #expect(throws: AddWalletProblem.alreadyAdded(name: "Wallet 1")) {
+            try list.add(Self.parsed(watchOnly))
+        }
+    }
+
     /// The text differs, the coins do not: two lists of pending sends for one set of coins
     /// would let a coin be sent twice.
     @Test func theSameKeyUnderAnotherFingerprintIsRefused() throws {
@@ -448,6 +480,23 @@ struct FolderWalletListStorageTests {
 
     func exists(_ path: String) -> Bool {
         FileManager.default.fileExists(atPath: root.appending(path: path).path(percentEncoded: false))
+    }
+
+    /// With real databases: the watch-only wallet's database is made again for the
+    /// descriptors with origin, and the upgrade outlives a restart.
+    @Test func aWatchOnlyUpgradeOpensANewDatabase() throws {
+        let real = FolderWalletListStorage(root: root, secrets: secrets) { descriptors, url in
+            try WalletEngine.open(descriptors, at: url)
+        }
+        let list = WalletList(storage: real, newID: { "id1" })
+        let entry = try list.add(WalletListTests.parsed("wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"))
+        #expect(exists("wallets/id1/wallet.sqlite"))
+        _ = try list.add(WalletListTests.parsed(WalletListTests.walletA))
+        #expect(list.store(entry.id)?.descriptors?.canSend == true)
+        #expect(list.store(entry.id)?.openProblem == nil)
+        let restarted = WalletList(storage: real)
+        #expect(restarted.store(entry.id)?.descriptors == (try WalletListTests.parsed(WalletListTests.walletA)))
+        #expect(restarted.store(entry.id)?.openProblem == nil)
     }
 
     @Test func nothingStored() {

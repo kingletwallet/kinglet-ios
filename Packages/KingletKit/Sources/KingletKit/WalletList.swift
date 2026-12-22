@@ -227,6 +227,13 @@ public final class WalletList {
             // Checked by address rather than by text: the same key under another fingerprint
             // in its origin is a different text but the same coins.
             if let theirs = try? other.firstAddresses(), !theirs.isDisjoint(with: addresses) {
+                // The watch-only copy of this wallet, now with its key origin: it becomes the
+                // wallet that can send, with its name and notes, rather than a second copy.
+                if !other.canSend, parsed.canSend, other.scriptType == parsed.scriptType,
+                   let store = stores[entry.id] {
+                    try store.addOrigin(parsed)
+                    return entry
+                }
                 throw .alreadyAdded(name: entry.name)
             }
         }
