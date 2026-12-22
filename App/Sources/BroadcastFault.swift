@@ -26,6 +26,9 @@ final class FaultyBroadcast: WalletSource, @unchecked Sendable {
         self.fault = fault
     }
 
+    func knowSendsAll(_ txids: Set<String>) { wallet.knowSendsAll(txids) }
+
+
     func snapshot() -> WalletSnapshot { wallet.snapshot() }
 
     func sync(_ server: ServerConfig, progress: @escaping SyncProgress) async throws(ConnectionProblem) -> WalletSnapshot {

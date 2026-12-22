@@ -106,6 +106,24 @@ struct WalletStoreTests {
         #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid])
     }
 
+    /// Which sends were of everything is kept with the wallet, since the transaction alone
+    /// cannot tell, and handed to the engine again after a restart.
+    @Test func aSendOfEverythingIsRememberedForItsSpeedUp() async throws {
+        let f = try Self.imported()
+        let draft = try f.engine.draftPSBT(SendRequest(address: PSBTDraftTests.recipient, amount: nil, feeRate: 2),
+                                           minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
+        let tx = try Psbt(psbtBase64: draft.base64).extractTxUncheckedFeeRate()
+        let ready = SignedPSBT.Ready(transaction: tx, txid: tx.computeTxid().description)
+        f.source.broadcastAnswer = .success(ready.txid)
+        _ = try await f.store.broadcast(ready, for: draft, server: Self.server)
+        #expect(f.storage.sendsAll == [ready.txid])
+        #expect(f.source.knownSendsAll == [ready.txid])
+        f.source.knownSendsAll = []
+        let restarted = WalletStore(storage: f.storage)
+        #expect(restarted.descriptors != nil)
+        #expect(f.source.knownSendsAll == [ready.txid])
+    }
+
     @Test func theyOutliveARestart() async throws {
         let f = try Self.imported()
         let s = try Self.twoSends(f)
@@ -387,6 +405,7 @@ final class MemoryStorage: WalletStorage {
     var text: String?
     var pending: [PendingSend] = []
     var notes = WalletNotes()
+    var sendsAll: Set<String> = []
     var sources: [String: FakeSource] = [:]
 
     struct NoSuchWallet: Error {}
@@ -402,6 +421,8 @@ final class MemoryStorage: WalletStorage {
     func savePendingSends(_ sends: [PendingSend]) { pending = sends }
     func loadNotes() -> WalletNotes { notes }
     func saveNotes(_ notes: WalletNotes) { self.notes = notes }
+    func loadSendsAll() -> Set<String> { sendsAll }
+    func saveSendsAll(_ txids: Set<String>) { sendsAll = txids }
 }
 
 /// BDK without a server: the snapshot and drafts are a real in-memory wallet's, sync and
@@ -416,8 +437,11 @@ final class FakeSource: WalletSource, @unchecked Sendable {
     /// What each draft was told to spend one of.
     var asked: [[String]] = []
     var broadcasts: [String] = []
+    var knownSendsAll: Set<String> = []
 
     init(_ engine: WalletEngine) { self.engine = engine }
+
+    func knowSendsAll(_ txids: Set<String>) { knownSendsAll = txids }
 
     func snapshot() -> WalletSnapshot { engine.snapshot() }
 

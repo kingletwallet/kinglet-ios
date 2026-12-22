@@ -104,6 +104,13 @@ public protocol WalletSource: AnyObject, Sendable {
     func speedUpCoins(_ txid: String, feeRate: SatPerVB, minimumFeeRate: SatPerVB) throws(SendProblem) -> [SpeedUpCoin]
     /// Sends a verified, replay protected transaction to the server; returns its txid.
     func broadcast(_ ready: SignedPSBT.Ready, server: ServerConfig) async throws(BroadcastProblem) -> String
+    /// The sends of everything among the wallet's transactions, kept by the store.
+    func knowSendsAll(_ txids: Set<String>)
+}
+
+public extension WalletSource {
+    /// Sources that never send (the demo) need not know.
+    func knowSendsAll(_ txids: Set<String>) {}
 }
 
 public enum BroadcastProblem: Error, Equatable, Sendable {
@@ -179,6 +186,14 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
         get { droppedLock.withLock { droppedTxids } }
         set { droppedLock.withLock { droppedTxids = newValue } }
     }
+
+    private let sendsAllLock = NSLock()
+    private var sendsAllSet: Set<String> = []
+    /// The wallet's sends of everything (Send all), from the store: a transaction with one
+    /// output cannot tell a send of everything from a set amount without change.
+    var sendsAllTxids: Set<String> { sendsAllLock.withLock { sendsAllSet } }
+
+    public func knowSendsAll(_ txids: Set<String>) { sendsAllLock.withLock { sendsAllSet = txids } }
 
     /// Electrum full scan parameters. The stop gap is BDK's default, the same as the sync check
     /// of 7 Oct. Each batch is a round trip, about 0.3 s over Tor, and with BDK's 10 a keychain

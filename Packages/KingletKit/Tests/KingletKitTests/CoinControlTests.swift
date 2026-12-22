@@ -156,6 +156,8 @@ struct SpeedUpAddedCoinTests {
         let draft = try engine.draftPSBT(request, minimumFeeRate: 1)
         let tx = try Psbt(psbtBase64: draft.base64).extractTxUncheckedFeeRate()
         engine.wallet.applyUnconfirmedTxs(unconfirmedTxs: [UnconfirmedTx(tx: tx, lastSeen: 10)])
+        // As the store does after the broadcast.
+        if draft.sendsAll { engine.knowSendsAll([tx.computeTxid().description]) }
         let send = try #require(engine.snapshot().waiting.first { $0.txid == tx.computeTxid().description })
         return (engine, send, coins)
     }

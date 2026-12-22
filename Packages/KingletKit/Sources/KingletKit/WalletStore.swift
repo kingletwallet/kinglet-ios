@@ -21,6 +21,14 @@ public protocol WalletStorage {
     func loadNotes() -> WalletNotes
     /// Empty removes what is stored.
     func saveNotes(_ notes: WalletNotes)
+    /// The txids of the wallet's sends of everything (Send all), which a speed up must know.
+    func loadSendsAll() -> Set<String>
+    func saveSendsAll(_ txids: Set<String>)
+}
+
+public extension WalletStorage {
+    func loadSendsAll() -> Set<String> { [] }
+    func saveSendsAll(_ txids: Set<String>) {}
 }
 
 /// Why a wallet in the list has no descriptors to open, so it can say so rather than wait
@@ -418,14 +426,25 @@ public final class WalletStore {
         let note = draft.note ?? draft.replacing.flatMap { notes.transactions[$0.txid] }
         do {
             let txid = try await broadcast(ready, server: server)
-            if started == generation, let note { setNote(note, forTransaction: ready.txid) }
+            if started == generation {
+                if let note { setNote(note, forTransaction: ready.txid) }
+                if draft.sendsAll { rememberSendAll(ready.txid) }
+            }
             return txid
         } catch {
-            if started == generation, case .outcomeUnknown = error, let note {
-                setNote(note, forTransaction: ready.txid)
+            if started == generation, error.mayHaveGoneOut {
+                if let note { setNote(note, forTransaction: ready.txid) }
+                if draft.sendsAll { rememberSendAll(ready.txid) }
             }
             throw error
         }
+    }
+
+    private func rememberSendAll(_ txid: String) {
+        var known = storage.loadSendsAll()
+        known.insert(txid)
+        storage.saveSendsAll(known)
+        source?.knowSendsAll(known)
     }
 
     /// Sends the newest pending send again: the same transaction, so it cannot pay twice.
@@ -443,6 +462,7 @@ public final class WalletStore {
     private func open(_ parsed: WalletDescriptors) {
         do {
             let opened = try storage.openWallet(parsed)
+            opened.knowSendsAll(storage.loadSendsAll())
             source = opened
             descriptors = parsed
             snapshot = opened.snapshot()

@@ -17,6 +17,8 @@ import Testing
         let draft = try engine.draftPSBT(request, minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
         let tx = try Psbt(psbtBase64: draft.base64).extractTxUncheckedFeeRate()
         engine.wallet.applyUnconfirmedTxs(unconfirmedTxs: [UnconfirmedTx(tx: tx, lastSeen: 10)])
+        // As the store does after the broadcast.
+        if draft.sendsAll { engine.knowSendsAll([tx.computeTxid().description]) }
         let send = try #require(engine.snapshot().waiting.first { $0.txid == tx.computeTxid().description })
         return (engine, draft, send)
     }
@@ -126,6 +128,7 @@ import Testing
     @Test func aSpeedUpOfSendAllTakesTheFeeFromTheAmount() throws {
         let (engine, draft, send) = try Self.waiting(SendRequest(address: PSBTDraftTests.recipient,
                                                                  amount: nil, feeRate: 1))
+        #expect(draft.sendsAll)
         #expect(send.sendsAll)
         let bump = try engine.draftSpeedUpPSBT(send.txid, feeRate: 4, minimumFeeRate: 1,
                                                canSpend: PSBTDraftTests.testPolicy)
@@ -134,6 +137,24 @@ import Testing
         #expect(bump.amount < draft.amount)
         #expect(Set(try Self.inputs(bump.base64)) == Set(try Self.inputs(draft.base64)))
         print("RBF-ORACLE wpkh-send-all \(draft.base64) \(bump.base64)")
+    }
+
+    /// A payment of a set amount whose small change went to the fee has one output, like a
+    /// send of everything. Its speed up must still pay the recipient the same amount, never
+    /// take the higher fee from it.
+    @Test func aSetAmountWithoutChangeIsNotTakenForSendAll() throws {
+        let probe = try PSBTDraftTests.fundedEngine()
+        let coin = try #require(probe.wallet.listUnspent().first { $0.txout.value.toSat() == 30_000_000 })
+        let amount: UInt64 = 30_000_000 - 141 - 450
+        let (engine, draft, send) = try Self.waiting(SendRequest(address: PSBTDraftTests.recipient, amount: amount,
+                                                                 feeRate: 1, preferredCoins: [WalletEngine.id(coin.outpoint)]))
+        try #require(draft.smallChange != nil)
+        #expect(!draft.sendsAll)
+        #expect(!send.sendsAll)
+        if let bump = try? engine.draftSpeedUpPSBT(send.txid, feeRate: 4, minimumFeeRate: 1,
+                                                   canSpend: PSBTDraftTests.testPolicy) {
+            #expect(bump.amount == amount)
+        }
     }
 
     @Test func belowTheMinimumIsRefusedBeforeBDK() throws {

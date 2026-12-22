@@ -21,6 +21,7 @@ public typealias WalletOpener = @MainActor (WalletDescriptors, URL) throws -> Wa
 ///     wallets/<id>/wallet.sqlite    BDK's database
 ///     wallets/<id>/pending-sends.json
 ///     wallets/<id>/notes.json
+///     wallets/<id>/sends-all.json   txids of the sends of everything, for their speed up
 ///
 /// and each wallet's descriptors as the secret `descriptors.<id>`. Everything is excluded
 /// from backups: a restored phone has no Keychain items, so it imports again and syncs.
@@ -60,6 +61,7 @@ struct FolderWalletStorage: WalletStorage {
 
     private var pending: JSONFile<[PendingSend]> { JSONFile(url: folder.appending(path: "pending-sends.json")) }
     private var notes: JSONFile<WalletNotes> { JSONFile(url: folder.appending(path: "notes.json")) }
+    private var sendsAll: JSONFile<[String]> { JSONFile(url: folder.appending(path: "sends-all.json")) }
 
     func loadDescriptors() throws -> String? { try secrets.read(account) }
 
@@ -82,6 +84,10 @@ struct FolderWalletStorage: WalletStorage {
     func loadNotes() -> WalletNotes { notes.read() ?? WalletNotes() }
 
     func saveNotes(_ notes: WalletNotes) { self.notes.save(notes.isEmpty ? nil : notes) }
+
+    func loadSendsAll() -> Set<String> { Set(sendsAll.read() ?? []) }
+
+    func saveSendsAll(_ txids: Set<String>) { sendsAll.save(txids.isEmpty ? nil : txids.sorted()) }
 
     /// Creates the folder, excluded from backups with all it holds.
     static func makeFolder(_ url: URL) throws {

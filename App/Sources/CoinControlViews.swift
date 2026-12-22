@@ -224,6 +224,7 @@ private struct ExtraCoinRow: View {
         case .tooSmall: return "Too small"
         case .unconfirmed: return "Not confirmed"
         case .locked: return "Locked"
+        case .unusable: return "Can't be added"
         }
     }
 }

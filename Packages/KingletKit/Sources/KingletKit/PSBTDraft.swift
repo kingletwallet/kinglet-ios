@@ -55,6 +55,10 @@ public struct PSBTDraft: Equatable, Sendable {
     public var spent: UInt64 { amount + fee + change }
     /// Set when this replaces a waiting send with a higher fee.
     public internal(set) var replacing: Replacement?
+    /// It sends everything it spends to the recipient, as the user asked (Send all), so a
+    /// speed up takes the higher fee from the amount. Not the same as one output: a set
+    /// amount whose small change went to the fee has one output too.
+    public internal(set) var sendsAll = false
     /// Coins a speed up spends that the replaced send did not ("txid:vout"), because its
     /// change could not pay the higher fee. Review names them.
     public internal(set) var addedCoins: [String] = []
@@ -257,6 +261,7 @@ extension WalletEngine {
             }
             var draft = try summarize(psbt, recipient: script, address: "\(address)")
             draft.smallChange = smallChange
+            draft.sendsAll = request.amount == nil
             if let amount = request.amount, draft.amount != amount {
                 throw SendProblem.failedSelfCheck("recipient gets \(draft.amount), asked \(amount)")
             }

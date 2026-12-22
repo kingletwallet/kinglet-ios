@@ -67,6 +67,8 @@ public struct SpeedUpCoin: Equatable, Hashable, Sendable, Identifiable {
         case unconfirmed
         /// A mining reward that cannot be spent yet.
         case locked
+        /// The replacement could not be built with it, for another reason.
+        case unusable
     }
 }
 
@@ -123,6 +125,7 @@ private struct SpeedUpBuild {
                                               recipient: recipient, feeRate: feeRate)
             var draft = try engine.summarize(psbt, recipient: recipient, address: original.recipient)
             draft.replacing = Replacement(txid: original.txid, previousFee: original.fee, previousAmount: original.amount)
+            draft.sendsAll = original.sendsAll
             draft.addedCoins = Array(Set(psbt.extractTxUncheckedFeeRate().input().map { WalletEngine.id($0.previousOutput) })
                 .subtracting(inputs))
             return draft
@@ -154,6 +157,11 @@ private struct SpeedUpBuild {
                     state = .usable
                 } catch .insufficientFunds {
                     state = .tooSmall
+                } catch {
+                    // One coin BDK cannot add, for whatever reason, is not offered. It must not
+                    // take the whole list down, and with it the speed up that needs one coin.
+                    DebugLog.log("speed up: cannot add a coin: \(error)")
+                    state = .unusable
                 }
             }
             result.append(SpeedUpCoin(coin: coin, state: state))
@@ -186,7 +194,10 @@ extension WalletEngine {
             guard paid.count == 1, let address = try? Address.fromScript(script: paid[0].scriptPubkey, network: .bitcoin)
             else { return nil }
             return WaitingSend(txid: "\(tx.computeTxid())", recipient: "\(address)", amount: paid[0].value.toSat(),
-                               fee: fee, vsize: tx.vsize(), sendsAll: outputs.count == 1,
+                               fee: fee, vsize: tx.vsize(),
+                               // Only when the user sent everything: a set amount whose change
+                               // went to the fee has one output too, and must keep its amount.
+                               sendsAll: outputs.count == 1 && sendsAllTxids.contains("\(tx.computeTxid())"),
                                minimumFeeRate: WaitingSend.minimumFeeRate(fee: fee, weight: tx.weight()),
                                seen: seen.map { Date(timeIntervalSince1970: TimeInterval($0)) },
                                toSelf: wallet.isMine(script: paid[0].scriptPubkey),
