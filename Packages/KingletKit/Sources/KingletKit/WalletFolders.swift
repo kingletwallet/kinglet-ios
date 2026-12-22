@@ -41,7 +41,7 @@ public struct FolderWalletListStorage: WalletListStorage {
     public func loadState() -> WalletListState { list.read() ?? WalletListState() }
 
     public func saveState(_ state: WalletListState) {
-        list.write(state)
+        list.save(state)
     }
 
     public func storage(for id: String) -> WalletStorage {
@@ -77,11 +77,11 @@ struct FolderWalletStorage: WalletStorage {
 
     func loadPendingSends() -> [PendingSend] { pending.read() ?? [] }
 
-    func savePendingSends(_ sends: [PendingSend]) { pending.write(sends.isEmpty ? nil : sends) }
+    func savePendingSends(_ sends: [PendingSend]) { pending.save(sends.isEmpty ? nil : sends) }
 
     func loadNotes() -> WalletNotes { notes.read() ?? WalletNotes() }
 
-    func saveNotes(_ notes: WalletNotes) { self.notes.write(notes.isEmpty ? nil : notes) }
+    func saveNotes(_ notes: WalletNotes) { self.notes.save(notes.isEmpty ? nil : notes) }
 
     /// Creates the folder, excluded from backups with all it holds.
     static func makeFolder(_ url: URL) throws {
@@ -97,22 +97,38 @@ struct FolderWalletStorage: WalletStorage {
 struct JSONFile<Value: Codable> {
     let url: URL
 
+    /// Nil when there is no file. A file that is there but cannot be read is set aside
+    /// first, so the next write does not overwrite it without a trace: it may hold a send
+    /// that went out.
     func read() -> Value? {
         guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(Value.self, from: data)
+        do {
+            return try JSONDecoder().decode(Value.self, from: data)
+        } catch {
+            let aside = url.appendingPathExtension("unreadable-\(Int(Date.now.timeIntervalSince1970))")
+            try? FileManager.default.moveItem(at: url, to: aside)
+            DebugLog.log("\(url.lastPathComponent) unreadable, set aside: \(error)")
+            return nil
+        }
     }
 
-    /// nil removes the file.
-    func write(_ value: Value?) {
+    /// nil removes the file. Throws when the file could not be written.
+    func write(_ value: Value?) throws {
         guard let value else {
             try? FileManager.default.removeItem(at: url)
             return
         }
         var file = url
-        try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-        guard (try? JSONEncoder().encode(value).write(to: file, options: .atomic)) != nil else { return }
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(value).write(to: file, options: .atomic)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? file.setResourceValues(values)
+    }
+
+    /// For the store's saves, which cannot do more than say so: the value stays in memory,
+    /// and the next save tries again.
+    func save(_ value: Value?) {
+        do { try write(value) } catch { DebugLog.log("\(url.lastPathComponent) not saved: \(error)") }
     }
 }

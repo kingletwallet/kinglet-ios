@@ -240,3 +240,36 @@ struct WalletFilesTests {
         }
     }
 }
+
+/// The JSON files a wallet keeps its pending sends and notes in.
+struct JSONFileTests {
+    static func folder() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appending(path: "jsonfile-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    /// A file that cannot be read is not lost on the next write: it is set aside, so a
+    /// pending send in it is not overwritten without a trace.
+    @Test func anUnreadableFileIsSetAsideNotOverwritten() throws {
+        let folder = try Self.folder()
+        let file = JSONFile<[String]>(url: folder.appending(path: "pending-sends.json"))
+        try Data("{ broken".utf8).write(to: file.url)
+        #expect(file.read() == nil)
+        try file.write(["new"])
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        let aside = try #require(names.first { $0.hasPrefix("pending-sends.json.unreadable") })
+        #expect(try String(contentsOf: folder.appending(path: aside), encoding: .utf8) == "{ broken")
+        #expect(file.read() == ["new"])
+    }
+
+    /// A write that fails says so instead of passing quietly.
+    @Test func aFailedWriteThrows() throws {
+        let folder = try Self.folder()
+        // A file where the folder should be: the write cannot make its folder.
+        let blocker = folder.appending(path: "wallet")
+        try Data().write(to: blocker)
+        let file = JSONFile<[String]>(url: blocker.appending(path: "pending-sends.json"))
+        #expect(throws: (any Error).self) { try file.write(["x"]) }
+    }
+}
