@@ -67,6 +67,12 @@ public enum ConnectionProblem: Error, Equatable, Sendable {
         if m.contains("os error 35") || m.contains("Resource temporarily unavailable") || m.contains("WouldBlock") {
             return .slowServer(m)
         }
+        // A server that answered but refused TLS, or spoke something else. With a host of
+        // several addresses this comes with the others' connection errors, and must not be
+        // read as "not reachable": the server was reached.
+        if m.contains("received fatal alert") || m.contains("received corrupt message") {
+            return .other(m)
+        }
         let unreachable = ["Connection refused", "timed out", "No route to host", "Host is down",
                            "Network is down", "Network is unreachable", "nodename nor servname",
                            "failed to lookup", "Name or service not known",

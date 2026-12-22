@@ -25,6 +25,16 @@ struct ConnectionProblemTests {
         }
     }
 
+    /// One address of the host unreachable and another that answered but refused TLS: the
+    /// server was reached, so "not reachable" would send the user looking in the wrong place.
+    @Test(arguments: [#"AllAttemptsErrored(errorMessage: "I/O error: Network is unreachable (os error 51); I/O error: received fatal alert: UnrecognizedName")"#,
+                      #"AllAttemptsErrored(errorMessage: "I/O error: Connection refused (os error 61); I/O error: received corrupt message of type InvalidContentType")"#])
+    func aRefusedHandshakeIsNotUnreachable(message: String) {
+        if case .unreachable = ConnectionProblem.classify(message: message) {
+            Issue.record("\(message) reached a server and must not be unreachable")
+        }
+    }
+
     // Seen on device over Tor (Orbot), 14 Oct 2026: a read hit the 10 s socket timeout.
     @Test(arguments: [#"IoError(errorMessage: "Resource temporarily unavailable (os error 35)")"#,
                       #"SharedIoError(errorMessage: "Resource temporarily unavailable (os error 35)")"#,
