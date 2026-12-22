@@ -89,11 +89,21 @@ struct WalletStoreTests {
     @Test func otherFailuresAreNotKept() async throws {
         let f = try Self.imported()
         let s = try Self.twoSends(f)
-        for problem: BroadcastProblem in [.refused("min relay fee not met"), .connection(.other("timed out")), .txidMismatch("x")] {
+        for problem: BroadcastProblem in [.refused("min relay fee not met"), .connection(.other("timed out"))] {
             f.source.broadcastAnswer = .failure(problem)
             _ = try? await f.store.broadcast(s.spendsC, server: Self.server)
         }
         #expect(f.store.pendingSends.isEmpty)
+    }
+
+    /// The server took the transaction but named another txid: it may well have it, so the
+    /// send is kept like one of unknown outcome.
+    @Test func aTxidMismatchIsKept() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        f.source.broadcastAnswer = .failure(.txidMismatch("x"))
+        _ = try? await f.store.broadcast(s.spendsC, server: Self.server)
+        #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid])
     }
 
     @Test func theyOutliveARestart() async throws {

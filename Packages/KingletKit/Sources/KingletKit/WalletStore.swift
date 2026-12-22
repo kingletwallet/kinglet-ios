@@ -400,7 +400,8 @@ public final class WalletStore {
             if pendingCoins.contains(where: spent.contains) { setPending([]) }
             return txid
         } catch {
-            if started == generation, case .outcomeUnknown = error,
+            // A txid mismatch is kept too: the server took the transaction and may have it.
+            if started == generation, error.mayHaveGoneOut,
                !pendingSends.contains(where: { $0.txid == ready.txid }) {
                 setPending(pendingSends + [PendingSend(ready)])
             }

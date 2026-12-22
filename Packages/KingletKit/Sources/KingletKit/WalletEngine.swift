@@ -116,6 +116,14 @@ public enum BroadcastProblem: Error, Equatable, Sendable {
     /// it may or may not have the transaction.
     case outcomeUnknown(String)
 
+    /// The transaction may be on the network, so the send is kept until a sync tells.
+    public var mayHaveGoneOut: Bool {
+        switch self {
+        case .outcomeUnknown, .txidMismatch: true
+        case .connection, .refused: false
+        }
+    }
+
     /// Why the node refused, from Bitcoin Core's reject reasons, so the app can say it in
     /// the user's words. None of them goes away by sending the same transaction again.
     public enum Refusal: Equatable, Sendable {
@@ -359,8 +367,9 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
                 if let electrum = error as? ElectrumError, electrum.isServerAnswer {
                     return .failure(.refused("\(error)"))
                 }
-                // The transaction never reached the server.
-                return .failure(.connection(.classify(error)))
+                // Not there yet does not mean never: the transaction may still be on its way
+                // in on the broken connection. The next sync tells, as for an unknown outcome.
+                return .failure(.outcomeUnknown("\(error); the server does not have it yet"))
             case .unreachable(let detail):
                 return .failure(.outcomeUnknown("\(error); asking again: \(detail)"))
             }

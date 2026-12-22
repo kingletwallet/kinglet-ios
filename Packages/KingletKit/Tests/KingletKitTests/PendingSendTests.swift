@@ -66,11 +66,13 @@ struct PendingSendTests {
         #expect(!Self.inHistory(engine, ready.txid))
     }
 
-    @Test func connectionBrokeBeforeTheServerGotIt() throws {
+    /// The server not having it right after a broken connection does not mean it never
+    /// will: the transaction may still be on its way in. Kept as unknown until a sync tells.
+    @Test func connectionBrokeAndTheServerDoesNotHaveItYet() throws {
         let (engine, ready) = try Self.engineAndReady()
         let result = engine.broadcast(ready, send: { throw ElectrumError.IoError(errorMessage: "broken pipe") },
                                       lookup: { .notFound })
-        guard case .failure(.connection) = result else { Issue.record("got \(result)"); return }
+        guard case .failure(.outcomeUnknown) = result else { Issue.record("got \(result)"); return }
         #expect(!Self.inHistory(engine, ready.txid))
     }
 
