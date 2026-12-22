@@ -435,10 +435,10 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
             let paysSomeoneElse = wallet.sentAndReceived(tx: tx).sent.toSat() > 0
                 && !tx.output().allSatisfy { wallet.isMine(script: $0.scriptPubkey) }
             if !paysSomeoneElse {
-                DebugLog.log("sync: the server no longer has \(txid), dropped")
+                DebugLog.log("sync: the server no longer has a transaction, dropped")
                 gone.append(EvictedTx(txid: txid, evictedAt: UInt64(now.timeIntervalSince1970)))
             } else {
-                DebugLog.log("sync: the server no longer has own send \(txid), kept as dropped")
+                DebugLog.log("sync: the server no longer has an own send, kept as dropped")
                 ownDropped.insert("\(txid)")
             }
         }
