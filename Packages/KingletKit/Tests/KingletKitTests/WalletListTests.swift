@@ -494,6 +494,18 @@ struct FolderWalletListStorageTests {
         #expect(list.store("id1")?.descriptors != nil)
     }
 
+    /// While a listed wallet's keys cannot be read, its coins cannot be compared, so the
+    /// same wallet could be added twice. The import waits instead.
+    @Test func anImportWaitsWhileAListedWalletsKeysCannotBeRead() throws {
+        try WalletList(storage: storage, newID: { "id1" }).add(WalletListTests.parsed(WalletListTests.walletA))
+        secrets.failingRead = true
+        let list = WalletList(storage: storage, newID: { "id2" })
+        #expect(throws: AddWalletProblem.keysUnreadable(name: list.entries[0].name)) {
+            try list.add(WalletListTests.parsed(WalletListTests.walletA))
+        }
+        #expect(list.entries.count == 1)
+    }
+
     @Test func keysThatCannotBeSavedStopTheImport() throws {
         secrets.failingWrite = true
         let list = WalletList(storage: storage, newID: { "id1" })

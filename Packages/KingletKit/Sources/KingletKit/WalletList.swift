@@ -127,6 +127,9 @@ public enum AddWalletProblem: Error, Equatable, Sendable {
     /// keep their own pending sends, and a coin one of them may have sent could be sent
     /// again from the other (db-33).
     case alreadyAdded(name: String)
+    /// A listed wallet's keys cannot be read now (a locked Keychain), so the new wallet
+    /// cannot be told apart from it. Try again once they can.
+    case keysUnreadable(name: String)
     case couldNotOpen(String)
 }
 
@@ -218,6 +221,8 @@ public final class WalletList {
             throw .couldNotOpen("\(error)")
         }
         for entry in entries {
+            if stores[entry.id]?.keysProblem == .unreadable { throw .keysUnreadable(name: entry.name) }
+            // Keys that are gone: that wallet can neither sync nor send, nothing to compare.
             guard let other = stores[entry.id]?.descriptors else { continue }
             // Checked by address rather than by text: the same key under another fingerprint
             // in its origin is a different text but the same coins.

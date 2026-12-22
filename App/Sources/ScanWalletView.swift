@@ -267,6 +267,8 @@ struct FoundWalletView: View {
             switch error {
             case .alreadyAdded(let other):
                 refusal = "This wallet is in Kinglet already, as \(other)."
+            case .keysUnreadable(let other):
+                refusal = "Kinglet can't read the keys of \(other) right now. Unlock your iPhone and try again."
             case .couldNotOpen(let problem):
                 refusal = "The wallet could not be opened. \(problem)"
             }
