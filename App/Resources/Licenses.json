@@ -215,7 +215,7 @@
    "name": "electrum-client",
    "version": "0.25.0",
    "license": "MIT OR Apache-2.0",
-   "source": "https://github.com/kingletwallet/xbt-rust-electrum-client/tree/f9544efecd463eb199f46c39c020e20ed59eb95c",
+   "source": "https://github.com/kingletwallet/xbt-rust-electrum-client/tree/171c7bf006b91e90ef391cc422feeda655c6e9f0",
    "texts": [
     "bb28c48e3e07",
     "bd62f948925a",
