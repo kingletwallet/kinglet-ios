@@ -141,10 +141,15 @@ public final class WalletStore {
         if !isDemo { storage.saveNotes(new) }
     }
 
-    /// The coins every pending send spends; a new send spends one of them.
+    /// The coins every pending payment spends; a new send spends one of them. A pending
+    /// send that shares no coin with the first is a consolidation or speed up (a payment
+    /// had to spend one of these coins), so it does not narrow them: with it the shared
+    /// coins would be none, and a new payment would no longer have to conflict with the
+    /// one that may be out.
     public var pendingCoins: [String] {
         guard let first = pendingSends.first else { return [] }
-        return first.inputs.filter { coin in pendingSends.allSatisfy { $0.inputs.contains(coin) } }
+        let binding = pendingSends.filter { !Set($0.inputs).isDisjoint(with: first.inputs) }
+        return first.inputs.filter { coin in binding.allSatisfy { $0.inputs.contains(coin) } }
     }
 
     /// Whether Send from `coins` would be refused, said before the user fills in the send

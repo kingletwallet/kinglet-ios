@@ -174,6 +174,21 @@ struct WalletStoreTests {
         }
     }
 
+    /// A consolidation or speed up of unknown outcome that does not touch the pending coin
+    /// is kept, but must not loosen it: with no coin shared by all, a new payment would no
+    /// longer have to conflict with the one that may be out.
+    @Test func anUnknownOutcomeThatLeavesThePendingCoinDoesNotLoosenIt() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        await Self.unknown(f, s.spendsC)
+        await Self.unknown(f, s.spendsD)
+        #expect(f.store.pendingCoins == [s.c])
+        #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid, s.spendsD.txid])
+        #expect(f.store.choiceMissesPendingSend([s.d]))
+        _ = try? f.store.draft(SendRequest(address: PSBTDraftTests.recipient, amount: 10_000, feeRate: 2), minimumFeeRate: 1)
+        #expect(f.source.asked.last == [s.c])
+    }
+
     @Test func aSendThatSpendsThePendingCoinSettlesIt() async throws {
         let f = try Self.imported()
         let s = try Self.twoSends(f)
