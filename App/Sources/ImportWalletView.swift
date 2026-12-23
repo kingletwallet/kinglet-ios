@@ -19,11 +19,8 @@ struct ImportWalletView: View {
                 Text("On SeedSigner, Export Xpub. On Coldcard, Advanced/Tools → Export Wallet → Generic JSON, then the QR key. On Shrike, Settings → Show Output Descriptor, UR or BBQr.")
             }
             Section {
-                TextEditor(text: $text)
-                    .font(.caption.monospaced())
-                    .frame(minHeight: 120)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                WrappingTextField(text: $text, style: .caption1, multiline: true, minHeight: 120,
+                                  accessibilityLabel: "Public descriptor")
                 Button("Paste", systemImage: "doc.on.clipboard") {
                     text = UIPasteboard.general.string ?? ""
                     if !text.isEmpty { pastes += 1 }

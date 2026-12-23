@@ -235,7 +235,7 @@ struct WalletHomeView: View {
 /// under it. Shown only once the wallet has synced; before that 0 would be a false statement.
 /// When a wallet was last updated: the time today, the day and time before that.
 /// Why Send does nothing in a wallet imported without key origin.
-let watchOnlyMessage: LocalizedStringResource = "Kinglet shows its balance and transactions, but can't send from it. Send from the wallet that holds the keys."
+let watchOnlyMessage: LocalizedStringResource = "Kinglet can't send from it because the import does not say which seed it comes from. To send, add the wallet again from your signer."
 
 /// The key origin's fingerprint, or None for a watch-only wallet.
 struct FingerprintRow: View {
@@ -1047,10 +1047,7 @@ struct WalletInfoView: View {
                         FingerprintRow(fingerprint: descriptors.fingerprint)
                         VStack(alignment: .leading, spacing: 4) {
                             Text("First address")
-                            Text(firstAddress ?? "")
-                                .font(.callout.monospaced())
-                                .foregroundStyle(.secondaryText)
-                                .textSelection(.enabled)
+                            SelectableAddressText(address: firstAddress ?? "", color: UIColor(.secondaryText))
                         }
                     }
                     .task(id: descriptors.external) {

@@ -680,6 +680,9 @@
     "Kinglet can't read the keys of %@ right now. Unlock your iPhone and try again." : {
 
     },
+    "Kinglet can't send from it because the import does not say which seed it comes from. To send, add the wallet again from your signer." : {
+
+    },
     "Kinglet can't send from this wallet because the import does not say which seed it comes from. Compare the first address with what your signer shows for this wallet before you import it." : {
 
     },
@@ -690,9 +693,6 @@
 
     },
     "Kinglet remembers this certificate and stops if the server ever shows another one." : {
-
-    },
-    "Kinglet shows its balance and transactions, but can't send from it. Send from the wallet that holds the keys." : {
 
     },
     "Kinglet supports single-key wallets only (P2PKH, P2SH-P2WPKH, P2WPKH and P2TR)." : {
@@ -1433,7 +1433,7 @@
     "This wallet is watch-only" : {
 
     },
-    "This wallet is watch-only. Send from the wallet that holds the keys." : {
+    "This wallet is watch-only. To send, add the wallet again from your signer." : {
 
     },
     "This wallet's keys are not on this phone." : {

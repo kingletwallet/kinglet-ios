@@ -69,7 +69,7 @@ struct SendView: View {
                 }
             }
             Section("To") {
-                AddressField(text: $address, placeholder: "bc1…")
+                WrappingTextField(text: $address, placeholder: "bc1…", accessibilityLabel: "Address to send to")
                 // Filled buttons side by side, like Copy and Share on Receive. A bordered style
                 // also keeps the row from triggering both at once.
                 HStack(spacing: 12) {
@@ -343,7 +343,7 @@ extension SendProblem {
         case .cancelToSelf: "This transaction goes to your own wallet. There is no payment to cancel."
         case .unreadableAddress: "An address in this transaction could not be read."
         case .notInDemo: "The demo wallet has nothing to speed up or cancel."
-        case .watchOnly: "This wallet is watch-only. Send from the wallet that holds the keys."
+        case .watchOnly: "This wallet is watch-only. To send, add the wallet again from your signer."
         // Either a library's own words or a sentence the app wrote with String(localized:).
         case .other(let detail): "\(detail)"
         }
@@ -363,84 +363,6 @@ private struct AddressScanView: View {
             onFound(scanned)
             return true
         }
-    }
-}
-
-/// A multi-line address field that wraps between characters. SwiftUI's TextField hyphenates
-/// a long address, showing a "-" that is not part of it, and has no setting against that.
-private struct AddressField: UIViewRepresentable {
-    @Binding var text: String
-    let placeholder: String
-
-    private static var attributes: [NSAttributedString.Key: Any] {
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.lineBreakMode = .byCharWrapping
-        paragraph.hyphenationFactor = 0
-        let size = UIFont.preferredFont(forTextStyle: .body).pointSize
-        return [.font: UIFont.monospacedSystemFont(ofSize: size, weight: .regular),
-                .foregroundColor: UIColor.label, .paragraphStyle: paragraph]
-    }
-
-    func makeUIView(context: Context) -> UITextView {
-        let view = UITextView()
-        view.isScrollEnabled = false
-        view.backgroundColor = .clear
-        view.textContainerInset = .zero
-        view.textContainer.lineFragmentPadding = 0
-        view.autocapitalizationType = .none
-        view.autocorrectionType = .no
-        view.spellCheckingType = .no
-        view.smartDashesType = .no
-        view.smartQuotesType = .no
-        view.smartInsertDeleteType = .no
-        view.keyboardType = .asciiCapable
-        view.typingAttributes = Self.attributes
-        view.delegate = context.coordinator
-        view.accessibilityLabel = String(localized: "Address to send to")
-        context.coordinator.placeholder.text = placeholder
-        context.coordinator.placeholder.font = Self.attributes[.font] as? UIFont
-        context.coordinator.placeholder.textColor = .placeholderText
-        context.coordinator.placeholder.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(context.coordinator.placeholder)
-        NSLayoutConstraint.activate([
-            context.coordinator.placeholder.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            context.coordinator.placeholder.topAnchor.constraint(equalTo: view.topAnchor),
-        ])
-        return view
-    }
-
-    func updateUIView(_ view: UITextView, context: Context) {
-        context.coordinator.parent = self
-        if view.text != text { view.attributedText = NSAttributedString(string: text, attributes: Self.attributes) }
-        context.coordinator.placeholder.isHidden = !text.isEmpty
-    }
-
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
-        let width = proposal.width ?? 300
-        let height = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
-        return CGSize(width: width, height: max(height, UIFont.preferredFont(forTextStyle: .body).lineHeight))
-    }
-
-    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
-
-    final class Coordinator: NSObject, UITextViewDelegate {
-        var parent: AddressField
-        let placeholder = UILabel()
-
-        init(parent: AddressField) { self.parent = parent }
-
-        func textViewDidChange(_ view: UITextView) {
-            parent.text = view.text
-            placeholder.isHidden = !view.text.isEmpty
-        }
-
-        /// Return closes the keyboard; an address has no line breaks.
-        func textView(_ view: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
-            guard text == "\n" else { return true }
-            view.resignFirstResponder()
-            return false
-        }
-
     }
 }
 
