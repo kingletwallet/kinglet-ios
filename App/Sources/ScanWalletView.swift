@@ -201,6 +201,7 @@ struct FoundWalletView: View {
     let onImported: () -> Void
     @Environment(ServerStore.self) private var server
     @Environment(WalletList.self) private var wallets
+    @Environment(\.openWallet) private var openWallet
     @State private var name = ""
     @State private var refusal: LocalizedStringResource?
     @State private var check = ScanWalletView.ServerCheck.checking
@@ -224,10 +225,13 @@ struct FoundWalletView: View {
                 FingerprintRow(fingerprint: descriptors.fingerprint)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("First address")
-                    Text(firstAddress.map { "\($0)" } ?? "Could not be derived")
-                        .font(.callout.monospaced())
-                        .foregroundStyle(firstAddress == nil ? .warning : .secondaryText)
-                        .textSelection(.enabled)
+                    if let firstAddress {
+                        SelectableAddressText(address: firstAddress, color: UIColor(.secondaryText))
+                    } else {
+                        Text("Could not be derived")
+                            .font(.callout)
+                            .foregroundStyle(.warning)
+                    }
                 }
                 balanceRow
             } footer: {
@@ -261,8 +265,9 @@ struct FoundWalletView: View {
             return
         }
         do throws(AddWalletProblem) {
-            try wallets.add(descriptors, name: name)
+            let entry = try wallets.add(descriptors, name: name)
             onImported()
+            openWallet(entry.id)
         } catch {
             switch error {
             case .alreadyAdded(let other):

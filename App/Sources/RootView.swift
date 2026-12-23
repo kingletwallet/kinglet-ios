@@ -126,9 +126,14 @@ struct RootView: View {
         }
         .environment(shown)
         .environment(\.openRoute) { path.append($0) }
+        .environment(\.openWallet) { path = [.wallet($0)] }
         // Sync on launch, after an import and after the server changes. On the stack, not on
-        // the list: the list's task waits while a wallet is pushed over it.
-        .task(id: SyncKey(wallets: wallets.entries.map(\.id), demo: noWallet.isDemo, server: store.config?.url)) {
+        // the list: the list's task waits while a wallet is pushed over it. A watch-only wallet
+        // imported again with its origin keeps its id but starts from an empty database, so
+        // whether each wallet can send is part of the key too.
+        .task(id: SyncKey(wallets: wallets.entries.map(\.id),
+                          canSend: wallets.entries.map { wallets.store($0.id)?.descriptors?.canSend == true },
+                          demo: noWallet.isDemo, server: store.config?.url)) {
             await sync()
         }
         // Back from the background, not on launch (the task above covers that) and not when
@@ -466,6 +471,7 @@ private struct WalletInfoLink: View {
 
 private struct SyncKey: Equatable {
     let wallets: [String]
+    let canSend: [Bool]
     let demo: Bool
     let server: String?
 }
