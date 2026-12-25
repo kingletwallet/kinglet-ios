@@ -192,10 +192,7 @@ struct SentView: View {
             Text(replacing == nil || replacing?.cancels == true ? "Sent" : "Sped up").font(.title2.bold())
             VStack(alignment: .leading, spacing: 4) {
                 Text("Transaction ID")
-                Text(txid)
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondaryText)
-                    .textSelection(.enabled)
+                SelectableAddressText(address: txid, style: .caption1, color: UIColor(.secondaryText))
             }
             .padding()
             .background(.fill.tertiary, in: .rect(cornerRadius: 12))

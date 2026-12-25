@@ -586,10 +586,7 @@ private struct BlockDetails: View {
             // Copied with the system's own menu (touch and hold).
             VStack(alignment: .leading, spacing: 4) {
                 Text("Transaction ID")
-                Text(txid)
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondaryText)
-                    .textSelection(.enabled)
+                SelectableAddressText(address: txid, style: .caption1, color: UIColor(.secondaryText))
             }
             if let height {
                 LabeledContent("Block", value: height.formatted())

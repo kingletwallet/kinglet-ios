@@ -41,10 +41,7 @@ struct SpeedUpView: View {
                 // Copied with the system's own menu (touch and hold), for a block explorer.
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Transaction ID")
-                    Text(send.txid)
-                        .font(.caption.monospaced())
-                        .foregroundStyle(.secondaryText)
-                        .textSelection(.enabled)
+                    SelectableAddressText(address: send.txid, style: .caption1, color: UIColor(.secondaryText))
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
