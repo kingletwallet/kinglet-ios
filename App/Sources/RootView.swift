@@ -370,10 +370,17 @@ private struct WalletRow: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
-                if let snapshot = store.snapshot, snapshot.syncedHeight != nil, snapshot.balance.unconfirmed > 0 {
-                    Text("Unconfirmed")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondaryText)
+                if let snapshot = store.snapshot, snapshot.syncedHeight != nil {
+                    if snapshot.balance.unconfirmed > 0 {
+                        Text("Unconfirmed")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondaryText)
+                    }
+                    if snapshot.balance.lockedCoinbase > 0 {
+                        Text("Locked mining rewards")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondaryText)
+                    }
                 }
                 if !store.pendingSends.isEmpty {
                     Text("A payment may have been sent")
@@ -382,10 +389,10 @@ private struct WalletRow: View {
                 }
             }
             Spacer()
-            // The number on the wallet's own page: unconfirmed included and marked, locked
-            // rewards left out (db-d47).
+            // The number on the wallet's own page: everything, what cannot be spent yet marked
+            // under the name (db-d47).
             if let snapshot = store.snapshot, snapshot.syncedHeight != nil {
-                AmountText(sats: snapshot.balance.spendable + snapshot.balance.unconfirmed, showsUnit: false)
+                AmountText(sats: snapshot.balance.total, showsUnit: false)
                     .rowAmount()
             } else if store.syncing {
                 ProgressView()
@@ -409,6 +416,11 @@ private struct TotalBar: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondaryText)
                 }
+                if total.balance.lockedCoinbase > 0 {
+                    Text("\(XBT.format(total.balance.lockedCoinbase)) locked mining rewards")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondaryText)
+                }
                 if total.unknown > 0 {
                     Text("\(total.unknown) wallets not synced")
                         .font(.subheadline)
@@ -416,7 +428,7 @@ private struct TotalBar: View {
                 }
             }
             Spacer()
-            AmountText(sats: total.balance.spendable + total.balance.unconfirmed)
+            AmountText(sats: total.balance.total)
                 .rowAmount()
         }
         .font(.headline)

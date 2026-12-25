@@ -110,7 +110,7 @@ struct AnimatedQRView: View {
             // What the signer asks you to verify, kept in sight while it does.
             VStack(spacing: 6) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(draft.recipientIsOwn ? "To your own wallet" : "To")
+                    RecipientHeading(draft: draft)
                     AddressText(address: draft.recipient, style: .subheadline, color: UIColor(.secondaryText))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

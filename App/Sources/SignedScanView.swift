@@ -134,7 +134,7 @@ struct SignedScanView: View {
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(draft.recipientIsOwn ? "To your own wallet" : "To")
+                        RecipientHeading(draft: draft)
                         AddressText(address: draft.recipient, color: UIColor(.secondaryText))
                     }
                     PaymentRows(draft: draft)

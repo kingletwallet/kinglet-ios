@@ -110,6 +110,8 @@ public protocol WalletSource: AnyObject, Sendable {
     func draftSpeedUp(_ txid: String, feeRate: SatPerVB, minimumFeeRate: SatPerVB, adding: String?) throws(SendProblem) -> PSBTDraft
     /// The coins a speed up at `feeRate` could add, and which of them are enough.
     func speedUpCoins(_ txid: String, feeRate: SatPerVB, minimumFeeRate: SatPerVB) throws(SendProblem) -> [SpeedUpCoin]
+    /// Whether `address` is one of the wallet's own, receive or change.
+    func owns(address: String) -> Bool
     /// Sends a verified, replay protected transaction to the server; returns its txid.
     func broadcast(_ ready: SignedPSBT.Ready, server: ServerConfig) async throws(BroadcastProblem) -> String
     /// The sends of everything among the wallet's transactions, kept by the store.
@@ -119,6 +121,9 @@ public protocol WalletSource: AnyObject, Sendable {
 public extension WalletSource {
     /// Sources that never send (the demo) need not know.
     func knowSendsAll(_ txids: Set<String>) {}
+
+    /// The demo and previews own no real address.
+    func owns(address: String) -> Bool { false }
 }
 
 public enum BroadcastProblem: Error, Equatable, Sendable {
@@ -488,6 +493,12 @@ public final class WalletEngine: WalletSource, @unchecked Sendable {
         for index in 0...last {
             _ = wallet.unmarkUsed(keychain: .internal, index: index)
         }
+    }
+
+    public func owns(address: String) -> Bool {
+        guard let script = try? Address(address: address.trimmingCharacters(in: .whitespacesAndNewlines),
+                                        network: .bitcoin).scriptPubkey() else { return false }
+        return wallet.isMine(script: script)
     }
 
     public func consolidationAddress() -> String {

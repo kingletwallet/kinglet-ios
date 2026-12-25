@@ -360,6 +360,10 @@ public final class WalletStore {
         source?.nextReceiveAddress()
     }
 
+    public func owns(address: String) -> Bool {
+        source?.owns(address: address) ?? false
+    }
+
     public func consolidationAddress() -> String? {
         source?.consolidationAddress()
     }

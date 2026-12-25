@@ -443,6 +443,8 @@ final class FakeSource: WalletSource, @unchecked Sendable {
 
     init(_ engine: WalletEngine) { self.engine = engine }
 
+    func owns(address: String) -> Bool { engine.owns(address: address) }
+
     func knowSendsAll(_ txids: Set<String>) { knownSendsAll = txids }
 
     func snapshot() -> WalletSnapshot { engine.snapshot() }

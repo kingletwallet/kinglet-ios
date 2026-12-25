@@ -205,6 +205,12 @@ public final class WalletList {
         entries.count == 1 ? entries.first : nil
     }
 
+    /// Another wallet in the list that `address` belongs to, for Review to name it. Never the
+    /// sending wallet itself, and never a hidden one (db-d47).
+    public func wallet(receiving address: String, from senderID: String?) -> WalletEntry? {
+        entries.first { $0.id != senderID && !$0.hidden && stores[$0.id]?.owns(address: address) == true }
+    }
+
     /// The entry of a store in the list, for the screens that only know their store.
     public func entry(of store: WalletStore) -> WalletEntry? {
         entries.first { stores[$0.id] === store }

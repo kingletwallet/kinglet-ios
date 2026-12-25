@@ -272,7 +272,7 @@ struct ReviewView: View {
             // The address under its label, left aligned like everywhere else: it is read and
             // compared from the left.
             VStack(alignment: .leading, spacing: 4) {
-                Text(draft.recipientIsOwn ? "To your own wallet" : "To")
+                RecipientHeading(draft: draft)
                 AddressText(address: draft.recipient, style: .subheadline, color: UIColor(.secondaryText))
             }
             PaymentRows(draft: draft, showsFeeRate: true)

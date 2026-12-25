@@ -39,6 +39,8 @@ final class FaultyBroadcast: WalletSource, @unchecked Sendable {
 
     func consolidationAddress() -> String { wallet.consolidationAddress() }
 
+    func owns(address: String) -> Bool { wallet.owns(address: address) }
+
     func feeInfo(_ server: ServerConfig) async throws(ConnectionProblem) -> FeeInfo {
         try await wallet.feeInfo(server)
     }

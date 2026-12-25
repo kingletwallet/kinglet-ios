@@ -499,6 +499,27 @@ struct FolderWalletListStorageTests {
         #expect(restarted.store(entry.id)?.openProblem == nil)
     }
 
+    /// Review names the wallet a send goes to when it is another wallet the list shows (db-d47).
+    @Test func theWalletReceivingAnAddressIsFoundByItsAddresses() throws {
+        let real = FolderWalletListStorage(root: root, secrets: secrets) { descriptors, url in
+            try WalletEngine.open(descriptors, at: url)
+        }
+        var n = 0
+        let list = WalletList(storage: real, newID: { n += 1; return "id\(n)" })
+        let savings = try list.add(WalletListTests.parsed(WalletListTests.walletA), name: "Savings")
+        let daily = try list.add(WalletListTests.parsed(WalletListTests.walletC), name: "Daily")
+        let toDaily = try #require(list.store(daily.id)?.nextReceiveAddress())
+        let toSavings = try #require(list.store(savings.id)?.nextReceiveAddress())
+        #expect(list.wallet(receiving: toDaily, from: savings.id)?.name == "Daily")
+        // To the sending wallet itself Review says To yourself, not its name.
+        #expect(list.wallet(receiving: toSavings, from: savings.id) == nil)
+        #expect(list.wallet(receiving: "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4", from: savings.id) == nil)
+        #expect(list.wallet(receiving: "not an address", from: savings.id) == nil)
+        // A hidden wallet is never named.
+        list.setHidden(daily.id, true)
+        #expect(list.wallet(receiving: toDaily, from: savings.id) == nil)
+    }
+
     @Test func nothingStored() {
         #expect(storage.loadState() == WalletListState())
         #expect(!exists("wallets.json"))

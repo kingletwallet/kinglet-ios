@@ -728,6 +728,9 @@
     "Locked" : {
 
     },
+    "Locked mining rewards" : {
+
+    },
     "Locked to" : {
 
     },
@@ -1457,7 +1460,7 @@
     "To" : {
 
     },
-    "To your own wallet" : {
+    "To %@" : {
 
     },
     "To yourself" : {
@@ -1570,6 +1573,9 @@
 
     },
     "You can also wait. If it is not confirmed in a block after about two weeks, nodes usually drop it. It is not cancelled and can still confirm later." : {
+
+    },
+    "You can send mining rewards once they are unlocked." : {
 
     },
     "You can send once your XBT is confirmed in a block." : {
