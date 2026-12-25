@@ -54,6 +54,14 @@ public struct WalletSnapshot: Equatable, Sendable {
         history.filter { $0.confirmationHeight == nil && $0.sent == 0 && $0.received > 0 }
     }
 
+    /// The unconfirmed coins of `incoming` payments, which their sender can still replace.
+    /// The rest of `balance.unconfirmed` is the wallet's own: change, or a send to itself,
+    /// which comes back as the coins it spent if it never confirms (db-d47).
+    public var incomingUnconfirmed: UInt64 {
+        let payments = Set(incoming.map(\.txid))
+        return coins.filter { $0.confirmationHeight == nil && payments.contains($0.txid) }.reduce(0) { $0 + $1.value }
+    }
+
     /// Transactions in the mempool that spend the wallet's coins but are not in `waiting`,
     /// such as a channel opened by a Lightning node with the same keys. Kinglet cannot speed
     /// them up, but the balance has already dropped, so the wallet must say why.

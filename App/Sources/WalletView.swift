@@ -16,6 +16,7 @@ struct WalletHomeView: View {
     @State private var retrying = false
     @State private var retryProblem: BroadcastProblem?
     @State private var speedingUp: WaitingSend?
+    @State private var unconfirmedRefused = false
     @AppStorage("showDetails") private var showDetails = false
 
     /// Cards for what waits for a block, between the balance and the buttons.
@@ -26,6 +27,11 @@ struct WalletHomeView: View {
 
     private var nothingToSpend: Bool {
         wallet.snapshot.map { $0.balance.spendable == 0 } ?? true
+    }
+
+    /// Nothing at all, not even unconfirmed: Send has no reason to answer a tap.
+    private var nothingAtAll: Bool {
+        wallet.snapshot.map { $0.balance.spendable + $0.balance.unconfirmed == 0 } ?? true
     }
 
     var body: some View {
@@ -72,6 +78,9 @@ struct WalletHomeView: View {
                             watchOnlyRefused = true
                         } else if wallet.server(server) == nil {
                             sendRefused = true
+                        } else if nothingToSpend {
+                            // The balance shows unconfirmed XBT, which Kinglet does not spend.
+                            unconfirmedRefused = true
                         } else {
                             sending = true
                         }
@@ -79,10 +88,15 @@ struct WalletHomeView: View {
                         Label("Send", systemImage: "arrow.up")
                             .frame(minWidth: 112)
                     }
-                    .disabled(nothingToSpend)
+                    .disabled(nothingAtAll)
                     .foregroundStyle(nothingToSpend ? Color.secondaryText : Color.black)
                     .alert("Add a server to send", isPresented: $sendRefused) {
                         Button("OK", role: .cancel) {}
+                    }
+                    .alert("Not confirmed yet", isPresented: $unconfirmedRefused) {
+                        Button("OK", role: .cancel) {}
+                    } message: {
+                        Text("You can send once your XBT is confirmed in a block.")
                     }
                     #if DEBUG
                     .onAppear { if DebugScreen.current == .watchOnlySend { watchOnlyRefused = true } }
@@ -259,13 +273,20 @@ private struct BalanceHeader: View {
     var body: some View {
         VStack(spacing: 6) {
             if let snapshot = wallet.snapshot, snapshot.syncedHeight != nil {
+                // Everything but locked rewards, with what is not yet confirmed named under it:
+                // the wallet's own coins, and payments from others that can still vanish (db-d47).
                 let balance = snapshot.balance
-                AmountText(sats: balance.spendable)
+                let incoming = snapshot.incomingUnconfirmed
+                AmountText(sats: balance.spendable + balance.unconfirmed)
                     .font(.largeTitle.weight(.semibold))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                if balance.unconfirmed > 0 {
-                    Text("\(XBT.format(balance.unconfirmed)) unconfirmed")
+                if balance.unconfirmed > incoming {
+                    Text("\(XBT.format(balance.unconfirmed - incoming)) waiting to confirm")
+                        .foregroundStyle(.secondaryText)
+                }
+                if incoming > 0 {
+                    Text("\(XBT.format(incoming)) incoming, not confirmed")
                         .foregroundStyle(.secondaryText)
                 }
 

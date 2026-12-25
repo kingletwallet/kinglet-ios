@@ -5,9 +5,11 @@ public struct OnTheWayItem: Equatable, Identifiable, Sendable {
     public enum Kind: Equatable, Sendable {
         case receiving
         case sending
-        /// Within one wallet, or between two of the wallets in Kinglet. `to` is the receiving
-        /// wallet's name when that is another wallet the list shows.
+        /// Between two of the wallets in Kinglet. `to` is the receiving wallet's name when
+        /// the list shows it, nil when that wallet is hidden.
         case moving(to: String?)
+        /// A send to the sending wallet itself: nothing leaves it but the fee.
+        case toSelf
     }
 
     public let txid: String
@@ -54,7 +56,7 @@ public struct OnTheWayItem: Equatable, Identifiable, Sendable {
                 let kind: Kind
                 var sats = send.amount
                 if send.toSelf {
-                    kind = .moving(to: nil)
+                    kind = .toSelf
                 } else if let receiver = receivers[send.txid], receiver.entry.id != entry.id {
                     kind = .moving(to: receiver.entry.hidden ? nil : receiver.entry.name)
                     sats = receiver.received

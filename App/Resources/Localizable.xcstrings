@@ -30,6 +30,9 @@
     "%@ addresses checked" : {
 
     },
+    "%@ incoming, not confirmed" : {
+
+    },
     "%@ locked mining rewards" : {
 
     },
@@ -37,6 +40,9 @@
 
     },
     "%@ unconfirmed" : {
+
+    },
+    "%@ waiting to confirm" : {
 
     },
     "%@%@" : {
@@ -846,6 +852,9 @@
     "Not confirmed" : {
 
     },
+    "Not confirmed yet" : {
+
+    },
     "Not enough funds for this amount and fee." : {
 
     },
@@ -1085,6 +1094,9 @@
 
     },
     "Sending again cannot pay twice." : {
+
+    },
+    "Sending to yourself" : {
 
     },
     "Sending…" : {
@@ -1558,6 +1570,9 @@
 
     },
     "You can also wait. If it is not confirmed in a block after about two weeks, nodes usually drop it. It is not cancelled and can still confirm later." : {
+
+    },
+    "You can send once your XBT is confirmed in a block." : {
 
     },
     "You can send up to %@." : {

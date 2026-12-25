@@ -286,7 +286,7 @@ private struct OnTheWayRow: View {
                 AmountText(sats: item.sats, sign: "+", color: .positive, showsUnit: false).rowAmount()
             case .sending:
                 AmountText(sats: item.sats, sign: "−", showsUnit: false).rowAmount()
-            case .moving:
+            case .moving, .toSelf:
                 // Nothing comes in or goes out of Kinglet, so no sign.
                 AmountText(sats: item.sats, showsUnit: false).rowAmount()
             }
@@ -298,6 +298,7 @@ private struct OnTheWayRow: View {
         case .receiving: "Receiving"
         case .sending: "Sending"
         case .moving: "Moving"
+        case .toSelf: "Sending to yourself"
         }
     }
 }
@@ -369,6 +370,11 @@ private struct WalletRow: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
+                if let snapshot = store.snapshot, snapshot.syncedHeight != nil, snapshot.balance.unconfirmed > 0 {
+                    Text("Unconfirmed")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondaryText)
+                }
                 if !store.pendingSends.isEmpty {
                     Text("A payment may have been sent")
                         .font(.subheadline)
@@ -376,10 +382,10 @@ private struct WalletRow: View {
                 }
             }
             Spacer()
-            // What can be spent, as the number on the wallet's own page. Unconfirmed and
-            // locked coins show only there (db-d32).
+            // The number on the wallet's own page: unconfirmed included and marked, locked
+            // rewards left out (db-d47).
             if let snapshot = store.snapshot, snapshot.syncedHeight != nil {
-                AmountText(sats: snapshot.balance.spendable, showsUnit: false)
+                AmountText(sats: snapshot.balance.spendable + snapshot.balance.unconfirmed, showsUnit: false)
                     .rowAmount()
             } else if store.syncing {
                 ProgressView()
@@ -398,6 +404,11 @@ private struct TotalBar: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Total balance")
+                if total.balance.unconfirmed > 0 {
+                    Text("\(XBT.format(total.balance.unconfirmed)) unconfirmed")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondaryText)
+                }
                 if total.unknown > 0 {
                     Text("\(total.unknown) wallets not synced")
                         .font(.subheadline)
@@ -405,7 +416,7 @@ private struct TotalBar: View {
                 }
             }
             Spacer()
-            AmountText(sats: total.balance.spendable)
+            AmountText(sats: total.balance.spendable + total.balance.unconfirmed)
                 .rowAmount()
         }
         .font(.headline)

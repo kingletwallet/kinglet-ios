@@ -43,9 +43,10 @@ struct OnTheWayTests {
         #expect(items.map(\.walletID) == [Self.savings.id, Self.daily.id])
     }
 
-    @Test func aSendToTheWalletItselfIsMoving() {
+    /// Not Moving: nothing leaves the wallet, and a move to a hidden wallet is Moving too.
+    @Test func aSendToTheWalletItselfIsToSelf() {
         let items = OnTheWayItem.list([(Self.savings, Self.snapshot(out: [Self.waiting("self", 7_000, toSelf: true)]))])
-        #expect(items.map(\.kind) == [.moving(to: nil)])
+        #expect(items.map(\.kind) == [.toSelf])
     }
 
     @Test func aPaymentBetweenTwoWalletsIsOneMovingRowAtTheSender() {
