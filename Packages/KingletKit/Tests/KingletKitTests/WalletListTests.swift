@@ -482,6 +482,71 @@ struct FolderWalletListStorageTests {
         FileManager.default.fileExists(atPath: root.appending(path: path).path(percentEncoded: false))
     }
 
+    /// Three wallets on fake sources over real engines, so `owns` knows their addresses:
+    /// Savings sends, Daily may receive, Other is the third.
+    func threeForASend() throws -> (list: WalletList, log: SyncLog, savings: WalletEntry, daily: WalletEntry,
+                                    other: WalletEntry, toDaily: String, dailySource: FakeSource) {
+        let log = SyncLog()
+        var made: [String: FakeSource] = [:]
+        let names = [try WalletListTests.parsed(WalletListTests.walletA).external: "Savings",
+                     try WalletListTests.parsed(WalletListTests.walletC).external: "Daily",
+                     try WalletListTests.parsed(WalletListTests.walletD).external: "Other"]
+        let real = FolderWalletListStorage(root: root, secrets: secrets) { descriptors, url in
+            let source = FakeSource(try WalletEngine.open(descriptors, at: url))
+            source.name = names[descriptors.external] ?? "?"
+            source.syncLog = log
+            made[descriptors.external] = source
+            return source
+        }
+        var n = 0
+        let list = WalletList(storage: real, newID: { n += 1; return "id\(n)" })
+        let savings = try list.add(WalletListTests.parsed(WalletListTests.walletA), name: "Savings")
+        let daily = try list.add(WalletListTests.parsed(WalletListTests.walletC), name: "Daily")
+        let other = try list.add(WalletListTests.parsed(WalletListTests.walletD), name: "Other")
+        let toDaily = try #require(list.store(daily.id)?.nextReceiveAddress())
+        let dailySource = try #require(made[try WalletListTests.parsed(WalletListTests.walletC).external])
+        return (list, log, savings, daily, other, toDaily, dailySource)
+    }
+
+    static func seen(_ txid: String?) -> WalletSnapshot {
+        let history = txid.map { [HistoryEntry(txid: $0, received: 1_000, sent: 0, confirmationHeight: nil, time: nil)] } ?? []
+        return WalletSnapshot(coins: [], history: history, syncedHeight: 100)
+    }
+
+    /// The server has not indexed a new send at once (seen on the phone 26 Dec): the receiving
+    /// wallet syncs again until it has the payment, then the others sync once.
+    @Test func theReceivingWalletSyncsUntilItHasThePayment() async throws {
+        let f = try threeForASend()
+        f.dailySource.syncQueue = [Self.seen(nil), Self.seen(nil), Self.seen("move")]
+        var waits: [Duration] = []
+        await f.list.syncAfterSend("move", from: f.savings.id, to: f.toDaily, WalletStoreTests.server) { waits.append($0) }
+        #expect(waits == [.seconds(1), .seconds(2), .seconds(4)])
+        #expect(f.log.names == ["Daily", "Daily", "Daily", "Other"])
+        #expect(f.list.store(f.daily.id)?.snapshot?.history.map(\.txid) == ["move"])
+    }
+
+    /// A payment that never shows: the waits run out, about half a minute, and the others
+    /// still sync.
+    @Test func theRetriesEnd() async throws {
+        let f = try threeForASend()
+        f.dailySource.syncAnswer = .success(Self.seen(nil))
+        var waits: [Duration] = []
+        await f.list.syncAfterSend("move", from: f.savings.id, to: f.toDaily, WalletStoreTests.server) { waits.append($0) }
+        #expect(waits == WalletList.afterSendWaits)
+        #expect(f.log.names == Array(repeating: "Daily", count: WalletList.afterSendWaits.count) + ["Other"])
+    }
+
+    /// Paid outside Kinglet, or to an address past the lookahead: one wait, then every other
+    /// wallet syncs once. The sender never does, its send already updated it.
+    @Test func aPaymentToNoKnownWalletSyncsTheOthersOnce() async throws {
+        let f = try threeForASend()
+        var waits: [Duration] = []
+        await f.list.syncAfterSend("out", from: f.savings.id, to: "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
+                                   WalletStoreTests.server) { waits.append($0) }
+        #expect(waits == [.seconds(4)])
+        #expect(f.log.names == ["Daily", "Other"])
+    }
+
     /// With real databases: the watch-only wallet's database is made again for the
     /// descriptors with origin, and the upgrade outlives a restart.
     @Test func aWatchOnlyUpgradeOpensANewDatabase() throws {

@@ -455,10 +455,17 @@ final class FakeSource: WalletSource, @unchecked Sendable {
     /// The last sync's progress, to report late.
     var lastProgress: SyncProgress?
 
+    /// Answers for the next syncs, in order, before `syncAnswer`; and every sync, by `name`.
+    var syncQueue: [WalletSnapshot] = []
+    var name = ""
+    var syncLog: SyncLog?
+
     func sync(_ server: ServerConfig, progress: @escaping SyncProgress) async throws(ConnectionProblem) -> WalletSnapshot {
         lastProgress = progress
+        syncLog?.names.append(name)
         for step in progressSteps { progress(step) }
         await syncHold?.pass()
+        if !syncQueue.isEmpty { return syncQueue.removeFirst() }
         return try (syncAnswer ?? .success(engine.snapshot())).get()
     }
 
@@ -497,6 +504,11 @@ final class FakeSource: WalletSource, @unchecked Sendable {
         await broadcastHold?.pass()
         return try broadcastAnswer.get()
     }
+}
+
+/// The order in which fake sources were synced, across wallets.
+final class SyncLog: @unchecked Sendable {
+    var names: [String] = []
 }
 
 /// Keeps a call waiting: the call says when it got there, and goes on when the test releases it.

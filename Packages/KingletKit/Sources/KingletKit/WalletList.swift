@@ -366,9 +366,11 @@ public final class WalletList {
 
     /// The wallets to sync after a send from `senderID` to `address`: every other wallet,
     /// the receiving one first, so a payment between two wallets shows as Moving on the list
-    /// without a pull. Hidden wallets too, since Moving needs them, and all of them rather
-    /// than only the one found by address: `owns` knows addresses only up to the lookahead.
-    /// The sender is left out, since its own send already updated it.
+    /// without a pull. Hidden wallets too, since Moving needs them. `owns` knows BDK's
+    /// lookahead, 25 addresses past the last one revealed, and a sync looks no further than
+    /// 20 past the last one used, so a payment a sync can find is found by address too. The
+    /// rest sync as well, for anything else the send changed. The sender is left out, since
+    /// its own send already updated it.
     public func syncOrder(afterSendFrom senderID: String?, to address: String) -> [String] {
         let receiving = receivingWallets(of: address, from: senderID)
         return receiving + entries.map(\.id).filter { $0 != senderID && !receiving.contains($0) }
