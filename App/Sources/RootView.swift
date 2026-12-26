@@ -376,11 +376,6 @@ private struct WalletRow: View {
                             .font(.subheadline)
                             .foregroundStyle(.secondaryText)
                     }
-                    if snapshot.balance.lockedCoinbase > 0 {
-                        Text("Locked mining rewards")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondaryText)
-                    }
                 }
                 if !store.pendingSends.isEmpty {
                     Text("A payment may have been sent")
@@ -389,8 +384,9 @@ private struct WalletRow: View {
                 }
             }
             Spacer()
-            // The number on the wallet's own page: everything, what cannot be spent yet marked
-            // under the name (db-d47).
+            // The number on the wallet's own page: everything, unconfirmed marked under the
+            // name (db-d47). Locked mining rewards are not named in the list (decision 26 Dec):
+            // few wallets have them, and Send says why they cannot be sent yet.
             if let snapshot = store.snapshot, snapshot.syncedHeight != nil {
                 AmountText(sats: snapshot.balance.total, showsUnit: false)
                     .rowAmount()
@@ -416,11 +412,6 @@ private struct TotalBar: View {
                 Text("Total balance")
                 if incoming > 0 {
                     Text("\(XBT.format(incoming)) incoming, not confirmed")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondaryText)
-                }
-                if total.balance.lockedCoinbase > 0 {
-                    Text("\(XBT.format(total.balance.lockedCoinbase)) locked mining rewards")
                         .font(.subheadline)
                         .foregroundStyle(.secondaryText)
                 }

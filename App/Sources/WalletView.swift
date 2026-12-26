@@ -283,12 +283,13 @@ func updatedTime(_ date: Date) -> String {
 private struct BalanceHeader: View {
     @Environment(WalletStore.self) private var wallet
     @Environment(ServerStore.self) private var server
+    @AppStorage("showDetails") private var showDetails = false
 
     var body: some View {
         VStack(spacing: 6) {
             if let snapshot = wallet.snapshot, snapshot.syncedHeight != nil {
-                // Everything, with payments from others that can still vanish and locked
-                // mining rewards named under it (db-d47). The wallet's own unconfirmed coins,
+                // Everything, with payments from others that can still vanish named under it,
+                // and locked mining rewards in Advanced (db-d47, 26 Dec). The wallet's own unconfirmed coins,
                 // change from a send, get no line: the waiting send's card below says what
                 // happened, and Send says why it waits (decision 26 Dec).
                 let balance = snapshot.balance
@@ -302,7 +303,9 @@ private struct BalanceHeader: View {
                         .foregroundStyle(.secondaryText)
                 }
 
-                if balance.lockedCoinbase > 0 {
+                // Only in Advanced (decision 26 Dec): few wallets have them, and Send says why
+                // they cannot be sent yet.
+                if showDetails, balance.lockedCoinbase > 0 {
                     Text("\(XBT.format(balance.lockedCoinbase)) locked mining rewards")
                         .foregroundStyle(.secondaryText)
                 }
