@@ -970,6 +970,9 @@
     "Over Tor this can take a minute." : {
 
     },
+    "Part of the rest is locked mining rewards." : {
+
+    },
     "Paste" : {
 
     },
@@ -1329,6 +1332,9 @@
 
     },
     "The least your server relays. It has no estimate now." : {
+
+    },
+    "The rest is locked mining rewards." : {
 
     },
     "The server no longer shows the certificate you saved. First check that you are on the network you use for it. If you reinstalled, restored or reset your server, trust the new certificate under Settings › Server. If you did none of that, someone may be in between. Do not trust it." : {

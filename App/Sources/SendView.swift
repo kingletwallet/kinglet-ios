@@ -50,6 +50,16 @@ struct SendView: View {
         return spendable
     }
 
+    /// Why less can be sent than the balance shows, said only when the user asks for more
+    /// than that or for all of it, and only for locked mining rewards (decision 26 Dec): the
+    /// list and the wallet do not name them outside Advanced.
+    private var lockedReason: LocalizedStringResource? {
+        guard coins == nil, overSpendable != nil || sendAll,
+              let balance = wallet.snapshot?.balance, balance.lockedCoinbase > 0 else { return nil }
+        return balance.unconfirmed == 0 ? "The rest is locked mining rewards."
+            : "Part of the rest is locked mining rewards."
+    }
+
     var body: some View {
         Form {
             if !wallet.pendingSends.isEmpty {
@@ -114,6 +124,9 @@ struct SendView: View {
                                 .foregroundStyle(.warning)
                         } else {
                             Text("You can send up to \(XBT.format(spendable)).")
+                        }
+                        if let lockedReason {
+                            Text(lockedReason)
                         }
                     }
                 }
