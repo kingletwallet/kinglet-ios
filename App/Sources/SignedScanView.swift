@@ -61,7 +61,7 @@ struct SignedScanView: View {
             // A refusal comes back the same however often it is sent, so only Close.
             case .failed(let problem, _) where problem.refusal == nil:
                 FlowButtonBar(title: "Send again", systemImage: "arrow.clockwise",
-                              hint: problem.mayHaveBeenSent ? "Sending again cannot pay twice." : nil) {
+                              hint: problem.mayHaveGoneOut ? "Sending again cannot pay twice." : nil) {
                     Task { await broadcast() }
                 }
             case .scanning, .broadcasting, .failed:
@@ -252,13 +252,9 @@ extension SignedPSBT.Problem {
 }
 
 extension BroadcastProblem {
-    var mayHaveBeenSent: Bool {
-        if case .outcomeUnknown = self { true } else { false }
-    }
-
+    /// The same rule as the store's, which keeps these sends as pending: a txid mismatch too.
     var title: LocalizedStringResource {
-        if case .outcomeUnknown = self { return "It may have been sent" }
-        return "Not sent"
+        mayHaveGoneOut ? "It may have been sent" : "Not sent"
     }
 
     var message: LocalizedStringResource {
