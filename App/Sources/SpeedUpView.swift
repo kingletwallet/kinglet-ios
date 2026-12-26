@@ -38,11 +38,8 @@ struct SpeedUpView: View {
                 if let seen = send.seen {
                     LabeledContent("Sent") { Text(seen, format: .dateTime.day().month().hour().minute()) }
                 }
-                // Copied with the system's own menu (touch and hold), for a block explorer.
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Transaction ID")
-                    SelectableAddressText(address: send.txid, style: .caption1, color: UIColor(.secondaryText))
-                }
+                // For a block explorer.
+                TransactionIDCopy(txid: send.txid)
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     if let suggested = fees?.suggested {

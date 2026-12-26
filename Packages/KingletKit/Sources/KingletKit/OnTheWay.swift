@@ -71,6 +71,14 @@ public struct OnTheWayItem: Equatable, Identifiable, Sendable {
     }
 }
 
+extension [OnTheWayItem] {
+    /// What comes in from outside Kinglet, the only part of the total that can still vanish:
+    /// change and moves between the wallets stay the user's whether they confirm or not.
+    public var incomingFromOthers: UInt64 {
+        filter { $0.kind == .receiving }.reduce(0) { $0 + $1.sats }
+    }
+}
+
 extension WalletList {
     /// What waits for a block in the wallets the list shows (db-d40).
     public var onTheWay: [OnTheWayItem] {

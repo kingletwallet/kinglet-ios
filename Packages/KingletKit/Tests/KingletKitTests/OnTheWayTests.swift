@@ -44,6 +44,16 @@ struct OnTheWayTests {
     }
 
     /// Not Moving: nothing leaves the wallet, and a move to a hidden wallet is Moving too.
+    /// The total names only payments from outside Kinglet, not a move or change.
+    @Test func onlyPaymentsFromOutsideAreIncoming() {
+        let items = OnTheWayItem.list([
+            (Self.savings, Self.snapshot(in: [Self.incoming("in", 10_000)], out: [Self.waiting("move", 5_000)])),
+            (Self.daily, Self.snapshot(in: [Self.incoming("move", 5_000)], out: [Self.waiting("self", 7_000, toSelf: true)])),
+        ])
+        #expect(items.incomingFromOthers == 10_000)
+        #expect([OnTheWayItem]().incomingFromOthers == 0)
+    }
+
     @Test func aSendToTheWalletItselfIsToSelf() {
         let items = OnTheWayItem.list([(Self.savings, Self.snapshot(out: [Self.waiting("self", 7_000, toSelf: true)]))])
         #expect(items.map(\.kind) == [.toSelf])

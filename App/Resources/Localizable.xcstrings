@@ -39,12 +39,6 @@
     "%@ sat/vB" : {
 
     },
-    "%@ unconfirmed" : {
-
-    },
-    "%@ waiting to confirm" : {
-
-    },
     "%@%@" : {
       "comment" : "An amount: the number with a space, then its unit (XBT or sats)",
       "localizations" : {
@@ -483,6 +477,9 @@
 
     },
     "Copy is off in the demo" : {
+
+    },
+    "Copy transaction ID" : {
 
     },
     "Could not be derived" : {
@@ -1479,6 +1476,9 @@
 
     },
     "Transaction ID" : {
+
+    },
+    "Transaction ID, copied" : {
 
     },
     "Transaction IDs and block heights" : {

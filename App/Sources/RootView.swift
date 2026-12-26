@@ -241,7 +241,7 @@ private struct WalletsView: View {
             if let config = server.config { await wallets.refreshAll(config) }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if wallets.sections.map(\.entries.count).reduce(0, +) >= 2 { TotalBar(total: wallets.total) }
+            if wallets.sections.map(\.entries.count).reduce(0, +) >= 2 { TotalBar(total: wallets.total, incoming: wallets.onTheWay.incomingFromOthers) }
         }
     }
 }
@@ -406,13 +406,16 @@ private struct WalletRow: View {
 
 private struct TotalBar: View {
     let total: WalletList.Total
+    /// Payments from outside Kinglet still waiting, the part of the total that can vanish.
+    /// Change and moves between the wallets are left out (decision 26 Dec).
+    let incoming: UInt64
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Total balance")
-                if total.balance.unconfirmed > 0 {
-                    Text("\(XBT.format(total.balance.unconfirmed)) unconfirmed")
+                if incoming > 0 {
+                    Text("\(XBT.format(incoming)) incoming, not confirmed")
                         .font(.subheadline)
                         .foregroundStyle(.secondaryText)
                 }

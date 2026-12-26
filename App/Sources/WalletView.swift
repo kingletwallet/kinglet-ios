@@ -279,19 +279,16 @@ private struct BalanceHeader: View {
     var body: some View {
         VStack(spacing: 6) {
             if let snapshot = wallet.snapshot, snapshot.syncedHeight != nil {
-                // Everything, with what cannot be spent yet named under it: the wallet's own
-                // unconfirmed coins, payments from others that can still vanish, and locked
-                // mining rewards (db-d47).
+                // Everything, with payments from others that can still vanish and locked
+                // mining rewards named under it (db-d47). The wallet's own unconfirmed coins,
+                // change from a send, get no line: the waiting send's card below says what
+                // happened, and Send says why it waits (decision 26 Dec).
                 let balance = snapshot.balance
                 let incoming = snapshot.incomingUnconfirmed
                 AmountText(sats: balance.total)
                     .font(.largeTitle.weight(.semibold))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                if balance.unconfirmed > incoming {
-                    Text("\(XBT.format(balance.unconfirmed - incoming)) waiting to confirm")
-                        .foregroundStyle(.secondaryText)
-                }
                 if incoming > 0 {
                     Text("\(XBT.format(incoming)) incoming, not confirmed")
                         .foregroundStyle(.secondaryText)
@@ -611,11 +608,7 @@ private struct BlockDetails: View {
 
     var body: some View {
         Section {
-            // Copied with the system's own menu (touch and hold).
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Transaction ID")
-                SelectableAddressText(address: txid, style: .caption1, color: UIColor(.secondaryText))
-            }
+            TransactionIDCopy(txid: txid)
             if let height {
                 LabeledContent("Block", value: height.formatted())
                 if let tip, tip >= height {

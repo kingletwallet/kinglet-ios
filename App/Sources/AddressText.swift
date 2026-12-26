@@ -148,3 +148,44 @@ struct WrappingTextField: UIViewRepresentable {
         }
     }
 }
+
+/// A transaction ID with a copy icon. A tap anywhere on it copies, as Copy on Receive does;
+/// touch and hold shows the system's Copy menu.
+struct TransactionIDCopy: View {
+    let txid: String
+    /// In a box of its own, as on Sent, rather than a list row: the whole box copies.
+    var boxed = false
+    @State private var copied = false
+
+    var body: some View {
+        Button(action: copy) {
+            HStack(spacing: 20) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Transaction ID")
+                    AddressText(address: txid, style: .caption1, color: UIColor(.secondaryText))
+                }
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    .font(.title3)
+                    .foregroundStyle(.tint)
+                    .frame(width: 28)
+            }
+            .padding(boxed ? 16 : 0)
+            .background(boxed ? AnyShapeStyle(.fill.tertiary) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 12))
+            .contentShape(.rect(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button("Copy", systemImage: "doc.on.doc", action: copy)
+        }
+        .sensoryFeedback(.success, trigger: copied) { _, new in new }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(copied ? "Transaction ID, copied" : "Copy transaction ID")
+        .accessibilityValue(txid)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private func copy() {
+        UIPasteboard.general.string = txid
+        copied = true
+    }
+}

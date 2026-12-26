@@ -195,12 +195,7 @@ struct SentView: View {
                 .opacity(shown ? 1 : 0)
                 .accessibilityHidden(true)
             Text(replacing == nil || replacing?.cancels == true ? "Sent" : "Sped up").font(.title2.bold())
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Transaction ID")
-                SelectableAddressText(address: txid, style: .caption1, color: UIColor(.secondaryText))
-            }
-            .padding()
-            .background(.fill.tertiary, in: .rect(cornerRadius: 12))
+            TransactionIDCopy(txid: txid, boxed: true)
             Text(replacing == nil ? "It shows as unconfirmed until it is confirmed in a block."
                  : replacing?.cancels == true ? "It cancels your payment. When it is confirmed in a block, the old transaction can never confirm."
                  : "It replaces your waiting transaction. It shows as unconfirmed until it is confirmed in a block.")
