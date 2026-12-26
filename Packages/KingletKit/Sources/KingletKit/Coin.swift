@@ -13,6 +13,17 @@ public struct Coin: Equatable, Hashable, Sendable {
     /// Block time when confirmed, otherwise when last seen in the mempool.
     public let time: Date?
 
+    public init(txid: String, vout: UInt32, value: UInt64, isCoinbase: Bool, confirmationHeight: UInt32?,
+                isChange: Bool, time: Date?) {
+        self.txid = txid
+        self.vout = vout
+        self.value = value
+        self.isCoinbase = isCoinbase
+        self.confirmationHeight = confirmationHeight
+        self.isChange = isChange
+        self.time = time
+    }
+
     /// "txid:vout", the key the app's own records use for a coin.
     public var outpoint: String { "\(txid):\(vout)" }
 

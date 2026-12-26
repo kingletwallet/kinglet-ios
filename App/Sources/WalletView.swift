@@ -113,7 +113,10 @@ struct WalletHomeView: View {
                              : "You can send once your XBT is confirmed in a block.")
                     }
                     #if DEBUG
-                    .onAppear { if DebugScreen.current == .watchOnlySend { watchOnlyRefused = true } }
+                    .onAppear {
+                        if DebugScreen.current == .watchOnlySend { watchOnlyRefused = true }
+                        if DebugScreen.current == .lockedOnlySend { notSpendableYet = true }
+                    }
                     #endif
                     .alert("This wallet is watch-only", isPresented: $watchOnlyRefused) {
                         Button("OK", role: .cancel) {}

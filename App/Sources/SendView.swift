@@ -190,6 +190,17 @@ struct SendView: View {
         .onChange(of: sendAll) { result = nil }
         .onChange(of: feeRateText) { result = nil }
         .task { await loadFees() }
+        #if DEBUG
+        .onAppear {
+            switch DebugScreen.current {
+            case .lockedSend, .lockedSendUnconfirmed:
+                let spendable = wallet.snapshot?.balance.spendable ?? 0
+                amountText = XBTAmount.fieldText(spendable + 100_000_000, in: unit) ?? ""
+            case .lockedSendAll: sendAll = true
+            default: break
+            }
+        }
+        #endif
         // The spendable amount above must be current when the screen opens.
         .task {
             if let config = wallet.server(server) { await wallet.sync(config) }

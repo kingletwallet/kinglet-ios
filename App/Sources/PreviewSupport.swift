@@ -36,6 +36,9 @@ enum PreviewState {
     case spentElsewhere
     /// Funded, and a send to the wallet itself made with another app, still unconfirmed.
     case toSelfElsewhere
+    /// Funded, and a mining reward still locked; the same with a payment in waiting for a
+    /// block; and only the locked reward.
+    case lockedRewards, lockedRewardsUnconfirmed, lockedOnly
 }
 
 extension WalletStore {
@@ -180,6 +183,7 @@ private final class PreviewWallet: WalletSource, @unchecked Sendable {
     /// The payment `.receiving` waits for and `.sendingToReceiving` sends.
     static let movedTxid = String(repeating: "ef", count: 32)
     static let elsewhereTxid = String(repeating: "cd", count: 32)
+    static let rewardTxid = String(repeating: "ba", count: 32)
     private let demo: DemoWallet
     private let state: PreviewState
 
@@ -219,6 +223,28 @@ private final class PreviewWallet: WalletSource, @unchecked Sendable {
                                          confirmationHeight: nil, time: nil, toSelf: true, fee: 282, inputCount: 2)
                 return WalletSnapshot(coins: funded.coins, history: [moved] + funded.history,
                                       syncedHeight: funded.syncedHeight)
+            }()
+        case .lockedRewards, .lockedRewardsUnconfirmed, .lockedOnly:
+            {
+                let funded = demo.snapshot()
+                let tip = funded.syncedHeight ?? 0
+                // A pool payout in the coinbase 100 blocks ago: locked for months yet.
+                let reward = Coin(txid: Self.rewardTxid, vout: 0, value: 312_500_000, isCoinbase: true,
+                                  confirmationHeight: tip - 100, isChange: false, time: nil)
+                let mined = HistoryEntry(txid: Self.rewardTxid, received: 312_500_000, sent: 0,
+                                         confirmationHeight: tip - 100, time: nil)
+                if case .lockedOnly = state {
+                    return WalletSnapshot(coins: [reward], history: [mined], syncedHeight: tip)
+                }
+                var coins = funded.coins + [reward]
+                var history = [mined] + funded.history
+                if case .lockedRewardsUnconfirmed = state {
+                    coins.append(Coin(txid: Self.movedTxid, vout: 0, value: 10_000_000, isCoinbase: false,
+                                      confirmationHeight: nil, isChange: false, time: nil))
+                    history.insert(HistoryEntry(txid: Self.movedTxid, received: 10_000_000, sent: 0,
+                                                confirmationHeight: nil, time: nil), at: 0)
+                }
+                return WalletSnapshot(coins: coins, history: history, syncedHeight: tip)
             }()
         case .sendingToReceiving:
             {

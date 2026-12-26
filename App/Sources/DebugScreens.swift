@@ -44,6 +44,9 @@ enum DebugScreen: String, CaseIterable {
     case spentElsewhere, spentElsewhereList, longTitle, ownWaiting
     /// A send to the wallet itself made with another app, in the wallet and in the list.
     case toSelfElsewhere, toSelfElsewhereList
+    /// Locked mining rewards: in the list, in the wallet, in Send with too much typed, with
+    /// Send all, with a payment in waiting too, and Send's alert when nothing else is there.
+    case lockedList, lockedWallet, lockedSend, lockedSendAll, lockedSendUnconfirmed, lockedOnlySend
 
     static var current: DebugScreen? {
         UserDefaults.standard.string(forKey: "screen").flatMap(DebugScreen.init)
@@ -131,6 +134,17 @@ struct DebugScreenView: View {
             RootView().previewing([("Savings", .sendingToReceiving)], server: DebugScreen.demoServer)
         case .longTitle:
             RootView().previewing([("Lightning fork taproot savings", .receiving)], server: DebugScreen.demoServer)
+        case .lockedList:
+            RootView().previewing([("Pool payouts", .lockedRewards), ("Savings", .funded)], server: DebugScreen.demoServer)
+        case .lockedWallet:
+            RootView().previewing([("Pool payouts", .lockedRewards)], server: DebugScreen.demoServer)
+        case .lockedSend, .lockedSendAll:
+            NavigationStack { SendView {} }.previewing([("Pool payouts", .lockedRewards)], server: DebugScreen.demoServer)
+        case .lockedSendUnconfirmed:
+            NavigationStack { SendView {} }.previewing([("Pool payouts", .lockedRewardsUnconfirmed)],
+                                                      server: DebugScreen.demoServer)
+        case .lockedOnlySend:
+            RootView().previewing([("Pool payouts", .lockedOnly)], server: DebugScreen.demoServer)
         case .addServer:
             NavigationStack { ServerSettingsView() }.previewing([("Savings", .funded)], server: nil)
         default:
