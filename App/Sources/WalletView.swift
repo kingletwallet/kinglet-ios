@@ -94,7 +94,7 @@ struct WalletHomeView: View {
                             .frame(minWidth: 112)
                     }
                     .disabled(nothingAtAll)
-                    .foregroundStyle(nothingToSpend ? Color.secondaryText : Color.black)
+                    .foregroundStyle(Color.black)
                     .alert("Add a server to send", isPresented: $sendRefused) {
                         Button("OK", role: .cancel) {}
                     }
