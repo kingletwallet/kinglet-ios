@@ -52,6 +52,11 @@ public struct OnTheWayItem: Equatable, Identifiable, Sendable {
                 items.append(OnTheWayItem(txid: spent.txid, walletID: entry.id, name: entry.name,
                                           kind: .sending, sats: UInt64(-spent.net), dropped: false))
             }
+            // Sent to itself elsewhere: what comes back, as Kinglet's own send to itself.
+            for moved in snapshot.toSelfElsewhere {
+                items.append(OnTheWayItem(txid: moved.txid, walletID: entry.id, name: entry.name,
+                                          kind: .toSelf, sats: moved.received, dropped: false))
+            }
             for send in snapshot.waiting {
                 let kind: Kind
                 var sats = send.amount

@@ -36,6 +36,23 @@ struct WalletSnapshotTests {
         #expect(snapshot.outgoing.map(\.txid) == ["channel-open"])
     }
 
+    /// A send to the wallet itself made with another app, unconfirmed: not Kinglet's own,
+    /// which is in `waiting`, and never a confirmed one.
+    @Test func toSelfElsewhereIsUnconfirmedToSelfNotInWaiting() {
+        let history = [
+            Self.entry("sparrow-consolidation", received: 8_800, sent: 9_000, height: nil, toSelf: true),
+            Self.entry("own-to-self", received: 4_800, sent: 5_000, height: nil, toSelf: true),
+            Self.entry("confirmed-to-self", received: 4_800, sent: 5_000, height: 100, toSelf: true),
+            Self.entry("channel-open", received: 0, sent: 50_195_760, height: nil),
+            Self.entry("paid-to-us", received: 10_000, sent: 0, height: nil),
+        ]
+        let own = WaitingSend(txid: "own-to-self", recipient: "bc1q", amount: 4_800, fee: 200, vsize: 141,
+                              sendsAll: false, minimumFeeRate: 2, seen: nil, toSelf: true)
+        let snapshot = WalletSnapshot(coins: [], history: history, syncedHeight: 120, waiting: [own])
+        #expect(snapshot.toSelfElsewhere.map(\.txid) == ["sparrow-consolidation"])
+        #expect(snapshot.outgoing.map(\.txid) == ["channel-open"])
+    }
+
     static func coin(_ txid: String, _ value: UInt64, height: UInt32?) -> Coin {
         Coin(txid: txid, vout: 0, value: value, isCoinbase: false, confirmationHeight: height, isChange: false, time: nil)
     }

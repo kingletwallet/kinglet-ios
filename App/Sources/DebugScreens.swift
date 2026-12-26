@@ -42,6 +42,8 @@ enum DebugScreen: String, CaseIterable {
     case originFound, originSettings
     /// A send made elsewhere, in the wallet and in the list; a long wallet name; Kinglet's own send.
     case spentElsewhere, spentElsewhereList, longTitle, ownWaiting
+    /// A send to the wallet itself made with another app, in the wallet and in the list.
+    case toSelfElsewhere, toSelfElsewhereList
 
     static var current: DebugScreen? {
         UserDefaults.standard.string(forKey: "screen").flatMap(DebugScreen.init)
@@ -121,6 +123,10 @@ struct DebugScreenView: View {
         case .spentElsewhereList:
             RootView().previewing([("Hot", .funded), ("Lightning fork", .spentElsewhere),
                                    ("Lightning fork taproot", .receiving)], server: DebugScreen.demoServer)
+        case .toSelfElsewhere:
+            RootView().previewing([("Savings", .toSelfElsewhere)], server: DebugScreen.demoServer)
+        case .toSelfElsewhereList:
+            RootView().previewing([("Savings", .toSelfElsewhere), ("Daily", .funded)], server: DebugScreen.demoServer)
         case .ownWaiting:
             RootView().previewing([("Savings", .sendingToReceiving)], server: DebugScreen.demoServer)
         case .longTitle:

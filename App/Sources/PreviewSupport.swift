@@ -34,6 +34,8 @@ enum PreviewState {
     case sendingToReceiving
     /// Every coin spent by a transaction made elsewhere, still unconfirmed.
     case spentElsewhere
+    /// Funded, and a send to the wallet itself made with another app, still unconfirmed.
+    case toSelfElsewhere
 }
 
 extension WalletStore {
@@ -208,6 +210,14 @@ private final class PreviewWallet: WalletSource, @unchecked Sendable {
                 let spent = HistoryEntry(txid: Self.elsewhereTxid, received: 0, sent: 50_195_760,
                                          confirmationHeight: nil, time: nil, fee: 1_210, inputCount: 1)
                 return WalletSnapshot(coins: [], history: [spent] + funded.history,
+                                      syncedHeight: funded.syncedHeight)
+            }()
+        case .toSelfElsewhere:
+            {
+                let funded = demo.snapshot()
+                let moved = HistoryEntry(txid: Self.elsewhereTxid, received: 30_000_000, sent: 30_000_282,
+                                         confirmationHeight: nil, time: nil, toSelf: true, fee: 282, inputCount: 2)
+                return WalletSnapshot(coins: funded.coins, history: [moved] + funded.history,
                                       syncedHeight: funded.syncedHeight)
             }()
         case .sendingToReceiving:

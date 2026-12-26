@@ -72,6 +72,15 @@ public struct WalletSnapshot: Equatable, Sendable {
         }
     }
 
+    /// Sends to the wallet itself in the mempool that are not in `waiting`, made with another
+    /// app such as a consolidation in Sparrow. Their coins come back unconfirmed, so the
+    /// wallet must say why, as for `outgoing` (decision 26 Dec).
+    public var toSelfElsewhere: [HistoryEntry] {
+        history.filter { entry in
+            entry.confirmationHeight == nil && entry.toSelf && !waiting.contains { $0.txid == entry.txid }
+        }
+    }
+
     public init(coins: [Coin], history: [HistoryEntry], syncedHeight: UInt32?, waiting: [WaitingSend] = []) {
         self.coins = coins
         self.history = history

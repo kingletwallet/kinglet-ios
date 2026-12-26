@@ -54,6 +54,16 @@ struct OnTheWayTests {
         #expect([OnTheWayItem]().incomingFromOthers == 0)
     }
 
+    /// Sent to itself with another app: To self too, with what comes back.
+    @Test func aSendToItselfMadeElsewhereIsToSelf() {
+        let moved = HistoryEntry(txid: "sparrow", received: 8_800, sent: 9_000, confirmationHeight: nil,
+                                 time: nil, toSelf: true)
+        let items = OnTheWayItem.list([(Self.savings, WalletSnapshot(coins: [], history: [moved], syncedHeight: 100))])
+        #expect(items.map(\.kind) == [.toSelf])
+        #expect(items.map(\.sats) == [8_800])
+        #expect(items.incomingFromOthers == 0)
+    }
+
     @Test func aSendToTheWalletItselfIsToSelf() {
         let items = OnTheWayItem.list([(Self.savings, Self.snapshot(out: [Self.waiting("self", 7_000, toSelf: true)]))])
         #expect(items.map(\.kind) == [.toSelf])

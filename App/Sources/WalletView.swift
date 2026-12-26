@@ -22,7 +22,7 @@ struct WalletHomeView: View {
     /// Cards for what waits for a block, between the balance and the buttons.
     private var hasWaitingCards: Bool {
         guard let snapshot = wallet.snapshot else { return false }
-        return !snapshot.waiting.isEmpty || !snapshot.outgoing.isEmpty
+        return !snapshot.waiting.isEmpty || !snapshot.outgoing.isEmpty || !snapshot.toSelfElsewhere.isEmpty
     }
 
     private var nothingToSpend: Bool {
@@ -68,6 +68,20 @@ struct WalletHomeView: View {
                     }
                     // The link is invisible, so VoiceOver would not find it: the card itself is
                     // the button there.
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { openRoute(route) }
+                    .waitingCardRow()
+                }
+                // Sent to itself with another app: the coins that come back are unconfirmed.
+                if let moved = wallet.snapshot?.toSelfElsewhere, !moved.isEmpty {
+                    let amount = moved.reduce(UInt64(0)) { $0 + $1.received }
+                    let route = moved.count == 1 ? Route.transaction(moved[0].txid) : Route.transactions
+                    ZStack {
+                        NavigationLink(value: route) { EmptyView() }
+                            .opacity(0)
+                        WaitingSendRow(amount: amount, dropped: false, toSelf: true).waitingCard()
+                    }
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { openRoute(route) }
@@ -326,7 +340,9 @@ private struct BalanceHeader: View {
         .multilineTextAlignment(.center)
         .padding(.top, 24)
         // With cards below, the gap to the buttons is under the cards.
-        .padding(.bottom, wallet.snapshot.map { $0.waiting.isEmpty && $0.outgoing.isEmpty } == false ? 28 : 56)
+        .padding(.bottom, wallet.snapshot.map {
+            $0.waiting.isEmpty && $0.outgoing.isEmpty && $0.toSelfElsewhere.isEmpty
+        } == false ? 28 : 56)
         .overlay(alignment: .topTrailing) {
             if wallet.showsOwnSpinner && wallet.snapshot?.syncedHeight != nil {
                 ProgressView().controlSize(.small)
