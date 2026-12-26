@@ -9,6 +9,7 @@ struct SignedScanView: View {
     /// Closes the whole sheet, not just this step.
     let onCancel: () -> Void
     @Environment(WalletStore.self) private var wallet
+    @Environment(WalletList.self) private var wallets
     @Environment(ServerStore.self) private var server
     @State private var send: SignedSend
     @State private var camera: CameraAccess.Status?
@@ -168,6 +169,10 @@ struct SignedScanView: View {
         guard let config = server.config else { return }
         await send.send(to: config) { [wallet, draft] (ready, server) async throws(BroadcastProblem) -> String in
             try await wallet.broadcast(ready, for: draft, server: server)
+        }
+        // Then the other wallets, so a payment to one of them shows as Moving without a pull.
+        if case .sent(let txid) = send.phase {
+            await wallets.syncAfterSend(txid, from: wallets.entry(of: wallet)?.id, to: draft.recipient, config)
         }
     }
 }

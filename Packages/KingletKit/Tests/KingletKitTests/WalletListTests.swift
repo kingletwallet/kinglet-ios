@@ -520,6 +520,29 @@ struct FolderWalletListStorageTests {
         #expect(list.wallet(receiving: toDaily, from: savings.id) == nil)
     }
 
+    /// After a send every other wallet syncs, the receiving one first, hidden ones too.
+    @Test func afterASendTheReceivingWalletSyncsFirst() throws {
+        let real = FolderWalletListStorage(root: root, secrets: secrets) { descriptors, url in
+            try WalletEngine.open(descriptors, at: url)
+        }
+        var n = 0
+        let list = WalletList(storage: real, newID: { n += 1; return "id\(n)" })
+        let savings = try list.add(WalletListTests.parsed(WalletListTests.walletA), name: "Savings")
+        let other = try list.add(WalletListTests.parsed(WalletListTests.walletD), name: "Other")
+        let daily = try list.add(WalletListTests.parsed(WalletListTests.walletC), name: "Daily")
+        let toDaily = try #require(list.store(daily.id)?.nextReceiveAddress())
+        #expect(list.syncOrder(afterSendFrom: savings.id, to: toDaily) == [daily.id, other.id])
+        list.setHidden(daily.id, true)
+        #expect(list.syncOrder(afterSendFrom: savings.id, to: toDaily) == [daily.id, other.id])
+        // Paid outside Kinglet: the others sync in the list's order.
+        #expect(list.syncOrder(afterSendFrom: savings.id, to: "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4")
+                == [other.id, daily.id])
+        // The receiving wallet syncs again until its history has the send.
+        #expect(list.receivingWallets(of: toDaily, from: savings.id) == [daily.id])
+        #expect(!list.allHave("aa", [daily.id]))
+        #expect(list.allHave("aa", []))
+    }
+
     @Test func nothingStored() {
         #expect(storage.loadState() == WalletListState())
         #expect(!exists("wallets.json"))

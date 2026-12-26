@@ -364,6 +364,46 @@ public final class WalletList {
         }
     }
 
+    /// The wallets to sync after a send from `senderID` to `address`: every other wallet,
+    /// the receiving one first, so a payment between two wallets shows as Moving on the list
+    /// without a pull. Hidden wallets too, since Moving needs them, and all of them rather
+    /// than only the one found by address: `owns` knows addresses only up to the lookahead.
+    /// The sender is left out, since its own send already updated it.
+    public func syncOrder(afterSendFrom senderID: String?, to address: String) -> [String] {
+        let receiving = receivingWallets(of: address, from: senderID)
+        return receiving + entries.map(\.id).filter { $0 != senderID && !receiving.contains($0) }
+    }
+
+    /// The other wallets, hidden ones too, that `address` belongs to.
+    func receivingWallets(of address: String, from senderID: String?) -> [String] {
+        entries.filter { $0.id != senderID && stores[$0.id]?.owns(address: address) == true }.map(\.id)
+    }
+
+    /// Whether every wallet in `ids` has `txid` in its history.
+    func allHave(_ txid: String, _ ids: [String]) -> Bool {
+        ids.allSatisfy { id in stores[id]?.snapshot?.history.contains { $0.txid == txid } == true }
+    }
+
+    /// The waits before each sync of the receiving wallet after a send. The server takes a
+    /// moment to index a new transaction by address: a sync right after the send found
+    /// nothing (seen on the phone 26 Dec, 50 ms after the send).
+    static let afterSendWaits: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8), .seconds(15)]
+
+    /// After a send the server took: the other wallets learn of it (see `syncOrder`). The
+    /// receiving wallet syncs until it has `txid`, then the rest sync once.
+    public func syncAfterSend(_ txid: String, from senderID: String?, to address: String, _ server: ServerConfig,
+                              wait: (Duration) async -> Void = { try? await Task.sleep(for: $0) }) async {
+        let receiving = receivingWallets(of: address, from: senderID)
+        for delay in receiving.isEmpty ? [Self.afterSendWaits[2]] : Self.afterSendWaits {
+            await wait(delay)
+            for id in receiving { await stores[id]?.sync(server) }
+            if allHave(txid, receiving) { break }
+        }
+        for id in syncOrder(afterSendFrom: senderID, to: address) where !receiving.contains(id) {
+            await stores[id]?.sync(server)
+        }
+    }
+
     /// Pull to refresh on the list: the system's spinner stays until every wallet is done.
     public func refreshAll(_ server: ServerConfig) async {
         for entry in entries {
