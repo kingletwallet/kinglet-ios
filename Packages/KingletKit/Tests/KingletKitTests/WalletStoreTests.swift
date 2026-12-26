@@ -124,6 +124,23 @@ struct WalletStoreTests {
         #expect(f.source.knownSendsAll == [ready.txid])
     }
 
+    /// A Send all whose txid did not reach the disk is still known to this run, and a later
+    /// one does not make the engine forget it (review 26 Dec, 5).
+    @Test func aSendOfEverythingNotSavedIsNotForgottenByTheNext() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        let draft = try f.engine.draftPSBT(SendRequest(address: PSBTDraftTests.recipient, amount: nil, feeRate: 2),
+                                           minimumFeeRate: 1, canSpend: PSBTDraftTests.testPolicy)
+        f.storage.dropsSendsAll = true
+        f.source.broadcastAnswer = .success(s.spendsC.txid)
+        _ = try await f.store.broadcast(s.spendsC, for: draft, server: Self.server)
+        f.storage.dropsSendsAll = false
+        f.source.broadcastAnswer = .success(s.spendsD.txid)
+        _ = try await f.store.broadcast(s.spendsD, for: draft, server: Self.server)
+        #expect(f.source.knownSendsAll == [s.spendsC.txid, s.spendsD.txid])
+        #expect(f.storage.sendsAll == [s.spendsC.txid, s.spendsD.txid])
+    }
+
     @Test func theyOutliveARestart() async throws {
         let f = try Self.imported()
         let s = try Self.twoSends(f)
@@ -238,6 +255,21 @@ struct WalletStoreTests {
         f.source.broadcastAnswer = .success(s.spendsD.txid)
         _ = try await f.store.broadcast(s.spendsD, server: Self.server)
         #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid])
+    }
+
+    /// Only the sends that share a coin with the new one are settled by it: a pending
+    /// consolidation of another coin may still be out, and stays (review 26 Dec, 2).
+    @Test func aSendSettlesOnlyThePendingSendsItConflictsWith() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        let other = try Self.send(f.engine, spending: s.c, amount: 20_000)
+        try #require(Self.inputs(other).isDisjoint(with: Self.inputs(s.spendsD)))
+        await Self.unknown(f, s.spendsC)
+        await Self.unknown(f, s.spendsD)
+        f.source.broadcastAnswer = .success(other.txid)
+        _ = try await f.store.broadcast(other, server: Self.server)
+        #expect(f.store.pendingSends.map(\.txid) == [s.spendsD.txid])
+        #expect(f.storage.pending.map(\.txid) == [s.spendsD.txid])
     }
 
     @Test func tryAgainSendsTheSameTransaction() async throws {
@@ -422,7 +454,9 @@ final class MemoryStorage: WalletStorage {
     func loadNotes() -> WalletNotes { notes }
     func saveNotes(_ notes: WalletNotes) { self.notes = notes }
     func loadSendsAll() -> Set<String> { sendsAll }
-    func saveSendsAll(_ txids: Set<String>) { sendsAll = txids }
+    /// The disk write of the Send all txids fails, as `JSONFile.save` may without a word.
+    var dropsSendsAll = false
+    func saveSendsAll(_ txids: Set<String>) { if !dropsSendsAll { sendsAll = txids } }
     var databaseForgotten = 0
     func forgetDatabase() { databaseForgotten += 1 }
 }

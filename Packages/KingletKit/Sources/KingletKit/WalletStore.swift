@@ -81,6 +81,9 @@ public final class WalletStore {
     public private(set) var notes = WalletNotes()
     private let storage: WalletStorage
     private var source: WalletSource?
+    /// The wallet's sends of everything, kept here as well as on disk: a write that fails
+    /// must not make a later Send all forget an earlier one.
+    private var sendsAll: Set<String> = []
     /// Bumped whenever the wallet is replaced or removed, so a sync still running for the
     /// old wallet can neither write its result into the new one nor block the new one's sync.
     private var generation = 0
@@ -196,7 +199,6 @@ public final class WalletStore {
         notes = storage.loadNotes()
     }
 
-    /// Replaces any existing wallet with the parsed descriptors.
     /// The same wallet, now with its key origin: a watch-only import becomes one that can
     /// send. Its notes stay. The database is made again for the new descriptors, so the next
     /// sync fetches its history.
@@ -216,9 +218,18 @@ public final class WalletStore {
         syncedAt = nil
         storage.forgetDatabase()
         open(parsed)
-        if descriptors != parsed { throw .couldNotOpen(openProblem ?? "the wallet did not open") }
+        if descriptors == parsed { return }
+        // It did not open: back to the watch-only wallet, in the Keychain too, rather than a
+        // wallet with nothing to show that opens as the new one at the next launch. Its
+        // database is gone, so the next sync fetches its history again.
+        let problem = openProblem ?? "the wallet did not open"
+        try? storage.saveDescriptors("\(current.external)\n\(current.internal)")
+        storage.forgetDatabase()
+        open(current)
+        throw .couldNotOpen(problem)
     }
 
+    /// Replaces any existing wallet with the parsed descriptors.
     public func adopt(_ parsed: WalletDescriptors) {
         remove()
         do {
@@ -268,6 +279,7 @@ public final class WalletStore {
         settledNotice = nil
         setPending([])
         notes = WalletNotes()
+        sendsAll = []
         storage.saveNotes(WalletNotes())
         storage.forgetWallet()
     }
@@ -432,10 +444,13 @@ public final class WalletStore {
             // belongs to the old wallet, and the new one learns of it from its own sync.
             guard started == generation else { return txid }
             snapshot = source.snapshot()
-            // A new send spends the coin all pending sends spend, so none of them can confirm
-            // now. A speed up need not spend it, and then they stay pending.
+            // A new send spends the coin all pending payments spend, so none of them can
+            // confirm now. A pending consolidation of other coins still can, and stays; so do
+            // all of them after a speed up that does not spend that coin.
             let spent = Set(ready.transaction.input().map { "\($0.previousOutput.txid):\($0.previousOutput.vout)" })
-            if pendingCoins.contains(where: spent.contains) { setPending([]) }
+            if pendingCoins.contains(where: spent.contains) {
+                setPending(pendingSends.filter { Set($0.inputs).isDisjoint(with: spent) })
+            }
             return txid
         } catch {
             // A txid mismatch is kept too: the server took the transaction and may have it.
@@ -471,10 +486,9 @@ public final class WalletStore {
     }
 
     private func rememberSendAll(_ txid: String) {
-        var known = storage.loadSendsAll()
-        known.insert(txid)
-        storage.saveSendsAll(known)
-        source?.knowSendsAll(known)
+        sendsAll.insert(txid)
+        storage.saveSendsAll(sendsAll)
+        source?.knowSendsAll(sendsAll)
     }
 
     /// Sends the newest pending send again: the same transaction, so it cannot pay twice.
@@ -492,7 +506,8 @@ public final class WalletStore {
     private func open(_ parsed: WalletDescriptors) {
         do {
             let opened = try storage.openWallet(parsed)
-            opened.knowSendsAll(storage.loadSendsAll())
+            sendsAll.formUnion(storage.loadSendsAll())
+            opened.knowSendsAll(sendsAll)
             source = opened
             descriptors = parsed
             snapshot = opened.snapshot()

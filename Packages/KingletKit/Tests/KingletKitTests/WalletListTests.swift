@@ -70,6 +70,27 @@ struct WalletListTests {
         #expect(storage.wallets[first.id]?.databaseForgotten == 1)
     }
 
+    /// When the wallet with its origin does not open, it stays the watch-only wallet it
+    /// was, on screen and in the Keychain: never a wallet with nothing to show, nor one that
+    /// opens as the other at the next launch (review 26 Dec, 1).
+    @Test func anUpgradeThatDoesNotOpenKeepsTheWatchOnlyWallet() throws {
+        let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
+        let storage = MemoryListStorage()
+        storage.sources[try Self.parsed(watchOnly).external] = storage.sources[try Self.parsed(Self.walletA).external]
+        let (list, _) = try Self.list(storage)
+        let first = try list.add(Self.parsed(watchOnly), name: "Lightning")
+        let store = try #require(list.store(first.id))
+        let walletStorage = try #require(storage.wallets[first.id])
+        walletStorage.sources[try Self.parsed(Self.walletA).external] = nil
+        #expect(throws: AddWalletProblem.self) { try list.add(Self.parsed(Self.walletA)) }
+        #expect(store.descriptors == (try Self.parsed(watchOnly)))
+        #expect(store.snapshot != nil)
+        #expect(store.nextReceiveAddress() != nil)
+        #expect(list.entries == [first])
+        let restarted = WalletStore(storage: walletStorage)
+        #expect(restarted.descriptors == (try Self.parsed(watchOnly)))
+    }
+
     /// The other way round stays refused: a wallet that can send does not become watch-only.
     @Test func aWalletWithOriginIsNotReplacedByItsWatchOnlyImport() throws {
         let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
@@ -662,6 +683,20 @@ struct FolderWalletListStorageTests {
             try list.add(WalletListTests.parsed(WalletListTests.walletA))
         }
         #expect(list.entries.count == 1)
+    }
+
+    /// Keys that can be read again by the time of the import are read then, rather than
+    /// the import being refused on what an earlier read said (review 26 Dec, 6).
+    @Test func anImportReadsKeysThatHaveBecomeReadable() throws {
+        try WalletList(storage: storage, newID: { "id1" }).add(WalletListTests.parsed(WalletListTests.walletA))
+        secrets.failingRead = true
+        let list = WalletList(storage: storage, newID: { "id2" })
+        #expect(list.store("id1")?.keysProblem == .unreadable)
+        secrets.failingRead = false
+        #expect(throws: AddWalletProblem.alreadyAdded(name: list.entries[0].name)) {
+            try list.add(WalletListTests.parsed(WalletListTests.walletA))
+        }
+        #expect(list.store("id1")?.descriptors != nil)
     }
 
     @Test func keysThatCannotBeSavedStopTheImport() throws {

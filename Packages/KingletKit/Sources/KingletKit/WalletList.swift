@@ -226,6 +226,8 @@ public final class WalletList {
         } catch {
             throw .couldNotOpen("\(error)")
         }
+        // Keys unreadable at launch may be readable by now, such as after the first unlock.
+        retryKeys()
         for entry in entries {
             if stores[entry.id]?.keysProblem == .unreadable { throw .keysUnreadable(name: entry.name) }
             // Keys that are gone: that wallet can neither sync nor send, nothing to compare.
