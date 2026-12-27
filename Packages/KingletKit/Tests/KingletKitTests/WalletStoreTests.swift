@@ -316,12 +316,56 @@ struct WalletStoreTests {
         #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid])
     }
 
-    /// Pending sends stored before 0.1.10 have no word on binding: each is taken as a
+    /// Pending sends stored before 0.1.11 have no word on binding: each is taken as a
     /// payment, as they all were then.
     @Test func aPendingSendStoredBeforeBindsAsAPayment() throws {
         let json = #"[{"txid": "ab", "rawTransaction": "", "inputs": ["cd:0"], "date": 0}]"#
         let sends = try JSONDecoder().decode([PendingSend].self, from: Data(json.utf8))
         #expect(sends.first?.binds == true)
+    }
+
+    /// Send again on the card about a payment sends the payment, not a consolidation that
+    /// also waits (third review, 27 Dec).
+    @Test func tryAgainSendsThePaymentBeforeAConsolidation() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        await Self.unknown(f, s.spendsC)
+        let (draft, ready) = try Self.consolidation(f, of: s.d)
+        f.source.broadcastAnswer = .failure(.outcomeUnknown("connection broke"))
+        _ = try? await f.store.broadcast(ready, for: draft, server: Self.server)
+        f.source.broadcastAnswer = .success(s.spendsC.txid)
+        try await f.store.retryPending(Self.server)
+        #expect(f.source.broadcasts.last == s.spendsC.txid)
+        #expect(f.store.pendingSends.map(\.txid) == [ready.txid])
+        #expect(!f.store.waitsOnPayment)
+    }
+
+    /// The coins of every pending send, binding or not: a consolidation of any of them can
+    /// undo that send (third review, 27 Dec).
+    @Test func pendingInputsAreEveryPendingSendsCoins() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        await Self.unknown(f, s.spendsC)
+        let (draft, ready) = try Self.consolidation(f, of: s.d)
+        f.source.broadcastAnswer = .failure(.outcomeUnknown("connection broke"))
+        _ = try? await f.store.broadcast(ready, for: draft, server: Self.server)
+        #expect(f.store.pendingInputs == [s.c, s.d])
+        #expect(f.store.waitsOnPayment)
+    }
+
+    /// A speed up or consolidation that the sync settles is not called a payment: the payment
+    /// it sped up may still be out (third review, 27 Dec).
+    @Test func aSettledConsolidationSaysNothingAboutAPayment() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        let (draft, ready) = try Self.consolidation(f, of: s.d)
+        f.source.broadcastAnswer = .failure(.outcomeUnknown("connection broke"))
+        _ = try? await f.store.broadcast(ready, for: draft, server: Self.server)
+        #expect(!f.store.waitsOnPayment)
+        f.source.syncAnswer = .success(Self.history())
+        await f.store.sync(Self.server)
+        #expect(f.store.pendingSends.isEmpty)
+        #expect(f.store.settledNotice == nil)
     }
 
     @Test func tryAgainSendsTheSameTransaction() async throws {

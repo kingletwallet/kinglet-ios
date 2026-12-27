@@ -378,7 +378,7 @@ private struct WalletRow: View {
                     }
                 }
                 if !store.pendingSends.isEmpty {
-                    Text("A payment may have been sent")
+                    Text(store.waitsOnPayment ? "A payment may have been sent" : "A transaction may have been sent")
                         .font(.subheadline)
                         .foregroundStyle(.warning)
                 }

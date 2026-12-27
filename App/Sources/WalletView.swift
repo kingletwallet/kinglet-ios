@@ -156,7 +156,7 @@ struct WalletHomeView: View {
                 Section {
                     Label {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("A payment may have been sent")
+                            Text(wallet.waitsOnPayment ? "A payment may have been sent" : "A transaction may have been sent")
                             Text("Check your connection and tap Send again. Sending again cannot pay twice.")
                                 .font(.footnote)
                             if let retryProblem {
@@ -875,7 +875,7 @@ private struct CoinsSection: View {
                 Text(wallet.stateLabel(of: coin, tipHeight: tipHeight))
                     .font(.caption)
                     .foregroundStyle(.secondaryText)
-                if wallet.pendingCoins.contains(coin.outpoint) {
+                if wallet.pendingInputs.contains(coin.outpoint) {
                     // Tight, so it stays on one line next to the amount.
                     HStack(spacing: 4) {
                         Image(systemName: "clock.arrow.circlepath")
@@ -1101,7 +1101,8 @@ struct WalletInfoView: View {
                         } message: {
                             Text(wallet.pendingSends.isEmpty
                                  ? "Your XBT is not affected. You can import the wallet again."
-                                 : "A payment may have been sent. Kinglet forgets it. After you import again, the first update shows whether it was sent.")
+                                 : wallet.waitsOnPayment ? "A payment may have been sent. Kinglet forgets it. After you import again, the first update shows whether it was sent."
+                                 : "A transaction may have been sent. Kinglet forgets it. After you import again, the first update shows whether it was sent.")
                         }
                 }
             }

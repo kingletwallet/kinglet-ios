@@ -16,12 +16,21 @@ struct ConsolidateView: View {
     @State private var noteText = ""
     @FocusState private var editing: Bool
 
+    /// A pending send that spends one of the chosen coins, a payment first.
+    private var pendingSharing: PendingSend? {
+        let chosen = Set(coins.map(\.outpoint))
+        let sharing = wallet.pendingSends.filter { !chosen.isDisjoint(with: $0.inputs) }
+        return sharing.first(where: \.binds) ?? sharing.first
+    }
+
     var body: some View {
         Form {
             // Not bound by an earlier send, as it pays no one, but it can still undo one.
-            if coins.contains(where: { wallet.pendingCoins.contains($0.outpoint) }) {
+            // Any pending send, bound or not, and any of its coins.
+            if let sharing = pendingSharing {
                 Section {
-                    Label("A payment may have been sent with one of these coins. Only one of the two transactions can confirm.",
+                    Label(sharing.binds ? "A payment may have been sent with one of these coins. Only one of the two transactions can confirm."
+                                        : "A transaction may have been sent with one of these coins. Only one of the two transactions can confirm.",
                           systemImage: "clock.arrow.circlepath")
                         .foregroundStyle(.warning)
                 }

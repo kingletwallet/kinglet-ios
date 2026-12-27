@@ -65,7 +65,9 @@ struct SendView: View {
 
     var body: some View {
         Form {
-            if !wallet.pendingSends.isEmpty {
+            // Only when this send is bound to one: a pending consolidation, speed up or cancel
+            // binds nothing, so the claim below would not hold.
+            if !wallet.pendingCoins.isEmpty {
                 Section {
                     Label("A payment may have been sent. This one uses one of its coins, so only one of the two transactions can confirm.",
                           systemImage: "clock.arrow.circlepath")

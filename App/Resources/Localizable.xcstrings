@@ -236,6 +236,15 @@
     "A signer that signs with unified sighash (0x21). Kinglet shows it the transaction as a QR code and scans the signed one back." : {
 
     },
+    "A transaction may have been sent" : {
+
+    },
+    "A transaction may have been sent with one of these coins. Only one of the two transactions can confirm." : {
+
+    },
+    "A transaction may have been sent. Kinglet forgets it. After you import again, the first update shows whether it was sent." : {
+
+    },
     "Add a server first." : {
 
     },

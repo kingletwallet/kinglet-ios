@@ -156,17 +156,25 @@ public final class WalletStore {
         if !isDemo { storage.saveNotes(new) }
     }
 
-    /// The coins every pending payment spends; a new send spends one of them. A pending
-    /// send that shares no coin with the first is a consolidation or speed up (a payment
-    /// had to spend one of these coins), so it does not narrow them: with it the shared
-    /// coins would be none, and a new payment would no longer have to conflict with the
-    /// one that may be out.
+    /// The coins every pending payment spends; a new send spends one of them. Only payments
+    /// count: a consolidation, speed up or cancel binds nothing. A payment that shares no
+    /// coin with the first can only come from storage written before 0.1.11, where a
+    /// consolidation or speed up was stored as a payment, so it does not narrow them: with
+    /// it the shared coins would be none, and a new payment would no longer have to
+    /// conflict with the one that may be out.
     public var pendingCoins: [String] {
         let payments = pendingSends.filter(\.binds)
         guard let first = payments.first else { return [] }
         let binding = payments.filter { !Set($0.inputs).isDisjoint(with: first.inputs) }
         return first.inputs.filter { coin in binding.allSatisfy { $0.inputs.contains(coin) } }
     }
+
+    /// Whether a payment to someone may be out, not only a consolidation, speed up or cancel.
+    public var waitsOnPayment: Bool { pendingSends.contains(where: \.binds) }
+
+    /// Every coin a pending send spends, binding or not. Spending one of them again, even
+    /// in a consolidation, means only one of the two transactions can confirm.
+    public var pendingInputs: Set<String> { Set(pendingSends.flatMap(\.inputs)) }
 
     /// Whether Send from `coins` would be refused, said before the user fills in the send
     /// (db-18). Coins marks the pending coins. Consolidate is not asked: it pays no one.
@@ -343,8 +351,10 @@ public final class WalletStore {
             syncedAt = .now
             let settling = pendingSends.filter { known.contains($0.txid) || $0.settle(after: s) == .sent }
             if !settling.isEmpty {
-                let settled = settling.map { $0.settle(after: s) }
-                settledNotice = settled.contains(.sent) ? .sent : .notSent
+                // Said only of payments: a speed up or cancel that did not go out leaves the
+                // payment it replaces, which may well be out.
+                let settled = settling.filter(\.binds).map { $0.settle(after: s) }
+                if !settled.isEmpty { settledNotice = settled.contains(.sent) ? .sent : .notSent }
                 let done = Set(settling.map(\.txid))
                 setPending(pendingSends.filter { !done.contains($0.txid) })
             }
@@ -499,9 +509,11 @@ public final class WalletStore {
         source?.knowSendsAll(sendsAll)
     }
 
-    /// Sends the newest pending send again: the same transaction, so it cannot pay twice.
+    /// Sends the newest pending payment again, or without one the newest pending send: the
+    /// same transaction, so it cannot pay twice. The card says a payment may have been sent,
+    /// so that is the one Send again is about.
     public func retryPending(_ server: ServerConfig) async throws(BroadcastProblem) {
-        guard let last = pendingSends.last else { return }
+        guard let last = pendingSends.last(where: \.binds) ?? pendingSends.last else { return }
         let ready: SignedPSBT.Ready
         do {
             ready = try last.ready()
