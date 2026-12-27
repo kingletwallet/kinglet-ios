@@ -31,11 +31,6 @@ struct WalletHomeView: View {
         wallet.snapshot.map { $0.balance.unconfirmed == 0 && $0.balance.lockedCoinbase > 0 } ?? false
     }
 
-    /// Locked mining rewards besides XBT that waits for a block.
-    private var lockedToo: Bool {
-        wallet.snapshot.map { $0.balance.unconfirmed > 0 && $0.balance.lockedCoinbase > 0 } ?? false
-    }
-
     /// Nothing at all, not even unconfirmed or locked: Send has no reason to answer a tap.
     private var nothingAtAll: Bool {
         wallet.snapshot.map { $0.balance.total == 0 } ?? true
@@ -114,10 +109,9 @@ struct WalletHomeView: View {
                     .alert(onlyLocked ? "Locked mining rewards" : "Not confirmed yet", isPresented: $notSpendableYet) {
                         Button("OK", role: .cancel) {}
                     } message: {
-                        // Locked rewards named here too when some XBT waits for a block as well:
-                        // outside Advanced nothing else names them (decision 26 Dec).
+                        // Says only why nothing can be sent now. Locked rewards beside unconfirmed
+                        // XBT are named by Send's footer when they matter (decision 27 Dec).
                         Text(onlyLocked ? "You can send mining rewards once they are unlocked."
-                             : lockedToo ? "You can send once your XBT is confirmed in a block. Locked mining rewards take longer."
                              : "You can send once your XBT is confirmed in a block.")
                     }
                     #if DEBUG
