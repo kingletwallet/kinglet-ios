@@ -47,6 +47,9 @@ enum DebugScreen: String, CaseIterable {
     /// Locked mining rewards: in the list, in the wallet, in Send with too much typed, with
     /// Send all, with a payment in waiting too, and Send's alert when nothing else is there.
     case lockedList, lockedWallet, lockedSend, lockedSendAll, lockedSendUnconfirmed, lockedOnlySend
+    /// Review's fee warning: a small payment at 10 sat/vB, a server's 100 000 sat/vB, and
+    /// 700 sat/vB beside a large amount.
+    case reviewFeeShare, reviewFeeServer, reviewFeeRate
 
     static var current: DebugScreen? {
         UserDefaults.standard.string(forKey: "screen").flatMap(DebugScreen.init)
@@ -165,6 +168,12 @@ struct DebugScreenView: View {
         case .settings: NavigationStack { SettingsView() }
         case .server, .serverFailed: NavigationStack { ServerSettingsView() }
         case .review: WithPreviewDraft { draft in NavigationStack { ReviewView(draft: draft) {} } }
+        case .reviewFeeShare:
+            WithPreviewDraft(amount: 20_000, feeRate: 10) { draft in NavigationStack { ReviewView(draft: draft) {} } }
+        case .reviewFeeServer:
+            WithPreviewDraft(feeRate: 100_000) { draft in NavigationStack { ReviewView(draft: draft) {} } }
+        case .reviewFeeRate:
+            WithPreviewDraft(amount: 50_000_000, feeRate: 700) { draft in NavigationStack { ReviewView(draft: draft) {} } }
         case .qr: WithPreviewDraft { draft in NavigationStack { AnimatedQRView(draft: draft, onClose: {}, fingerprint: nil) } }
         default: WithPreviewDraft { draft in NavigationStack { SignedScanView(send: signing(draft)) } }
         }

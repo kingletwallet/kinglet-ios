@@ -49,7 +49,8 @@ def literals(line):
 
 def main():
     keys = json.loads(CATALOG.read_text())["strings"]
-    known = {re.sub(r"%(lld|llu|@)", "\0", k) for k in keys}
+    # A key's format specifiers stand for the code's interpolations, and "%%" for a plain "%".
+    known = {re.sub(r"%(lld|llu|@)", "\0", k).replace("%%", "%") for k in keys}
     missing = []
     for path in sorted(SOURCES.glob("*.swift")):
         if path.name in DEBUG_ONLY:

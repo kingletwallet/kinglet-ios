@@ -298,8 +298,24 @@ struct ReviewView: View {
     @AppStorage("showDetails") private var advanced = false
     @Environment(WalletStore.self) private var wallet
 
+    /// Review's warning about the fee (HighFee): it stops nothing.
+    @ViewBuilder private func highFeeText(_ high: HighFee) -> some View {
+        switch high {
+        case .moreThanAmount: Text("The fee is more than the amount.")
+        case .share(let percent): Text("The fee is \(Int(clamping: percent))% of the amount.")
+        case .rate(let rate): Text("\(rate.formatted()) sat/vB is a very high fee rate.")
+        }
+    }
+
     var body: some View {
         List {
+        // Above the rows, as Send's warnings are, so it is read before the numbers.
+        if let high = draft.highFee {
+            Section {
+                Label { highFeeText(high) } icon: { Image(systemName: "exclamationmark.triangle") }
+                    .foregroundStyle(.warning)
+            }
+        }
         Section {
             // The address under its label, left aligned like everywhere else: it is read and
             // compared from the left.

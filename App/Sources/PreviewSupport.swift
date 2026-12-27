@@ -100,19 +100,21 @@ private struct PreviewListStorage: WalletListStorage {
 /// (bc1qw508d6…, a published test vector) 0.1 XBT from the demo wallet's coins, or why
 /// none could be built.
 struct WithPreviewDraft<Content: View>: View {
+    var amount: UInt64 = 10_000_000
+    var feeRate: SatPerVB = 2
     @ViewBuilder let content: (PSBTDraft) -> Content
 
     var body: some View {
-        switch Self.draft() {
+        switch Self.draft(amount: amount, feeRate: feeRate) {
         case .success(let draft): content(draft)
         case .failure(let error): Text("No preview draft: \(String(describing: error))").foregroundStyle(.red)
         }
     }
 
-    private static func draft() -> Result<PSBTDraft, any Error> {
+    private static func draft(amount: UInt64, feeRate: SatPerVB) -> Result<PSBTDraft, any Error> {
         Result {
             try DemoWallet().draft(SendRequest(address: "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4",
-                                               amount: 10_000_000, feeRate: 2),
+                                               amount: amount, feeRate: feeRate),
                                    minimumFeeRate: 1, spendingOneOf: [])
         }
     }

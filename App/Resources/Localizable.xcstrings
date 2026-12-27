@@ -39,6 +39,9 @@
     "%@ sat/vB" : {
 
     },
+    "%@ sat/vB is a very high fee rate." : {
+
+    },
     "%@%@" : {
       "comment" : "An amount: the number with a space, then its unit (XBT or sats)",
       "localizations" : {
@@ -1323,6 +1326,12 @@
 
     },
     "The error behind a connection problem, such as Connection refused." : {
+
+    },
+    "The fee is %lld%% of the amount." : {
+
+    },
+    "The fee is more than the amount." : {
 
     },
     "The fee is too low for your server. Nothing was sent." : {
