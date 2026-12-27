@@ -61,13 +61,41 @@ struct WalletListTests {
         let store = try #require(list.store(first.id))
         #expect(store.descriptors?.canSend == false)
         store.setNote("Channel", forTransaction: String(repeating: "a", count: 64))
-        let again = try list.add(Self.parsed(Self.walletA), name: "Other name")
+        let again = try list.add(Self.parsed(Self.walletA))
         #expect(again == first)
         #expect(list.entries == [first])
         #expect(store.descriptors == (try Self.parsed(Self.walletA)))
         #expect(store.descriptors?.canSend == true)
         #expect(store.note(forTransaction: String(repeating: "a", count: 64)) == "Channel")
         #expect(storage.wallets[first.id]?.databaseForgotten == 1)
+    }
+
+    /// Import shows the watch-only copy's name, not "Wallet 2", and a name typed there is
+    /// the wallet's new name; an empty one keeps the old (27 Dec).
+    @Test func anUpgradeShowsAndTakesTheName() throws {
+        let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
+        let storage = MemoryListStorage()
+        storage.sources[try Self.parsed(watchOnly).external] = storage.sources[try Self.parsed(Self.walletA).external]
+        let (list, _) = try Self.list(storage)
+        #expect(list.watchOnlyCopy(of: try Self.parsed(Self.walletA)) == nil)
+        let first = try list.add(Self.parsed(watchOnly), name: "Lightning")
+        #expect(list.watchOnlyCopy(of: try Self.parsed(Self.walletA)) == first)
+        #expect(list.watchOnlyCopy(of: try Self.parsed(watchOnly)) == nil)
+        #expect(list.watchOnlyCopy(of: try Self.parsed(Self.walletC)) == nil)
+        let again = try list.add(Self.parsed(Self.walletA), name: " Lightning node ")
+        #expect(again.id == first.id)
+        #expect(again.name == "Lightning node")
+        #expect(list.entries.map(\.name) == ["Lightning node"])
+        #expect(list.watchOnlyCopy(of: try Self.parsed(Self.walletA)) == nil)
+    }
+
+    @Test func anUpgradeWithoutANameKeepsTheOld() throws {
+        let watchOnly = "wpkh(\(DescriptorImportTests.xpub)/<0;1>/*)"
+        let storage = MemoryListStorage()
+        storage.sources[try Self.parsed(watchOnly).external] = storage.sources[try Self.parsed(Self.walletA).external]
+        let (list, _) = try Self.list(storage)
+        try list.add(Self.parsed(watchOnly), name: "Lightning")
+        #expect(try list.add(Self.parsed(Self.walletA), name: "  ").name == "Lightning")
     }
 
     /// When the wallet with its origin does not open, it stays the watch-only wallet it

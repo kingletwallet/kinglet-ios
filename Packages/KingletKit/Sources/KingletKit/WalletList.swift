@@ -216,6 +216,25 @@ public final class WalletList {
         entries.first { stores[$0.id] === store }
     }
 
+    /// The watch-only wallet that `parsed` would become if added: the same coins without
+    /// a key origin, where `parsed` has one. Import then shows its name.
+    public func watchOnlyCopy(of parsed: WalletDescriptors) -> WalletEntry? {
+        guard parsed.canSend, let addresses = try? parsed.firstAddresses() else { return nil }
+        return entries.first { entry in
+            guard let other = stores[entry.id]?.descriptors else { return false }
+            return Self.isWatchOnlyCopy(other, of: parsed, addresses: addresses)
+        }
+    }
+
+    /// `other` holds the same coins as `parsed` (`addresses` its first ones) without the key
+    /// origin `parsed` has.
+    private static func isWatchOnlyCopy(_ other: WalletDescriptors, of parsed: WalletDescriptors,
+                                        addresses: Set<String>) -> Bool {
+        guard !other.canSend, parsed.canSend, other.scriptType == parsed.scriptType,
+              let theirs = try? other.firstAddresses() else { return false }
+        return !theirs.isDisjoint(with: addresses)
+    }
+
     /// Adds the wallet at the end of the list. Without a name it gets the next free one,
     /// "Wallet 2".
     @discardableResult
@@ -236,11 +255,12 @@ public final class WalletList {
             // in its origin is a different text but the same coins.
             if let theirs = try? other.firstAddresses(), !theirs.isDisjoint(with: addresses) {
                 // The watch-only copy of this wallet, now with its key origin: it becomes the
-                // wallet that can send, with its name and notes, rather than a second copy.
-                if !other.canSend, parsed.canSend, other.scriptType == parsed.scriptType,
-                   let store = stores[entry.id] {
+                // wallet that can send, with its notes, rather than a second copy. Import shows
+                // its name (watchOnlyCopy), so a name given here is its new one.
+                if Self.isWatchOnlyCopy(other, of: parsed, addresses: addresses), let store = stores[entry.id] {
                     try store.addOrigin(parsed)
-                    return entry
+                    rename(entry.id, to: name)
+                    return entries.first { $0.id == entry.id } ?? entry
                 }
                 throw .alreadyAdded(name: entry.name)
             }

@@ -203,6 +203,8 @@ struct FoundWalletView: View {
     @Environment(WalletList.self) private var wallets
     @Environment(\.openWallet) private var openWallet
     @State private var name = ""
+    /// The watch-only wallet in the list that this import gives its key origin.
+    @State private var upgrading: WalletEntry?
     @State private var refusal: LocalizedStringResource?
     @State private var check = ScanWalletView.ServerCheck.checking
     @State private var checking = AddressCount()
@@ -242,7 +244,8 @@ struct FoundWalletView: View {
                 }
             }
             Section {
-                TextField(wallets.nextName, text: $name)
+                // The watch-only copy this becomes keeps its name unless the user types another.
+                TextField(upgrading?.name ?? wallets.nextName, text: $name)
                     .submitLabel(.done)
             } header: {
                 Text("Name your wallet")
@@ -255,6 +258,10 @@ struct FoundWalletView: View {
             Button("OK") {}
         } message: {
             Text(refusal ?? "")
+        }
+        .onAppear {
+            upgrading = wallets.watchOnlyCopy(of: descriptors)
+            if name.isEmpty, let upgrading { name = upgrading.name }
         }
         .task { await runCheck() }
     }

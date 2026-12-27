@@ -40,6 +40,8 @@ enum DebugScreen: String, CaseIterable {
     case watchOnlyFound, watchOnlySend, watchOnlySettings
     /// The same two with a fingerprint, to compare.
     case originFound, originSettings
+    /// The wallet with its fingerprint while its watch-only copy is in the list: its name filled in.
+    case originUpgrade
     /// A send made elsewhere, in the wallet and in the list; a long wallet name; Kinglet's own send.
     case spentElsewhere, spentElsewhereList, longTitle, ownWaiting
     /// A send to the wallet itself made with another app, in the wallet and in the list.
@@ -123,6 +125,17 @@ struct DebugScreenView: View {
                     }
                 }
                 .previewing([("Savings", .funded)], server: DebugScreen.demoServer)
+            }
+        case .originUpgrade:
+            if let demo = try? DemoWallet() {
+                Color.clear.sheet(isPresented: .constant(true)) {
+                    NavigationStack {
+                        FoundWalletView(descriptors: demo.descriptors, checked: nil) {}
+                            .navigationTitle("Check wallet")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
+                }
+                .previewing([("Lightning node", .watchOnly)], server: DebugScreen.demoServer)
             }
         case .spentElsewhere:
             RootView().previewing([("Lightning fork", .spentElsewhere)], server: DebugScreen.demoServer)
