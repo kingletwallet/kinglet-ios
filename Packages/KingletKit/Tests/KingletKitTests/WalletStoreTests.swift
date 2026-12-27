@@ -272,6 +272,58 @@ struct WalletStoreTests {
         #expect(f.storage.pending.map(\.txid) == [s.spendsD.txid])
     }
 
+    /// A consolidation of `coin` at `feeRate`, as Coins makes it, with the transaction to send.
+    static func consolidation(_ f: Fixture, of coin: String, feeRate: SatPerVB = 2) throws -> (PSBTDraft, SignedPSBT.Ready) {
+        let draft = try f.store.draftConsolidation(
+            SendRequest(address: f.engine.consolidationAddress(), amount: nil, feeRate: feeRate, coins: [coin]),
+            minimumFeeRate: 1)
+        let tx = try Psbt(psbtBase64: draft.base64).extractTxUncheckedFeeRate()
+        return (draft, SignedPSBT.Ready(transaction: tx, txid: tx.computeTxid().description))
+    }
+
+    /// A consolidation of unknown outcome pays no one, so it never binds a payment, not even
+    /// once it is the only pending send left (review of the fixes, 27 Dec).
+    @Test func aPendingConsolidationNeverBindsAPayment() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        await Self.unknown(f, s.spendsC)
+        let (draft, ready) = try Self.consolidation(f, of: s.d)
+        f.source.broadcastAnswer = .failure(.outcomeUnknown("connection broke"))
+        _ = try? await f.store.broadcast(ready, for: draft, server: Self.server)
+        #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid, ready.txid])
+        #expect(f.store.pendingCoins == [s.c])
+        let other = try Self.send(f.engine, spending: s.c, amount: 20_000)
+        f.source.broadcastAnswer = .success(other.txid)
+        _ = try await f.store.broadcast(other, server: Self.server)
+        #expect(f.store.pendingSends.map(\.txid) == [ready.txid])
+        #expect(f.store.pendingCoins.isEmpty)
+        #expect(!f.store.choiceMissesPendingSend([s.c]))
+    }
+
+    /// A new send settles every pending send it shares a coin with, also when it does not
+    /// spend the coin a payment is bound to: a consolidation of the same coin again.
+    @Test func aSendSettlesWhatItConflictsWithEvenAwayFromThePendingCoin() async throws {
+        let f = try Self.imported()
+        let s = try Self.twoSends(f)
+        await Self.unknown(f, s.spendsC)
+        let (first, firstReady) = try Self.consolidation(f, of: s.d)
+        f.source.broadcastAnswer = .failure(.outcomeUnknown("connection broke"))
+        _ = try? await f.store.broadcast(firstReady, for: first, server: Self.server)
+        let (again, againReady) = try Self.consolidation(f, of: s.d, feeRate: 3)
+        try #require(againReady.txid != firstReady.txid)
+        f.source.broadcastAnswer = .success(againReady.txid)
+        _ = try await f.store.broadcast(againReady, for: again, server: Self.server)
+        #expect(f.store.pendingSends.map(\.txid) == [s.spendsC.txid])
+    }
+
+    /// Pending sends stored before 0.1.10 have no word on binding: each is taken as a
+    /// payment, as they all were then.
+    @Test func aPendingSendStoredBeforeBindsAsAPayment() throws {
+        let json = #"[{"txid": "ab", "rawTransaction": "", "inputs": ["cd:0"], "date": 0}]"#
+        let sends = try JSONDecoder().decode([PendingSend].self, from: Data(json.utf8))
+        #expect(sends.first?.binds == true)
+    }
+
     @Test func tryAgainSendsTheSameTransaction() async throws {
         let f = try Self.imported()
         let s = try Self.twoSends(f)

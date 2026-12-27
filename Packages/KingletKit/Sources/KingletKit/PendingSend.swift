@@ -13,12 +13,26 @@ public struct PendingSend: Codable, Equatable, Sendable {
     /// The coins it spends, as "txid:vout".
     public let inputs: [String]
     public let date: Date
+    /// A payment to someone, which every new payment must conflict with. A consolidation,
+    /// speed up or cancel pays no one new, so it binds nothing (db-18).
+    public let binds: Bool
 
-    public init(_ ready: SignedPSBT.Ready, date: Date = .now) {
+    public init(_ ready: SignedPSBT.Ready, binds: Bool = true, date: Date = .now) {
         txid = ready.txid
         rawTransaction = ready.transaction.serialize()
         inputs = ready.transaction.input().map { "\($0.previousOutput.txid):\($0.previousOutput.vout)" }
+        self.binds = binds
         self.date = date
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        txid = try c.decode(String.self, forKey: .txid)
+        rawTransaction = try c.decode(Data.self, forKey: .rawTransaction)
+        inputs = try c.decode([String].self, forKey: .inputs)
+        date = try c.decode(Date.self, forKey: .date)
+        // Stored before 0.1.11 without it: a payment, as every pending send was taken to be.
+        binds = try c.decodeIfPresent(Bool.self, forKey: .binds) ?? true
     }
 
     public enum Settled: Equatable, Sendable {

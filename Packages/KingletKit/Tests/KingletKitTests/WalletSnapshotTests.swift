@@ -8,6 +8,23 @@ struct WalletSnapshotTests {
         HistoryEntry(txid: txid, received: received, sent: sent, confirmationHeight: height, time: nil, toSelf: toSelf)
     }
 
+    /// The quick check gives what the lists it stands for give.
+    @Test func hasSendsWaitingIsWhetherAnyCardIsShown() {
+        let cases: [[HistoryEntry]] = [
+            [],
+            [Self.entry("confirmed-send", received: 0, sent: 9_000, height: 100)],
+            [Self.entry("paid-to-us", received: 10_000, sent: 0, height: nil)],
+            [Self.entry("sent-elsewhere", received: 1_000, sent: 9_000, height: nil)],
+            [Self.entry("to-self", received: 8_800, sent: 9_000, height: nil, toSelf: true)],
+            [Self.entry("confirmed-to-self", received: 8_800, sent: 9_000, height: 5, toSelf: true)],
+        ]
+        for history in cases {
+            let snapshot = WalletSnapshot(coins: [], history: history, syncedHeight: 120)
+            let shown = !snapshot.waiting.isEmpty || !snapshot.outgoing.isEmpty || !snapshot.toSelfElsewhere.isEmpty
+            #expect(snapshot.hasSendsWaiting == shown, "\(history.map(\.txid))")
+        }
+    }
+
     @Test func incomingIsOnlyUnconfirmedPaymentsToTheWallet() {
         let history = [
             Self.entry("paid-to-us", received: 10_000, sent: 0, height: nil),

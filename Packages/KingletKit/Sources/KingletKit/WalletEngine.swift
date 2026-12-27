@@ -83,7 +83,11 @@ public struct WalletSnapshot: Equatable, Sendable {
 
     /// Something that spends the wallet's coins waits for a block: a send of its own, one
     /// made elsewhere, or one to itself made elsewhere. The wallet shows a card for each kind.
-    public var hasSendsWaiting: Bool { !waiting.isEmpty || !outgoing.isEmpty || !toSelfElsewhere.isEmpty }
+    /// Asked by every drawing of the wallet, so one pass that stops at the first: what
+    /// `outgoing` and `toSelfElsewhere` hold together, unless `waiting` already answers.
+    public var hasSendsWaiting: Bool {
+        !waiting.isEmpty || history.contains { $0.confirmationHeight == nil && ($0.toSelf || $0.net < 0) }
+    }
 
     public init(coins: [Coin], history: [HistoryEntry], syncedHeight: UInt32?, waiting: [WaitingSend] = []) {
         self.coins = coins

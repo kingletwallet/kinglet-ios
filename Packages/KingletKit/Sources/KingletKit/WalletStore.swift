@@ -162,8 +162,9 @@ public final class WalletStore {
     /// coins would be none, and a new payment would no longer have to conflict with the
     /// one that may be out.
     public var pendingCoins: [String] {
-        guard let first = pendingSends.first else { return [] }
-        let binding = pendingSends.filter { !Set($0.inputs).isDisjoint(with: first.inputs) }
+        let payments = pendingSends.filter(\.binds)
+        guard let first = payments.first else { return [] }
+        let binding = payments.filter { !Set($0.inputs).isDisjoint(with: first.inputs) }
         return first.inputs.filter { coin in binding.allSatisfy { $0.inputs.contains(coin) } }
     }
 
@@ -221,7 +222,9 @@ public final class WalletStore {
         if descriptors == parsed { return }
         // It did not open: back to the watch-only wallet, in the Keychain too, rather than a
         // wallet with nothing to show that opens as the new one at the next launch. Its
-        // database is gone, so the next sync fetches its history again.
+        // database is gone, so the next sync fetches its history again. Should the Keychain
+        // refuse the old keys now, the next launch opens the wallet with its origin, the one
+        // the user added; and should the old one not open either, the wallet shows why.
         let problem = openProblem ?? "the wallet did not open"
         try? storage.saveDescriptors("\(current.external)\n\(current.internal)")
         storage.forgetDatabase()
@@ -435,7 +438,10 @@ public final class WalletStore {
                       comment: "Note on a cancel of a payment without a note. An amount in XBT follows.")
     }
 
-    public func broadcast(_ ready: SignedPSBT.Ready, server: ServerConfig) async throws(BroadcastProblem) -> String {
+    /// `binds` says whether the send pays someone, so that it binds later payments while
+    /// its outcome is unknown.
+    public func broadcast(_ ready: SignedPSBT.Ready, server: ServerConfig,
+                          binds: Bool = true) async throws(BroadcastProblem) -> String {
         guard let source else { throw .refused("no wallet") }
         let started = generation
         do {
@@ -444,19 +450,18 @@ public final class WalletStore {
             // belongs to the old wallet, and the new one learns of it from its own sync.
             guard started == generation else { return txid }
             snapshot = source.snapshot()
-            // A new send spends the coin all pending payments spend, so none of them can
-            // confirm now. A pending consolidation of other coins still can, and stays; so do
-            // all of them after a speed up that does not spend that coin.
+            // A pending send that shares a coin with the new one can never confirm now. The
+            // rest still can, and stay: a consolidation of other coins, or all of them after
+            // a speed up that does not spend the coin a payment is bound to.
             let spent = Set(ready.transaction.input().map { "\($0.previousOutput.txid):\($0.previousOutput.vout)" })
-            if pendingCoins.contains(where: spent.contains) {
-                setPending(pendingSends.filter { Set($0.inputs).isDisjoint(with: spent) })
-            }
+            let left = pendingSends.filter { Set($0.inputs).isDisjoint(with: spent) }
+            if left.count < pendingSends.count { setPending(left) }
             return txid
         } catch {
             // A txid mismatch is kept too: the server took the transaction and may have it.
             if started == generation, error.mayHaveGoneOut,
                !pendingSends.contains(where: { $0.txid == ready.txid }) {
-                setPending(pendingSends + [PendingSend(ready)])
+                setPending(pendingSends + [PendingSend(ready, binds: binds)])
             }
             throw error
         }
@@ -469,8 +474,11 @@ public final class WalletStore {
                           server: ServerConfig) async throws(BroadcastProblem) -> String {
         let started = generation
         let note = draft.note ?? draft.replacing.flatMap { notes.transactions[$0.txid] }
+        // Only a new payment to someone binds: not a send to the wallet itself, a speed up
+        // or a cancel.
+        let binds = !draft.recipientIsOwn && draft.replacing == nil
         do {
-            let txid = try await broadcast(ready, server: server)
+            let txid = try await broadcast(ready, server: server, binds: binds)
             if started == generation {
                 if let note { setNote(note, forTransaction: ready.txid) }
                 if draft.sendsAll { rememberSendAll(ready.txid) }
@@ -500,7 +508,7 @@ public final class WalletStore {
         } catch {
             throw .refused("\(error)")
         }
-        _ = try await broadcast(ready, server: server)
+        _ = try await broadcast(ready, server: server, binds: last.binds)
     }
 
     private func open(_ parsed: WalletDescriptors) {
