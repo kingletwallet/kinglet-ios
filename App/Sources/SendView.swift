@@ -29,6 +29,9 @@ struct SendView: View {
     @State private var scannedAmountText: String?
     @State private var noteText = ""
     @AppStorage("showDetails") private var advanced = false
+    #if DEBUG
+    @State private var debugFilled = false
+    #endif
     /// The coins chosen in Coins: the send spends exactly these. nil lets Kinglet choose.
     var coins: [Coin]?
     /// Closes the send sheet: on Close at any step before sending, and on Done after.
@@ -191,7 +194,10 @@ struct SendView: View {
         .onChange(of: feeRateText) { result = nil }
         .task { await loadFees() }
         #if DEBUG
+        // Once: coming back from Review must not type the amount again.
         .onAppear {
+            guard !debugFilled else { return }
+            debugFilled = true
             switch DebugScreen.current {
             case .lockedSend, .lockedSendUnconfirmed:
                 let spendable = wallet.snapshot?.balance.spendable ?? 0
